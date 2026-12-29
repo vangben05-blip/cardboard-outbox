@@ -160,3 +160,15 @@ Render 1080x1920 at 30 fps with audio unless told otherwise. Before handing it
 over, run `measure.py` on the result, view its sheets, and compare it with the
 targets. Report what still differs. Don't publish or schedule the video unless
 the user asks.
+
+### Approved design and camera (use these next time)
+
+- The user approved the cast in `shorts/marathon-1904/src/stick.js`. Start from that file: add people to `CAST`, costumes to `COSTUME`,
+  and send `node tools/cast.mjs OUT.png` for approval before animating. Heads must be wide, soft and slightly lopsided, never a
+  circle, but not pointed or boxy either: use the `HEAD` outlines.
+- The user wants lots of zooming in and out and changing angles, like their references. Measured there: zooming in 28-57% of the
+  time, **out 19-35%**, still 13-36%; big moves of 2-4.6x in, and out to 0.1-0.5x, lasting 0.5-3 s. Our first stick short was
+  out only 14% of the time, with moves mostly 1.2-1.6x, and felt flat.
+- `cameraAt` in `shorts/marathon-1904/src/scene.js` changes distance by a constant ratio, so a dive from 50 units to 3 feels even.
+  Mix far aerials, face close-ups, low angles, small rolls and tracking shots, and land each move on a spoken word.
+- Narration 3.5-3.85 words/s with a new view about every 6-11 words.

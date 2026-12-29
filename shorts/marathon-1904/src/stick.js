@@ -23,6 +23,8 @@ const COSTUME = {
   judge: { c: ['#46506e', '#343c5a', '#1c1d3a'], draw(g, w, h) { sh(g, '#fbf6ec', () => { g.moveTo(-w * 0.42, -h - 6); g.lineTo(w * 0.42, -h - 6); g.lineTo(3, -h * 0.36); g.closePath(); }, 1.8); sh(g, '#7a2a4a', () => { g.moveTo(-4, -h * 0.98); g.lineTo(7, -h * 0.98); g.lineTo(5, -h * 0.88); g.lineTo(9, -h * 0.58); g.lineTo(2, -h * 0.48); g.lineTo(-4, -h * 0.58); g.lineTo(-1, -h * 0.88); g.closePath(); }, 1.6); for (const s of [-1, 1]) sh(g, '#58648a', () => { g.moveTo(s * w * 0.42, -h - 6); g.lineTo(s * w * 0.74, -h * 0.72); g.lineTo(s * w * 0.5, -h * 0.64); g.lineTo(s * w * 0.6, -h * 0.57); g.lineTo(3, -h * 0.3); g.closePath(); }, 1.8); ln(g, 1.7, [[3, -h * 0.3], [3, 8]], seam); for (const y of [-0.2, -0.06]) ov(g, 9, h * y, 2.2, 2.2, '#e8b944', 1); sh(g, '#d8b23c', () => { g.moveTo(-w * 0.72, -h * 0.62); g.lineTo(-w * 0.52, -h * 0.62); g.lineTo(-w * 0.55, -h * 0.4); g.lineTo(-w * 0.62, -h * 0.44); g.lineTo(-w * 0.7, -h * 0.4); g.closePath(); }, 1.4); ov(g, -w * 0.62, -h * 0.64, 5.5, 5.5, '#f0cf5a', 1.5); ln(g, 1.4, [[-w * 0.85, -h * 0.2], [-w * 0.35, -h * 0.23]], seam); } },
 };
 export const CAST = {
+  strong: { head: 'loaf', costume: 'singlet', w: 23, h: 74, legs: 96, hr: 35, hh: 34, hair: '#2a2024', hi: '#77626c', style: 'part', trim: '#e0a030', shorts: '#8a3b46', shorts2: '#5e2436', num: '35' },
+  helper: { head: 'acorn', costume: 'vest', w: 25, h: 72, legs: 80, hr: 36, hh: 34, hair: '#2f2530', hi: '#7d6c80', style: 'sides', hat: 'cap', tash: 'curl' },
   cheat: { head: 'egg', costume: 'singlet', w: 23, h: 74, legs: 92, hr: 36, hh: 34, hair: '#7a4424', hi: '#d89a62', style: 'swoop', trim: '#c9403a', shorts: '#3c4f86', shorts2: '#26315c', num: '31', bare: 1 },
   winner: { head: 'shield', costume: 'singlet', w: 21, h: 70, legs: 96, hr: 36, hh: 35, hair: '#2b2026', hi: '#8a7486', style: 'part', trim: '#3a7f6a', shorts: '#4a4a5c', shorts2: '#2c2b3c', num: '20', bare: 1, tash: 'none' },
   postman: { head: 'acorn', costume: 'mail', w: 22, h: 62, legs: 70, hr: 36, hh: 33, hair: '#4a2c26', hi: '#94685a', style: 'curly', hat: 'beret', tash: 'curl' },
@@ -103,7 +105,8 @@ export function drawStick(g, p) {
   const c = { ...CAST[p.who], ...(p.over || {}) }, { lean = 0, tilt = 0, bob = 0, turn = 0.5, sq = 0, back = 0 } = p, f = turn >= 0 ? 1 : -1, L = c.legs, hy = -L + bob;
   const hip = c.w * 0.42, l = L * 0.515, foot = (x, y, r = 0) => { g.save(); g.translate(x, y); g.rotate(r); ln(g, LIMB, [[0, -1], [f * 17, -1]]); g.restore(); };
   const fs = [p.fL || [-hip - 5, 0], p.fR || [hip + 5, 0]]; g.lineCap = g.lineJoin = 'round';
-  fs.forEach((t, i) => { const [ex, ey] = limb(g, (i ? 1 : -1) * hip, hy - 3, t[0], t[1] - 2.5, l, l, -f * (p.kn ?? 1)); foot(ex, ey + 1.5, t[2] || 0); });
+  fs.forEach((t, i) => { const [ex, ey, kx, ky] = limb(g, (i ? 1 : -1) * hip, hy - 3, t[0], t[1] - 2.5, l, l, -f * (p.kn ?? 1)); foot(ex, ey + 1.5, t[2] || 0);
+    if (p.pants) { const hx = (i ? 1 : -1) * hip, k = p.pants > 0.6 ? 0.8 : 0, P = [[hx, hy - 6], k ? [kx, ky] : [hx + (kx - hx) * 0.72, hy + (ky - hy) * 0.72]]; if (k) P.push([kx + (ex - kx) * k, ky + (ey - ky) * k]); g.lineCap = 'butt'; ln(g, 21, P); ln(g, 15.5, [P[0], ...P.slice(1, -1), P.at(-1)], '#625f7e'); g.lineCap = 'round'; } });
   g.save(); g.translate(0, hy); g.rotate(lean); g.scale(1 + sq, 1 - sq);
   const w = c.w, h = c.h, sx = w * 0.66, sy = -h * 0.86, al = h * 0.5;
   const arm = (s, t, e) => limb(g, s * sx, sy, t[0], t[1], al, al, e);
