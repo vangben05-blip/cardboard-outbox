@@ -6,6 +6,8 @@ video, no downloaded models or footage. Music and effects are synthesised in
 `tools/audio.py`. Narrator: the ElevenLabs voice "Callan". Fonts: Montserrat and
 Playfair Display (both SIL Open Font License).
 
+The posted copy is `videos/eiffel-tower.mp4`; title, description and time are in `queue.json`.
+
 ## Facts
 
 - 1925 Paris, posing as an official, the scrap dealers, the bribe, the escape by train,
