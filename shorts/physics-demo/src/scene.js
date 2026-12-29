@@ -1,7 +1,7 @@
 // 8 s, no sound: one chain of cause and effect that uses every function in physics.js.
 import * as THREE from 'three';
 import { Flat, canvasTex, clamp, drawCloud, lerp, painted, planks, ramp, rng } from '../../marathon-1904/src/art.js';
-import { drawStick, sh, vg, ln, INK } from '../../marathon-1904/src/stick.js';
+import { drawStick, jelly, sh, vg, ln, INK } from '../../marathon-1904/src/stick.js';
 import { drawApple } from '../../marathon-1904/src/props.js';
 import { makePost } from '../../marathon-1904/src/post.js';
 import { cameraAt } from '../../marathon-1904/src/scene.js';
@@ -112,6 +112,7 @@ export function buildFilm(canvas, W, Hh) {
     if (t > CATCH) { p.up = -1 * (1 - ramp(t, CATCH + 0.25, CATCH + 0.4)); p.over = { hat: 'top' }; const g = ramp(t, CATCH + 0.2, CATCH + 0.45); p.mood = t < CATCH + 0.22 ? 'shock' : t < BONK ? 'smug' : t < BONK + 0.4 ? 'pain' : 'happy'; p.hL = mixA([-34, -12], [-42, -10], g); p.hR = mixA([34, -12], [42, -10], g); p.eL = 1; p.eR = -1; p.tilt = 0.1 * g; if (t > BONK + 0.4) p.talk = 0.45 + 0.4 * Math.sin((t - BONK) * 26); p.turn = 0.5 - 0.3 * ramp(t, CATCH + 0.5, CATCH + 0.6) + 0.3 * ramp(t, CATCH + 0.72, CATCH + 0.82); }
     const sq = F.squash(t > ANVIL + 0.4 ? t - ANVIL - 0.39 : t - LAND, 6, 0.6); p.sq = clamp((1 - sq.y) * 0.6, -0.1, 0.16);
     p.tilt += (1 - F.spring(t - LAND, 2.6, 0.3)) * (t > LAND ? 0.13 : 0) + (t > BONK ? (1 - F.spring(t - BONK, 3, 0.25)) * 0.16 : 0);
+    p.jelly = jelly(t, { vx: F.drag(walkX, t, 0.1, 0.25), vy: F.drag(bodyY, t, 0.08, 0.4), hits: [[0.53, 0.05], [1.66, -0.07], [1.72, 0.06], [2.0, 0.05], [2.1, -0.1], [2.3, 0.1], [OFF, -0.08], [LAND, 0.12], [3.6, 0.04], [THROW - 0.45, 0.06], [THROW, -0.07], [HIT + 0.05, -0.06], [ANVIL, -0.1], [ANVIL + 0.39, 0.12], [CATCH, 0.13], [CATCH + 0.22, -0.06], [CATCH + 0.42, 0.06], [BONK, 0.17], [BONK + 0.38, -0.08], [BONK + 0.52, 0.07], [BONK + 0.64, -0.05]] });
     p.fL = feet[0]; p.fR = feet[1]; p.bob = bob;
     // scarf: every link points where the neck was a moment ago, plus a little droop
     const nx = Math.sin(p.lean) * 74, ny = -(92 - bob) - Math.cos(p.lean) * 74 * (1 - p.sq) + 3; let P = [-8, 0]; const sc = [[-8, 0]];
@@ -139,7 +140,7 @@ export function buildFilm(canvas, W, Hh) {
 
     // judge: loses the hat, recoils, is thrown up by the anvil, then glares
     { const s = t - HIT, rec = s > 0 ? 1 - F.spring(s, 2.2, 0.28) : 0, y = hop(t, HOP.j), land = t - ANVIL - 2 * Math.sqrt((2 * HOP.j) / F.G), sq = F.squash(land, 5, 0.8), after = t > ANVIL ? Math.exp(-(t - ANVIL) * 2) : 0;
-      judge.draw(drawStick, { who: 'judge', turn: s > 0.9 ? -0.6 : -0.5, up: s > 0 && s < 1.6 ? -1 : 0, blink: t > HIT - 0.42 && t < HIT - 0.32 ? 1 : 0, mood: s < 0 ? 'smug' : t < CATCH ? 'shock' : 'pain', over: s >= 0 ? { hat: null } : {}, lean: q(rec * 0.16, 200), tilt: q(rec * 0.22, 200), sq: q(clamp((1 - sq.y) * 0.5, -0.08, 0.12), 100), bob: q(land > 0 ? Math.exp(-land * 9) * 14 : 0), hL: s < 0 ? [-40, -16] : [q(lerp(-46, -56, after)), q(lerp(-26, -84, Math.max(after, Math.exp(-s * 2))))], hR: s < 0 ? [40, -16] : [q(lerp(46, 56, after)), q(lerp(-26, -84, Math.max(after, Math.exp(-s * 2))))], eL: 1, eR: -1, fL: [-22, y > 0 ? 4 : 0, 0], fR: [20, y > 0 ? -3 : 0, 0] }).at(JX, 0.1, y); }
+      judge.draw(drawStick, { who: 'judge', jelly: jelly(t, { seed: 2, vy: F.drag((u) => hop(u, HOP.j), t, 0.08, 0.4), hits: [[HIT - 0.42, 0.05], [HIT, 0.15], [ANVIL, -0.1], [ANVIL + 0.34, 0.12], [CATCH, -0.07]] }), turn: s > 0.9 ? -0.6 : -0.5, up: s > 0 && s < 1.6 ? -1 : 0, blink: t > HIT - 0.42 && t < HIT - 0.32 ? 1 : 0, mood: s < 0 ? 'smug' : t < CATCH ? 'shock' : 'pain', over: s >= 0 ? { hat: null } : {}, lean: q(rec * 0.16, 200), tilt: q(rec * 0.22, 200), sq: q(clamp((1 - sq.y) * 0.5, -0.08, 0.12), 100), bob: q(land > 0 ? Math.exp(-land * 9) * 14 : 0), hL: s < 0 ? [-40, -16] : [q(lerp(-46, -56, after)), q(lerp(-26, -84, Math.max(after, Math.exp(-s * 2))))], hR: s < 0 ? [40, -16] : [q(lerp(46, 56, after)), q(lerp(-26, -84, Math.max(after, Math.exp(-s * 2))))], eL: 1, eR: -1, fL: [-22, y > 0 ? 4 : 0, 0], fR: [20, y > 0 ? -3 : 0, 0] }).at(JX, 0.1, y); }
     // hat: light, so it floats and tumbles, and lands on the wrong head
     if (t >= HIT && t < CATCH) { const s = t - HIT, a = F.arc(s, [JX, HATY, 0.25], [0.0, HEAD, 0.25], TH, HG); hat.draw(drawHat, { r: 37 }).at(a[0], a[2], a[1], 1, (s / TH) * Math.PI * 4); } else hat.mesh.visible = false;
 

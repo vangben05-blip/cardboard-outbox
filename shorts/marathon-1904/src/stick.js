@@ -41,7 +41,16 @@ const HEAD = {
   loaf: [[0, -0.95], [0.55, -0.86], [0.9, -0.5], [1, 0], [0.93, 0.48], [0.6, 0.86], [0.06, 0.98], [-0.54, 0.9], [-0.92, 0.54], [-1.02, 0.02], [-0.9, -0.5], [-0.55, -0.87]],
   jowl: [[0.02, -0.96], [0.52, -0.87], [0.86, -0.5], [0.97, -0.02], [0.98, 0.42], [0.7, 0.84], [0.12, 1], [-0.5, 0.93], [-0.94, 0.58], [-1.02, 0.12], [-0.88, -0.44], [-0.5, -0.87]],
 };
-const headPath = (g, c, r, hh, f) => { const P = HEAD[c.head].map(([x, y]) => [x * r * f, y * hh]), n = P.length, k = 0.172; g.moveTo(...P[0]); for (let i = 0; i < n; i++) { const a = P[(i + n - 1) % n], b = P[i], d = P[(i + 1) % n], e = P[(i + 2) % n]; g.bezierCurveTo(b[0] + (d[0] - a[0]) * k, b[1] + (d[1] - a[1]) * k, d[0] - (e[0] - b[0]) * k, d[1] - (e[1] - b[1]) * k, d[0], d[1]); } g.closePath(); };
+/* ---------- soft heads: they squash, stretch, lean and settle like jelly, always smoothly ----------
+   hits = [[time, strength]]: + squashes wide first, - stretches tall first; about .06 for a blink or new expression, .14 for a bump
+   vx, vy = how far the head trails the body (drag() in physics.js). Returns { a: width change, k: lean, h: [bulge, its angle] } */
+export const jelly = (t, { seed = 0, hits = [], vx = 0, vy = 0, idle = 1 } = {}) => {
+  const w = (f, o) => Math.sin(TAU * f * t + o + seed * 1.7); let a = idle * (0.020 * w(0.62, 0) + 0.009 * w(1.37, 1)), k = idle * 0.032 * w(0.43, 2) - vx * 0.4, n = 0;
+  for (const [t0, v] of hits) { const s = t - t0; if (s > 0 && s < 1.6) { const e = Math.exp(-s * 4.6); a += v * 0.85 * e * Math.sin(TAU * 1.9 * s); k += v * 0.45 * e * Math.sin(TAU * 1.6 * s); n += Math.abs(v) * e * Math.min(1, s * 8); } }
+  a -= Math.min(0.08, Math.abs(vy) * 0.28); const R = (x, m) => Math.round(Math.min(m, Math.max(-m, x)) * 1000) / 1000;
+  return { a: R(a, 0.1), k: R(k, 0.1), h: [R(idle * 0.011 + n * 0.12, 0.03), R((t * 0.9 + seed) % TAU, 7)] };
+};
+const headPath = (g, c, r, hh, f, h) => { const P = HEAD[c.head].map(([x, y]) => { const q = h ? 1 + h[0] * (Math.cos(2 * Math.atan2(y, x) - h[1]) + 0.6 * Math.cos(3 * Math.atan2(y, x) + h[1] * 1.3)) : 1; return [x * r * f * q, y * hh * q]; }), n = P.length, k = 0.172; g.moveTo(...P[0]); for (let i = 0; i < n; i++) { const a = P[(i + n - 1) % n], b = P[i], d = P[(i + 1) % n], e = P[(i + 2) % n]; g.bezierCurveTo(b[0] + (d[0] - a[0]) * k, b[1] + (d[1] - a[1]) * k, d[0] - (e[0] - b[0]) * k, d[1] - (e[1] - b[1]) * k, d[0], d[1]); } g.closePath(); };
 /* ---------- face: everything slides towards `turn` (-1..1) ---------- */
 function face(g, c, p, r, hh) {
   const { mood = 'calm', turn = 0.5, up = 0, talk = 0, blink = 0 } = p, u = turn * r * 0.27, v = up * 5 + 3, sp = r * 0.36, ex = [u - sp * (turn > 0 ? 1.0 : 0.9), u + sp * (turn > 0 ? 0.9 : 1.0)], sc = [turn < -0.3 ? 0.9 : 1, turn > 0.3 ? 0.9 : 1];
@@ -120,7 +129,8 @@ export function drawStick(g, p) {
   g.fillStyle = vg(g, w * 0.1, 0, w * 1.05, 0, 'rgba(40,15,70,0)', 'rgba(40,15,70,.32)'); g.fillRect(-w, -h - 6, w * 2.2, h + 14); g.fillStyle = vg(g, -w, 0, -w * 0.55, 0, 'rgba(255,248,225,.3)', 'rgba(255,248,225,0)'); g.fillRect(-w - 2, -h - 6, w, h + 14); g.fillStyle = vg(g, 0, -h, 0, -h * 0.72, 'rgba(40,15,60,.34)', 'rgba(40,15,60,0)'); g.fillRect(-w, -h - 6, w * 2, h * 0.34); g.restore(); sh(g, null, path, LW);
   // head
   const r = c.hr, hh = c.hh; g.save(); g.translate(f * 1.5, -h - hh * 0.84); g.rotate(tilt - lean * 0.5);
-  const egg = () => headPath(g, c, r, hh, f);
+  if (p.jelly) { const { a, k } = p.jelly; g.translate(0, hh * 0.9); g.transform(1 + a, 0, k, 1 / (1 + a), 0, 0); g.translate(0, -hh * 0.9); }   // the chin stays on the neck
+  const egg = () => headPath(g, c, r, hh, f, p.jelly?.h);
   if (c.style === 'curly' && !back) hair(g, c, turn, r, hh);
   sh(g, '#fdfaf6', egg, 0); g.save(); g.beginPath(); egg(); g.clip(); const q = g.createRadialGradient(-r * 0.25, -hh * 0.3, r * 0.55, -r * 0.05, -hh * 0.08, r * 1.16); q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(0.6, 'rgba(214,200,232,.35)'); q.addColorStop(1, 'rgba(158,136,190,.85)'); g.fillStyle = q; g.fillRect(-r - 3, -hh - 9, r * 2 + 6, hh * 2 + 14); g.restore();
   if (back) sh(g, vg(g, -r, -hh, r, hh, c.hi, c.hair, c.hair), egg, LW); else { if (c.style !== 'curly') hair(g, c, turn, r, hh); else { g.save(); g.beginPath(); egg(); g.clip(); sh(g, c.hair, () => { g.moveTo(-r * 1.2, hh * 0.05); g.quadraticCurveTo(-r * 0.8, -hh * 0.44, 0, -hh * 0.5); g.quadraticCurveTo(r * 0.8, -hh * 0.44, r * 1.2, hh * 0.05); g.lineTo(r * 1.2, -hh * 1.3); g.lineTo(-r * 1.2, -hh * 1.3); g.closePath(); }, 2.6); g.restore(); } sh(g, null, egg, LW); face(g, c, p, r, hh); }

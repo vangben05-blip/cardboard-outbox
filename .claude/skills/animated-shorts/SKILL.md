@@ -202,3 +202,13 @@ the frames around every landing, throw and first step.
 
 Worked example: `shorts/physics-demo/src/scene.js`. For face acting, use a close-up and change one thing at a time: blink, eyes and head turn,
 then mouth, then brows and mood. In `stick.js`, negative `up` looks up; keep it above -0.8 or the brows slide under the hair.
+
+### Soft heads (the user asked for this: a little, and fluid)
+
+In the user's references the head is never rigid. It squashes wider, stretches taller, leans and settles smoothly, mostly on blinks, new
+expressions, head turns and landings. Measured: width-to-height varies 1-6% within a shot, and the edge moves 0.3-1.1% of the head radius per frame.
+It is one smooth motion, not a jittery redrawn outline.
+
+- Always pass `jelly: jelly(t, { seed, hits, vx, vy })` to `drawStick` (both are in `shorts/marathon-1904/src/stick.js`). Give every
+  character its own `seed`, and list a hit for each blink, expression change and bump: about .06 for a face change, .12-.17 for a bump.
+- Hair, face and hat move with the head, and the chin stays on the neck. Width changes are capped at 10%; more looked overdone.
