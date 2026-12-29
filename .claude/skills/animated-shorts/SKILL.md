@@ -128,6 +128,7 @@ Keep the characters original: match the drawing style, not the individuals.
   **Run it in a separate pass from the blur.** Sharing one pass wiped out every
   line in the video's first version.
 - Add micro animation: blinks, bounces, small light and camera changes.
+- Move things with weight: follow "Physics" below.
 
 ## 5. Check stills before rendering video
 
@@ -178,3 +179,23 @@ the user asks.
 - **Sounds must not be robotic.** The user found a crowd cheer built from filtered noise off-putting. Anything living or mechanical
   (crowds, animals, engines) needs a natural-sounding clip, such as ElevenLabs sound effects (about 8 credits each); code is fine
   only for simple hits and whooshes. Keep crowds below the voice and let them fade out. Reuse `shorts/marathon-1904/tools/sfx/`.
+
+### Physics
+
+Copy `scripts/physics.js` into the short's `src/` and use it instead of plain easing whenever something falls, flies, lands, swings or
+walks. The functions depend only on time, so renders stay identical. Check it with `node scripts/physics.test.mjs`. This is cartoon
+physics: start from the real motion, then exaggerate it for the joke. It does not detect collisions; work out contact points yourself.
+
+| Rule | How | Function |
+|---|---|---|
+| Weight | Heavy things barely bounce or squash and shake the camera; light things float (lower `g`) | `bounce`, `squash`, `shake` |
+| Falling, throwing | Speed up on the way down; throws follow an arc, never a straight line | `fall`, `arc`, `arcTime` |
+| Bouncing | Each bounce is lower and quicker, then stops | `bounce` |
+| Anticipation | Crouch before a jump, lean before a run, pull back before a throw: 0.15-0.3 s | `jump` |
+| Follow-through | Hats, hair, cloth and arms trail the body and settle late | `drag`, `spring` |
+| Squash and stretch | Wider when shorter, so the volume stays the same; never on rigid things such as signs and cars | `squash` |
+| Feet | Drive the walk from distance travelled, not time, so a planted foot never slides | `foot` |
+| Contact | Nothing sinks into the floor or passes through hands or props; landings get dust, a shadow and a sound on the same frame | - |
+
+Break a rule only as a clear joke, such as hanging in the air for 0.3 s before the fall. In the still checks, also step through
+the frames around every landing, throw and first step.
