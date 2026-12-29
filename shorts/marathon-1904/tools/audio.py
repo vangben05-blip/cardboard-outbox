@@ -1,5 +1,5 @@
 """Original music and effects made from scratch, mixed under the narration. Usage: audio.py public/voice.wav public/mix.wav"""
-import subprocess, sys
+import os, subprocess, sys
 import numpy as np
 from scipy.signal import butter, sosfilt
 from scipy.io import wavfile
@@ -65,35 +65,39 @@ for i,m in enumerate([48,60,64,67,72,76,84]): add(mus,59.15+i*.05,piano(m,.95),.
 for s,g in [(1.1,.13),(2.02,.11),(2.5,.10),(4.0,.08),(4.8,.09),(5.65,.09),(6.6,.13),(8.62,.09),(9.7,.07),(11.8,.13),(13.16,.12),(14.05,.07),(15.45,.08),(16.7,.12),(18.35,.07),(19.4,.10),(19.95,.09),(21.8,.09),(23.7,.09),(24.05,.06),(25.3,.10),(25.95,.08),(27.55,.13),(28.8,.13),(29.75,.13),(31.55,.09),(32.4,.13),(33.62,.08),(35.0,.13),(36.1,.13),(36.85,.11),(38.7,.10),(40.05,.10),(41.2,.08),(42.2,.13),(42.9,.12),(44.6,.09),(46.5,.10),(47.85,.09),(48.45,.09),(49.35,.10),(50.3,.08),(51.25,.10),(51.95,.13),(52.64,.09),(53.95,.10),(54.7,.12),(55.65,.12),(56.5,.13),(58.42,.13),(59.15,.12)]: add(fx,s-.2,whoosh(.62),g*.8)
 def clank(m=70): t=T(.3); return sum(np.sin(2*np.pi*hz(m)*r*t)*np.exp(-t*q) for r,q in [(1,14),(2.31,18),(3.87,25)])*.5
 def paper(d=.14): t=T(d); return filt(noise(d),(1800,7000),"band")*np.sin(np.pi*t/d)**.6
-def cheer(a, d, g=.12):
-    t=T(d); x=sum(filt(noise(d),(f,f*1.35),"band")*(1+.5*np.sin(2*np.pi*(3+i)*t+i)) for i,f in enumerate((480,760,1150,1900))); add(fx,a,x*np.minimum(1,t*6)*np.minimum(1,(d-t)*3),g)
+def clip(n):                                    # natural recordings-style clips made with ElevenLabs sound effects
+    r = subprocess.run(["ffmpeg","-v","error","-i",os.path.join(os.path.dirname(os.path.abspath(__file__)),"sfx",n+".mp3"),"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout
+    return np.frombuffer(r,np.float32).astype(float)
+CL = {n:clip(n) for n in ("crowd1","crowd2","small","dogs","car")}
+def play(n, a, d, db, off=0., fi=.12, fo=.5):   # db = loudness of the loudest half second
+    x = CL[n][int(off*SR):int((off+d)*SR)].copy(); t = np.arange(len(x))/SR; D = len(x)/SR
+    pk = np.sqrt(np.convolve(x*x,np.ones(SR//2)/(SR//2),"same").max()); add(fx,a,x/pk*np.clip(t/fi,0,1)*np.sin(np.pi/2*np.clip((D-t)/fo,0,1))**2,10**(db/20))
+_e = np.sqrt(np.convolve(CL["dogs"]**2,np.ones(960)/960,"same")); _hi = _e>.12*_e.max(); ON = [i for i in np.flatnonzero(_hi[1:]&~_hi[:-1])]; ON = [o for k,o in enumerate(ON) if k==0 or o-ON[k-1]>SR*.3]
 def steps(a, b, f, g=.13):
     t=a
     while t<b: add(fx,t,filt(thud(.09),700,"low"),g); add(fx,t,paper(.05),g*.25); t+=np.pi/f
-def engine(a, d, g=.10, f0=30):
-    t=T(d); p=2*np.pi*f0*t; x=(np.sign(np.sin(p))*.5+np.sin(p*2)*.6)*(1+.5*np.sin(p/2)); add(fx,a,filt(x+noise(d)*.15,900,"low")*np.minimum(1,t*8)*np.minimum(1,(d-t)*8),g)
+def engine(a, d, db=-30, off=2.): play("car",a,d,db,off,.15,.3)
 def horn(a, g=.13):
     for i,(o,d) in enumerate([(0,.13),(.18,.24)]): t=T(d); add(fx,a+o,filt(np.sign(np.sin(2*np.pi*311*t))+np.sign(np.sin(2*np.pi*392*t)),1500,"low")*np.minimum(1,t*60)*np.minimum(1,(d-t)*30)*.5,g)
-def bark(a, g=.26, p=1.):
-    t=T(.15); f=p*(520-1500*(t-.04)**2*20-900*t); add(fx,a,(np.sign(np.sin(2*np.pi*np.cumsum(f)/SR))*.4+filt(noise(.15),(500,2600),"band"))*np.exp(-t*20)*np.minimum(1,t*140),g)
+def bark(a, db, k): play("dogs",a,.5,db,max(0,ON[k%len(ON)]/SR-.03),.01,.2)
 def slide(a, d, f0, f1, g=.07): t=T(d); add(fx,a,np.sin(2*np.pi*np.cumsum(f0+(f1-f0)*t/d+14*np.sin(2*np.pi*6*t))/SR)*np.hanning(len(t))**.4,g)
-cheer(0,2.0,.10); steps(0,1.0,10); add(fx,1.0,bell(91,.6),.08); engine(2.02,2.0); horn(3.35); steps(9.75,11.2,8); engine(9.7,1.0,.09,36); bark(5.7,.14,1.2); bark(6.1,.14,1.2)
+play("crowd2",0,2.6,-27,.9,.05,.9); steps(0,1.0,10); add(fx,1.0,bell(91,.6),.08); engine(2.02,2.0); horn(3.35); steps(9.75,11.2,8); engine(9.7,1.0,-32,5); bark(6.0,-28,1)
 for t in (10.62,10.85,11.05): add(fx,t,filt(noise(.12),(500,1700),"band")*np.exp(-T(.12)*22),.30)
 slide(8.75,.65,320,980,.06); add(fx,9.42,bell(96,.6),.11); add(fx,11.35,clank(60),.12); add(fx,13.22,thud(),.35)
 for i in range(9): add(fx,14.3+i*.25,paper(.09),.07)
 steps(16.64,18.3,9)
 for i in range(6): add(fx,18.45+i*.085,clank(86-i),.13); add(fx,18.45+i*.085,filt(thud(.05),900,"low"),.2)
-slide(19.4,.42,700,240,.08); add(fx,19.25,paper(.3),.16); engine(19.95,.9,.17,40); horn(20.25,.10)
+slide(19.4,.42,700,240,.08); add(fx,19.25,paper(.3),.16); engine(19.95,.9,-28,7); horn(20.25,.10)
 for i in range(3): add(fx,20.98+i*.3,paper(.09),.22); add(fx,21.03+i*.3,clank(92),.10)
 add(fx,21.75,boing(.4),.10); steps(22.72,24.0,9); add(fx,24.12,filt(noise(.12),(900,4500),"band")*np.exp(-T(.12)*24),.42); add(fx,24.3,filt(noise(.1),(900,4500),"band")*np.exp(-T(.1)*28),.3); slide(24.8,.45,420,170,.08)
 t=T(.6); add(fx,25.35,filt(noise(.6),(180,420),"band")*np.hanning(len(t))*(1+.7*np.sin(2*np.pi*24*t)),.5); steps(25.95,27.4,10); steps(27.5,29.5,13,.10)
-for i,x in enumerate((27.6,27.78,28.0,28.3,28.5,28.78,29.0,29.3)): bark(x,.27*(.8 if i<5 else .45),[1,.8,1.15][i%3])
-steps(29.7,31.4,9); cheer(30.9,4.0,.19); add(fx,33.75,bell(98,.8),.10); add(fx,34.1,bell(103,.8),.07); add(fx,36.28,boing(.4),.11); steps(36.82,37.2,9); add(fx,37.25,filt(noise(.35),(500,1500),"band")*np.hanning(int(.35*SR)),.16)
-engine(38.12,2.2,.11); horn(38.6,.10); add(fx,40.38,thud(.5),.55); add(fx,40.38,filt(noise(.35),(300,2600),"band")*np.exp(-T(.35)*12),.4); add(fx,40.42,filt(noise(.75),(3000,8000),"band")*np.hanning(int(.75*SR)),.10)
+for i,x in enumerate((27.6,28.05,28.4,28.95,29.35)): bark(x,-23 if i<3 else -28,i)
+steps(29.7,31.4,9); play("crowd1",30.7,5.0,-22,.1,.5,1.6); add(fx,33.75,bell(98,.8),.10); add(fx,34.1,bell(103,.8),.07); add(fx,36.28,boing(.4),.11); steps(36.82,37.2,9); add(fx,37.25,filt(noise(.35),(500,1500),"band")*np.hanning(int(.35*SR)),.16)
+engine(38.12,2.25,-29,9); horn(38.6,.10); add(fx,40.38,thud(.5),.55); add(fx,40.38,filt(noise(.35),(300,2600),"band")*np.exp(-T(.35)*12),.4); add(fx,40.42,filt(noise(.75),(3000,8000),"band")*np.hanning(int(.75*SR)),.10)
 for i in range(3): add(fx,40.62+i*.17,clank(58-i*3),.13)
-add(fx,42.15,thud(),.75); add(fx,42.15,clank(50),.16); cheer(42.2,.6,.07); add(fx,43.3,bell(91,.9),.10); slide(45.0,.9,500,380,.045); add(fx,46.2,thud(),.42); steps(46.4,46.95,12)
+add(fx,42.15,thud(),.75); add(fx,42.15,clank(50),.16); add(fx,43.3,bell(91,.9),.10); slide(45.0,.9,500,380,.045); add(fx,46.2,thud(),.42); steps(46.4,46.95,12)
 for t,m in ((47.34,88),(47.97,79),(48.62,64)): add(fx,t+.08,clank(m),.17); add(fx,t+.08,thud(.15),.25)
-slide(49.45,.22,1500,2300,.05); slide(49.72,.18,1700,2400,.04); steps(50.3,51.7,9); cheer(51.5,1.15,.17); steps(53.95,54.6,12); cheer(54.75,.9,.12); engine(55.62,.86,.11); horn(56.05,.10); steps(56.5,57.9,11); cheer(57.3,2.7,.15); add(fx,57.95,bell(91,.8),.10)
+slide(49.45,.22,1500,2300,.05); slide(49.72,.18,1700,2400,.04); steps(50.3,51.7,9); play("crowd2",51.3,1.9,-24,.5,.3,.6); steps(53.95,54.6,12); play("small",54.7,1.2,-26,.4,.1,.4); engine(55.62,.86,-29,11); horn(56.05,.10); steps(56.5,57.9,11); play("crowd1",57.1,2.9,-25,.2,.4,.5); play("small",57.9,2.0,-29,.4,.2,.5); add(fx,57.95,bell(91,.8),.10)
 for x in (58.6,58.8,58.99,59.18): add(fx,x,filt(thud(.11),800,"low"),.5)
 horn(59.45,.09)
 raw = subprocess.run(["ffmpeg","-v","error","-i",sys.argv[1],"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout

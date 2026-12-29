@@ -175,3 +175,6 @@ the user asks.
 - Moves need rests. Typical zoom speed in the references is only 4-11% per second (90th percentile 63-124%): a quick move, then a
   near-still hold. Check with `node tools/camera.mjs` before rendering; a first version that never stopped moving had to be redone.
 - Characters do not receive shadows, so faces stay white under arches and trees.
+- **Sounds must not be robotic.** The user found a crowd cheer built from filtered noise off-putting. Anything living or mechanical
+  (crowds, animals, engines) needs a natural-sounding clip, such as ElevenLabs sound effects (about 8 credits each); code is fine
+  only for simple hits and whooshes. Keep crowds below the voice and let them fade out. Reuse `shorts/marathon-1904/tools/sfx/`.

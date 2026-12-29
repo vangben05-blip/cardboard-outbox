@@ -5,7 +5,7 @@
 - `src/stick.js`: the cast (version 2 design: fine outlines, uneven heads, long jointed limbs)
 - `src/props.js`: small painted things, dogs, crowd
 - `src/scene.js`: sets, acting, and the keyframed camera (`SHOTS`: time, position, look-at, roll)
-- `tools/cast.mjs`: cast sheet for approval; `voice.py`: tighten narration; `audio.py`: original ragtime and effects; `render.sh`: full render
+- `tools/cast.mjs`: cast sheet for approval; `voice.py`: tighten narration; `audio.py`: original ragtime and effects (crowd, dogs and car are ElevenLabs clips in `tools/sfx/`); `render.sh`: full render
 
 Build: `npm ci`, then `CHROME=/path/to/chrome-headless-shell bash tools/render.sh`
 
