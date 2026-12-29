@@ -172,3 +172,6 @@ the user asks.
 - `cameraAt` in `shorts/marathon-1904/src/scene.js` changes distance by a constant ratio, so a dive from 50 units to 3 feels even.
   Mix far aerials, face close-ups, low angles, small rolls and tracking shots, and land each move on a spoken word.
 - Narration 3.5-3.85 words/s with a new view about every 6-11 words.
+- Moves need rests. Typical zoom speed in the references is only 4-11% per second (90th percentile 63-124%): a quick move, then a
+  near-still hold. Check with `node tools/camera.mjs` before rendering; a first version that never stopped moving had to be redone.
+- Characters do not receive shadows, so faces stay white under arches and trees.
