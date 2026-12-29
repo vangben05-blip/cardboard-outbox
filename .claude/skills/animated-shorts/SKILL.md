@@ -164,6 +164,8 @@ the user asks.
 
 ### Approved design and camera (use these next time)
 
+- For a new short, start from `shorts/soldier-bear/`: `src/stage.js` holds the shared stage (moods, camera, soft heads, puffs) and its `stick.js` has the
+  largest cast. Animals live in their own files: `clever-hans/src/horse.js`, `soldier-bear/src/bear.js`.
 - The user approved the cast in `shorts/marathon-1904/src/stick.js`. Start from that file: add people to `CAST`, costumes to `COSTUME`,
   and send `node tools/cast.mjs OUT.png` for approval before animating. Heads must be wide, soft and slightly lopsided, never a
   circle, but not pointed or boxy either: use the `HEAD` outlines.
