@@ -65,6 +65,22 @@ reported a camera that was still in about 80% of frames; it really moved in
 | Transitions | Camera travels to the next moment, gliding ~23 frames, eased in and out |
 | Cuts | At most one hard cut in most videos |
 
+## Stick-figure variant
+
+Measured on five stick-figure shorts the user supplied (45-73 s each). Use these
+numbers when they ask for stick figures; `shorts/eiffel-tower/` is a working example
+to copy (`drawStick` in `src/art.js` has the faces, hats and costumes).
+
+| Element | Target |
+|---|---|
+| Head | Off-white, round, about 1/3 of the height, at least as wide as the body, lavender shade at the edge |
+| Body | Coloured pill with costume detail; thin black arms and legs straight from it, dot hands, line feet |
+| Faces | Half-lidded smug, happy arcs, ringed shock, wavy worry, blue sweat drops |
+| Views | A new view every 1.5-3 s: close-ups, prop inserts, wides. Replaces the "one hard cut" rule |
+| Colour | Brightness 88-152, contrast 45-55, saturation 98-140 (0-255). Heads stay white in warm light |
+| Captions | Small white heavy sans, black outline, 1-2 words, centred about 70% down |
+| Speech | 3.5-3.85 words per second |
+
 ## 4. Build
 
 - Use **three.js** for the scene and **Remotion** to render it frame by frame.
