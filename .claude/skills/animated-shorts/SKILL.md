@@ -69,17 +69,50 @@ reported a camera that was still in about 80% of frames; it really moved in
 
 Measured on five stick-figure shorts the user supplied (45-73 s each). Use these
 numbers when they ask for stick figures; `shorts/eiffel-tower/` is a working example
-to copy (`drawStick` in `src/art.js` has the faces, hats and costumes).
+to copy for story, sets, camera, captions and sound, which the user approved.
+**Do not reuse its characters unchanged:** the user said they don't look enough like
+the references. Redraw `drawStick` in `src/art.js` to the character sheet below.
 
 | Element | Target |
 |---|---|
-| Head | Off-white, round, about 1/3 of the height, at least as wide as the body, lavender shade at the edge |
-| Body | Coloured pill with costume detail; thin black arms and legs straight from it, dot hands, line feet |
-| Faces | Half-lidded smug, happy arcs, ringed shock, wavy worry, blue sweat drops |
 | Views | A new view every 1.5-3 s: close-ups, prop inserts, wides. Replaces the "one hard cut" rule |
 | Colour | Brightness 88-152, contrast 45-55, saturation 98-140 (0-255). Heads stay white in warm light |
 | Captions | Small white heavy sans, black outline, 1-2 words, centred about 70% down |
 | Speech | 3.5-3.85 words per second |
+
+### Character sheet
+
+Read by eye from close-ups of the five references, so treat numbers as approximate.
+Shares are of total height without hat. "Ours" is the rejected Eiffel Tower design.
+
+| Part | References | Ours (rejected) |
+|---|---|---|
+| Outline on the head | 3-4.5% of head width | about 9%, twice too heavy |
+| Legs | 37-43% of height; about 30% in the train video | about 27%, stumpy |
+| Head | 26-32% of height, 1.3-1.6x as wide as the body | 34%, 1.4x |
+| Arms and legs | 2-3% of height, visible knees and elbows, long L-shaped feet | 3.5%, straight tubes, short feet |
+| Body | Slim, narrow sloping shoulders, slightly wider rounded bottom | Wide box with square corners |
+
+- **Head:** a clean circle or soft egg, a little narrower at the chin. The face area
+  stays round: hair sits on top as a smooth cap over the upper quarter to third, with
+  a simple side parting and several fine highlight strands. Our jagged fringe cut the
+  face into a hexagon.
+- **Turned, not frontal:** heads are usually in three-quarter view, with eyes, nose
+  line and mouth all shifted towards what the character looks at.
+- **Eyes:** small upright black ovals (about 8% x 12% of head width) with a short lid
+  just touching the top, or white eyes with lids and pupils. Not long flat bars.
+- **Brows:** short, thick, always visible, clear of hair and hat. They carry the mood.
+- **Mouth:** small and off-centre when closed; when shouting, a large dark shape with
+  teeth and a pink tongue. Moustaches are full, curled shapes with a highlight, never
+  two thin dashes.
+- **Costume:** fine thin-line detail (lapel seams, stitching, pocket flaps, folds) with
+  soft painted shading, lit from the scene. Inner lines are thinner than the outline.
+- **Pose:** leaning, one hip out, hand on hip, bent knees. Not straight up and down.
+- **Range:** vary body shape, head shape and height between characters in one shot.
+
+Before building any scene, render the cast alone, place it beside reference close-ups at
+the same head size, fix the differences, and **show the user that sheet for approval**.
+Keep the characters original: match the drawing style, not the individuals.
 
 ## 4. Build
 
