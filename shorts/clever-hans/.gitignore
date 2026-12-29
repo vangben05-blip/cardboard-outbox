@@ -1,0 +1,5 @@
+node_modules
+out/
+/clever-hans.mp4
+public/mix.wav
+public/voice.wav
