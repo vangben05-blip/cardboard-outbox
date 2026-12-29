@@ -5,10 +5,7 @@ rendered from code with three.js and Remotion. No AI video and no downloaded
 models or footage. The music and effects are synthesised in `tools/audio.py`.
 The narrator is the ElevenLabs voice "Callan". Caption font: Luckiest Guy (Apache 2.0).
 
-## Not in the posting queue yet
-
-- **Title:** Australia Fought a War Against Birds... and Lost 🐦
-- **Description:** In 1932 Australia sent soldiers and machine guns to deal with 20,000 emus. It did not go well. #history #emuwar #australia #animation #shorts
+The posted copy is `videos/emu-war.mp4`; title, description and time are in `queue.json`.
 
 ## Facts
 
