@@ -199,3 +199,6 @@ physics: start from the real motion, then exaggerate it for the joke. It does no
 
 Break a rule only as a clear joke, such as hanging in the air for 0.3 s before the fall. In the still checks, also step through
 the frames around every landing, throw and first step.
+
+Worked example: `shorts/physics-demo/src/scene.js`. For face acting, use a close-up and change one thing at a time: blink, eyes and head turn,
+then mouth, then brows and mood. In `stick.js`, negative `up` looks up; keep it above -0.8 or the brows slide under the hair.
