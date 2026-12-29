@@ -254,7 +254,7 @@ export function buildFilm(canvas, W, H) {
     sky.position.set(s.x, 40, -95); clouds.position.x = s.x + t * 0.35; stars.position.x = s.x; const dark = s.m === 'night'; stars.visible = dark; clouds.visible = !dark;
     for (const [m, x, y, o] of dust) { m.position.x = x + Math.sin(t * 0.5 + o) * 0.25; m.position.y = y + Math.sin(t * 0.8 + o * 2) * 0.18; }
     act[s.x](sets[s.x], t);
-    let tint = C('tint').clone(); if (s.x === 300 && t > 36.95 && t < 38.0) { const d = 0.72 + 0.28 * Math.cos((t - 36.95) * 5 * 6.283); tint.multiply(new THREE.Color(d, d * 0.98, 0.5 + 0.5 * d)); }
+    let tint = C('tint').clone(); if (s.x === 300 && t > 36.95 && t < 38.0) { const d = 0.87 + 0.13 * Math.cos((t - 36.95) / 1.05 * 2 * 6.283); tint.multiply(new THREE.Color(d, d * 0.98, 0.5 + 0.5 * d)); }
     post(scene, cam, { focus: s.t === 3.55 && mix > 0.5 ? 34 : D, tint, lift: m1.lift, frame });
   };
 }
