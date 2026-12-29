@@ -175,3 +175,13 @@ the user asks.
 - Moves need rests. Typical zoom speed in the references is only 4-11% per second (90th percentile 63-124%): a quick move, then a
   near-still hold. Check with `node tools/camera.mjs` before rendering; a first version that never stopped moving had to be redone.
 - Characters do not receive shadows, so faces stay white under arches and trees.
+
+### Script rules the user asked for: open loops and humor
+
+- **Open loops.** Open one big question in the first 3 seconds with a claim that doesn't add up, and hold back a key piece of the
+  answer until the last 10 seconds. Stack small questions inside it, pay each off within 5-15 seconds, and open the next one just
+  before closing the last. End on a line that leads back into the opening line. Before voicing, list every loop with its open and
+  close time, and leave none unanswered.
+- **Humor.** Deadpan narration of absurd true facts, pictures that add to the joke instead of repeating the words, and a callback at
+  the end. Aim for a laugh every 5-8 seconds, with the funniest word last. Cut a joke that doesn't also move the story on.
+- These help hold attention; don't promise that a video will go viral.
