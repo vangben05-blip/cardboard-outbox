@@ -1,0 +1,113 @@
+---
+name: animated-shorts
+description: Make a vertical animated short with flat 2D characters in a real 3D world, rendered from code with three.js and Remotion (no AI video generator), or learn and match the visual style of reference shorts by measuring them frame by frame. Use when the user wants an animated short, a "2D characters in a 3D world" video, a paradox-hook explainer short, a style bible from reference videos, or asks why a render looks cheap next to a reference.
+---
+
+# Animated shorts, built in code
+
+Workflow from Mr omi's video "How to Make Viral Animated Shorts Using Claude
+(Full Workflow)", https://youtu.be/OtbLL6OBNE4, taken from its transcript.
+Numbers under "Style targets" are that creator's measurements of one channel's
+20 shorts. Use them as starting values; if the user has other references,
+measure those and let the new numbers win.
+
+**Core rule: measure, don't give an opinion.** An opinion can't be recreated; a
+number can.
+
+## 1. Study the references
+
+1. Collect about 20 good shorts in the target style. Ask the user for files or
+   links if there are none. Learn the style; don't reuse footage, characters,
+   scripts or audio.
+2. Cover every frame at 30 fps. Sampling a few frames misses the micro
+   animation, small camera moves and light changes that make the style work.
+3. Run the measuring tool on each video:
+   `python3 scripts/measure.py VIDEO --out DIR` (path relative to this skill;
+   needs ffmpeg, numpy, opencv-python-headless). It writes one contact sheet per 2 seconds
+   (60 frames each), plus cuts, brightness, contrast, saturation and camera
+   motion in `report.json`. Look at the sheets as well as the numbers.
+4. Transcribe the audio. Check that the track is the original language, not a
+   dub.
+5. Write a style bible: script formula, words per second, lighting, colour,
+   shadows, outlines, character proportions, camera, cuts, effects, sound.
+
+Recheck surprising numbers with a second method. In the video, the first tool
+reported a camera that was still in about 80% of frames; it really moved in
+65%, too slowly for a frame-to-frame comparison to see.
+
+## 2. Pick the story and write the script
+
+- Check that the reference channel hasn't already told the story. Drop it if so.
+- Check every fact (dates, counts, measurements) before writing. An odd true
+  detail often makes the best joke.
+- Structure:
+  1. **Paradox in the first sentence.** No intro, no setup. Example: "74
+     soldiers knock down an iron bridge just by walking across it."
+  2. **Escalation.**
+  3. **Pivot** to the real reason. 14 of the 20 references open it with
+     "You see".
+  4. **Payoff**, then one last line where the twist lands.
+- Delivery: almost 4 words per second, with practically no dead air.
+
+## 3. Style targets
+
+| Element | Target |
+|---|---|
+| Characters | Flat 2D, lit by the key light, casting real shadows |
+| Proportions | About 3.5 heads tall, round heads, thin limbs |
+| World | Real 3D geometry with black ink lines on roughly 3 of 4 edges |
+| Colour | Bold and saturated, warm highlights, cool blue shadows |
+| Darks | Deep, but never pure black; purple shadows at sunset |
+| Textures | Hand-painted look: visible grain, dark gaps between planks |
+| Depth | Blurred background, sharp character |
+| Lighting | Warm and bright for the setup, deep night blue from the pivot |
+| Camera | Slow push-ins in about 65% of frames |
+| Transitions | Camera travels to the next moment, gliding ~23 frames, eased in and out |
+| Cuts | At most one hard cut in most videos |
+
+## 4. Build
+
+- Use **three.js** for the scene and **Remotion** to render it frame by frame.
+  The creator started in Blender and moved over because three.js suits flat
+  characters in a 3D world.
+- Drive all motion from the frame number, never the wall clock or unseeded
+  randomness, so that every render is identical.
+- First make a test of about 5 seconds to agree the look with the user.
+- World: free 3D models whose licences allow the use, with textures painted in
+  code. Characters: drawn in code, with a set of faces (the video used 14).
+- Ink lines: a post effect that finds edges in the 3D world and draws them black.
+  **Run it in a separate pass from the blur.** Sharing one pass wiped out every
+  line in the video's first version.
+- Add micro animation: blinks, bounces, small light and camera changes.
+
+## 5. Check stills before rendering video
+
+Render stills from the start, middle and end of every shot and look at them.
+Fix these before a full render:
+
+- camera inside a building or flying past the character
+- objects blocking faces
+- wrong colours (the video had teal trees)
+- missing ink lines or invisible blur
+
+## 6. Close the gap to the reference
+
+Put your frames next to reference frames and measure both on the same topics:
+colour, ink lines, light and shadow, textures, characters, depth and framing,
+motion. Add sound. List each gap as "theirs / ours / fix", fix the largest
+first, then measure again. Typical causes of a cheap look: pastel flat colour,
+no outlines, plain textures, sharp backgrounds, chunky bodies, and camera moves
+that snap in 3 frames.
+
+The video ran this with subagents: seven measuring the gap (one per topic), one
+on sound, then four rebuilding camera, world, characters and final look. That is
+costly, so do it only if the user asks for agents; otherwise work through the
+topics yourself. If you do use agents: **split the files, not only the jobs.**
+Give each its own copy of the project and its own files, then merge file by file.
+
+## 7. Deliver
+
+Render 1080x1920 at 30 fps with audio unless told otherwise. Before handing it
+over, run `measure.py` on the result, view its sheets, and compare it with the
+targets. Report what still differs. Don't publish or schedule the video unless
+the user asks.
