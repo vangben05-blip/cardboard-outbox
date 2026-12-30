@@ -2,7 +2,7 @@
 # Renders in PARTS separate browsers (software GL uses one core per browser), then joins and adds sound.
 # CHROME=/path/to/chrome-headless-shell is optional.
 set -e
-cd "$(dirname "$0")/.."; P=${PARTS:-4}; N=2076; mkdir -p out/parts; B=${CHROME:+--browser-executable=$CHROME}
+cd "$(dirname "$0")/.."; P=${PARTS:-4}; N=$(node --input-type=module -e "import {DURATION} from './src/scene.js'; console.log(Math.round(30 * DURATION))"); mkdir -p out/parts; B=${CHROME:+--browser-executable=$CHROME}
 npx remotion bundle src/index.jsx --out-dir=out/bundle --log=error
 pids=(); : > out/parts/list.txt
 for ((i=0;i<P;i++)); do

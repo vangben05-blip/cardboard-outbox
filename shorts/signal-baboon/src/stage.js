@@ -84,7 +84,7 @@ export function makeStage(canvas, W, Hh) {
     const ext = clamp(D * 0.95, 6, 26); key.target.position.set(L.x, 0.5, Math.min(0, L.z) - ext * 0.12); key.position.copy(key.target.position).addScaledVector(m.dir, 45); key.target.updateMatrixWorld(); Object.assign(key.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 5, far: 95 }); key.shadow.camera.updateProjectionMatrix();
     lamp.intensity = s.lamp ? s.lamp[3] * (1 + Math.sin(t * 19) * 0.03) : 0; if (s.lamp) lamp.position.set(s.lamp[0], s.lamp[1], s.lamp[2]);
     for (const [n, g] of Object.entries(sets)) g.visible = n === s.s;
-    sky.position.set(L.x, 44, -112); clouds.position.x = L.x * 0.9 + t * 0.4; clouds.visible = !s.in; pn = 0; act[s.s](sets[s.s], t); for (; pn < puffs.length; pn++) puffs[pn].visible = false;
+    if (s.pov === 1) { sky.position.set(Pp.x + 170, 44, Pp.z); sky.rotation.y = clouds.rotation.y = -H; clouds.position.set(Pp.x + 65, 0, Pp.z - t * 0.4); } else { sky.position.set(L.x, 44, -112); sky.rotation.y = clouds.rotation.y = 0; clouds.position.set(L.x * 0.9 + t * 0.4, 0, 0); } clouds.visible = !s.in; pn = 0; act[s.s](sets[s.s], t); for (; pn < puffs.length; pn++) puffs[pn].visible = false;
     post(scene, cam, { blur: s.blur, focus: Math.max(2.5, D), tint: m.tint, lift: m.lift, frame });
   };
   return { renderer, scene, M, mat, flat, wall, add, box, cyl, pic, set, sets, glow, puff, trail, label, actor, prop, tree, houses, arch, q, jolt, hide, talk, sw, cast, put, run, wave, render };

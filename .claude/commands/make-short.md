@@ -45,6 +45,12 @@ SERIES LOOK
 - The one object being used in a shot is the most realistic thing in it: real
   materials, highlights and shadows, no ink outline (see `src/real.js` in
   `shorts/signal-baboon`). Characters, background and other objects stay flat.
+- Show 3-4 moments through the animal's own eyes while it does the job: its
+  paws on the tool at the bottom of the frame, the work or the staring people
+  ahead. The first comes straight after the hook, 1-2 seconds, as proof that
+  the animal really does the job; the hook shot from outside tells the viewer
+  whose eyes these are. Save the bigger ones for the job and the test (see `pov` shots and
+  `drawPaw` in `shorts/signal-baboon/src/scene.js`).
 
 PICTURES
 - The first frame must make sense and look odd with the sound off.
