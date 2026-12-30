@@ -20,7 +20,7 @@ const HEADS = {
   pear: (v) => V(v.x * (0.98 + v.y * 0.15), v.y * 1.0, v.z * (0.95 + v.y * 0.1)),
 };
 const WHO = {
-  sober: { head: 'pillow', r: 0.5, skin: '#dccdb8', hair: '#75564a', top: '#a9a0b4', legs: '#5b6786', shoe: '#efe6d2', w: 0.31, wt: 0.27, h: 0.8, leg: 0.72, arm: 0.105 },
+  sober: { head: 'pillow', r: 0.5, skin: '#dfc8a6', hair: '#75564a', top: '#a9a0b4', legs: '#5b6786', shoe: '#efe6d2', w: 0.31, wt: 0.27, h: 0.8, leg: 0.72, arm: 0.105 },
   drunk: { head: 'pillow', r: 0.5, skin: '#f7bd9b', hair: '#85584a', top: '#ff3d97', legs: '#3646b8', shoe: '#ffffff', w: 0.31, wt: 0.27, h: 0.8, leg: 0.72, arm: 0.105 },
   marcus: { head: 'loaf', r: 0.5, skin: '#b8835f', hair: '#4a3833', top: '#66778f', legs: '#97a2b6', shoe: '#b8835f', w: 0.38, wt: 0.51, h: 1.0, leg: 0.82, arm: 0.155 },
   ex: { head: 'pear', r: 0.47, skin: '#f7d0b5', hair: '#d9603f', top: '#2fa58e', legs: '#f3c4a4', shoe: '#f7a3bb', w: 0.27, wt: 0.22, h: 0.78, leg: 0.78, arm: 0.095 },
