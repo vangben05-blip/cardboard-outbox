@@ -226,6 +226,11 @@ The user asked for heads that look more uneven. Use `shorts/orbit-demo/src/stick
 fuller and lower, chin off centre, plus small lumps that differ per character. Keep the curves soft, with no points or corners. The shape
 swings over smoothly when the head turns. Put curls and hats on the outline, not on an oval.
 
+### Narrator
+
+The user wants an ElevenLabs voice called "Dan" for all narration, not Henry. Several voices have that name: use the id saved here, and ask if there is none yet.
+Voice id: not chosen yet.
+
 ### Information props (the user asked for these)
 
 All five of the user's references show facts on detailed objects inside the scene, never as floating graphics. Seen in them: a blueprint that
@@ -234,6 +239,8 @@ front page; price tags; a war map lit by a candle; an evidence board with two pi
 
 - Plan 3-5 per short, listed with the script: one that explains how the thing works, one that shows a number, one that returns changed at the end.
 - Give the main ones their own close-up of 1.5-3 s. The part being spoken about lights up, draws itself, flips or gets stamped on that exact word.
+- Zoom right in (asked for by the user): start with the whole prop in view, then push into the detail being spoken about (the row, the number, the stamp) and rest
+  there. Keep every big word fully in frame at the end of the push; check a still at about 95% of the shot.
 - Make them detailed 3D objects that suit the period: paper fibres, folds, pins, small print, wear, a shadow and a reflection. Tilt them; let a hand point.
 - Only 1-4 big words must be readable on a phone, clear of the caption line about 70% down. Small print is texture, but still true: no invented facts.
 
