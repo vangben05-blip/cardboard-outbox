@@ -39,6 +39,13 @@ Every short in this series opens with the same sentence shape:
   straight at us, with the danger or the oblivious humans behind it.
 - The 3 opening lines you show me are 3 different catches in this shape.
 
+SERIES LOOK
+- Every person gets a different lopsided head AND body shape (soft, uneven,
+  never pointed or boxy), so each is recognisable as a silhouette.
+- The one object being used in a shot is the most realistic thing in it: real
+  materials, highlights and shadows, no ink outline (see `src/real.js` in
+  `shorts/signal-baboon`). Characters, background and other objects stay flat.
+
 PICTURES
 - The first frame must make sense and look odd with the sound off.
 - Show a new view every 6-11 words: far wides, face close-ups, props, low angles.
