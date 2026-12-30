@@ -268,7 +268,7 @@ physics: start from the real motion, then exaggerate it for the joke. It does no
 | Follow-through | Hats, hair, cloth and arms trail the body and settle late | `drag`, `spring` |
 | Squash and stretch | Wider when shorter, so the volume stays the same; never on rigid things such as signs and cars | `squash` |
 | Feet | Drive the walk from distance travelled, not time, so a planted foot never slides | `foot` |
-| Contact | Nothing sinks into the floor or passes through hands or props; landings get dust, a shadow and a sound on the same frame | - |
+| Contact | Both feet fully on the surface, never over an edge: when a character moves, move its crate or stool too. Nothing sinks into the floor or passes through hands or props; landings get dust, a shadow and a sound on the same frame | - |
 
 Break a rule only as a clear joke, such as hanging in the air for 0.3 s before the fall. In the still checks, also step through
 the frames around every landing, throw and first step.
