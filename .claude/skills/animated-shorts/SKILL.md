@@ -180,7 +180,26 @@ the user asks.
 - Characters do not receive shadows, so faces stay white under arches and trees.
 - **Sounds must not be robotic.** The user found a crowd cheer built from filtered noise off-putting. Anything living or mechanical
   (crowds, animals, engines) needs a natural-sounding clip, such as ElevenLabs sound effects (about 8 credits each); code is fine
-  only for simple hits and whooshes. Keep crowds below the voice and let them fade out. Reuse `shorts/marathon-1904/tools/sfx/`.
+  only for simple hits and whooshes; for everyday sounds prefer earshot (below). Keep crowds below the voice and let them fade out. Reuse `shorts/marathon-1904/tools/sfx/`.
+
+### Sound effects with earshot
+
+The user asked for earshot (MIT, https://github.com/Leonxlnx/earshot) in this skill. It makes sound effects on the CPU with no credits; the
+realistic ones are learned from public-domain recordings. Use it for everyday sounds: falls, steps, drags, doors, cloth, water, wind, pops, whooshes.
+
+1. Install in its own environment, outside the repo, at the version that was checked for safety. Do not use `pip install earshot`: that is
+   another project. Review the code again before moving to a newer version.
+   `python3 -m venv "$SCRATCH/es" && "$SCRATCH/es/bin/pip" install "earshot @ git+https://github.com/Leonxlnx/earshot@613c86743cc912c1dbbbf7a8c54ac472184b5b05"`
+2. Make one clip per cue, straight into the short: `earshot make "a heavy bag dropped" -o tools/sfx/fall.mp3 --json`. Repeated sounds:
+   `--events 6 --dur 2`. Another take: `--seed 1`.
+3. **Read the answer; it always writes a file, even for the wrong thing.** Lines such as `makes no ...`, `nearest`, `not understood` or
+   `the pick is a guess` mean it is a stand-in ("a monkey chattering" gave a cafe). Search with `earshot sounds --search WORDS`, then name
+   the sound with `--sound ID`. Use only takes marked `clean`.
+4. Add the clip name to `CL` in the short's `tools/audio.py` and place it with `play()`. The hit is often late in the file: start the clip
+   at the cue time minus `peak_s`.
+5. Animals, crowds and voices: keep natural ElevenLabs clips unless the user prefers earshot's by ear. Never replace a sound the user
+   already approved without asking.
+6. Claude cannot hear. For a new kind of sound, send the user a short labelled A/B clip and let them choose.
 
 ### Rotating camera and realistic light (the user asked for both)
 
