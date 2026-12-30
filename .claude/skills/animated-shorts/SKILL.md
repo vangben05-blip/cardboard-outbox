@@ -207,6 +207,15 @@ The user asked for heads that look more uneven. Use `shorts/orbit-demo/src/stick
 fuller and lower, chin off centre, plus small lumps that differ per character. Keep the curves soft, with no points or corners. The shape
 swings over smoothly when the head turns. Put curls and hats on the outline, not on an oval.
 
+### Animals, sets and tall framing
+
+- `shorts/punch-monkey/src/monkey.js` has monkeys (baby to big, many poses and moods), a cuddle and plush toys. `src/world.js` and `src/surface.js` there are
+  the newest copies of the 3D stage: start new shorts from them.
+- Tall frame: at distance `d` only about `0.22 * d` is visible to each side of the look point. Two characters side by side need a distance of 4 to 5,
+  a group 6 or more. Check stills for cut-off faces after every camera change.
+- Black patches in a lit room mean a broken pixel in the reflection map. The guards at the top of that `surface.js` prevent it; keep them.
+- For a true story that ends sadly, turn playful into quiet well before the loss, show nothing graphic, and end on warmth.
+
 ### Physics
 
 Copy `scripts/physics.js` into the short's `src/` and use it instead of plain easing whenever something falls, flies, lands, swings or
