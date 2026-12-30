@@ -9,7 +9,8 @@ SR, BEAT, UNDER, FADE_IN, FADE_OUT = 48000, .484, 6, 1.5, 1.8     # UNDER: how m
 K = 60 / 123.5 / BEAT                                              # the song (123.5 bpm) is stretched 0.4% to the beat the dances are animated on
 BAR = lambda n: (.13 + n * 240 / 123.5) / K                        # seconds into the stretched song where bar n starts; bar 22 is the drop, bar 30 the end
 # name, voice, the footage scene (start, end), and for each side of it: (video time, the song bar that lands there)
-EP = {3: ('missing-hand', 'voice/episode-3-rant.mp3', (27.52, 29.32), (10.648, 6), (43.56, 22))}   # on the club's beat; the drop on Good evening
+EP = {3: ('missing-hand', 'voice/episode-3-rant.mp3', (27.52, 29.32), (10.648, 6), (43.56, 22)),
+      4: ('denise', 'voice/episode-4-rant.mp3', (27.62, 29.65), (11.132, 6), (45.012, 22))}   # on the club's beat; the drop on Good evening
 NAME, VOX, (A, B), ONE, TWO = EP[int(sys.argv[1])]; VID, TMP, OUT = f'out/{NAME}-nomusic.mp4', f'out/{NAME}-tmp.wav', f'out/{NAME}.mp4'
 def load(p, ch=1, *o): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, *o, '-ac', str(ch), '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float).reshape(-1, ch)
 rms = lambda x: np.sqrt((x ** 2).mean()); db = lambda x: 20 * np.log10(rms(x) + 1e-9)

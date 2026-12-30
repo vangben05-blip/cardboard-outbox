@@ -1,6 +1,8 @@
 # Episode 4: "Denise"
 
-DRAFT, waiting for approval. Ben wakes up at work in a burger place he has never worked at. Benji's lines are in *italics*.
+Finished: `out/denise.mp4` (47.3 s). `src/ep4.js`, `tools/voice4.py`, `tools/audio4.py`, `python3 tools/music.py 4`.
+
+Ben wakes up at work in a burger place he has never worked at. Benji's lines are in *italics*.
 
 1. Good morning. Drunk me has ruined my fucking life.
 2. I'm wearing a uniform. I don't work here.

@@ -6,7 +6,7 @@ description: Make an episode of the "Good morning. Drunk me has ruined my fuckin
 # Drunk Me episodes
 
 Work in `shorts/marcus/`. **Don't open or re-render old episodes to learn how things work: this file is the reference.** If something is missing, find it once, then add it here.
-Finished, never touch or re-render: Episode 1 `out/marcus.mp4`, Episode 2 `out/tramp-stamp.mp4`.
+Finished, never touch or re-render: Episode 1 `out/marcus.mp4`, Episode 2 `out/tramp-stamp.mp4`, Episode 3 `out/missing-hand.mp4`, Episode 4 `out/denise.mp4`.
 
 ## Steps, stopping for approval where it says so
 
@@ -56,7 +56,7 @@ It is one video against another, so these are likely reasons, not proof. Ask for
 11-14. He finds out the truth: a twist, then a second twist that tops it.
 15. "I'm never drinking again." 16. *"Good evening."*
 
-Every shot needs a picture that is funny with the sound off. Unused ideas: Belgium, Denise, the voice note, the proposal, the boss, the landlord, wrong house, the wardrobe, Big Kev's, the parents, five stars, wrong legs, lost property.
+Every shot needs a picture that is funny with the sound off. Unused ideas: Belgium, the voice note, the proposal, the boss, the landlord, wrong house, the wardrobe, Big Kev's, the parents, five stars, wrong legs, lost property.
 
 ## Voice
 
@@ -85,6 +85,9 @@ Set in `src/toy.js`: `toy(who, pose)`, feet at y 0, facing +z.
 - Usual cameras: full body `cam([0,1.3,6],[0,1.45,0],36)`, waist up `cam([0,1.95,4.6],[0,1.75,0.4],36)`, face `cam([0,1.98,3.9],[0,1.86,1.2],36)`.
 - `FILM` rows are `[start, end, caption height, scene(S, a)]`; `a.g` is the time in seconds, `a.L` loudness. Put every move on a spoken word. `a.cctv = ['03:12', 'PLACE']` makes it security footage. Neon club before, grey footage at shot 10, neon at the end.
 - Dances on a **0.484 s beat**, to match the song.
+
+- **Newest and quickest way to animate (Episode 4, `src/ep4.js`):** every time is looked up from the words, `w('DENISE', 2)` = the second time he says it, and rows are `[start, caption height, scene]`. Copy that file's bottom half. `FILM=ep4 node tools/shots.mjs out/x.jpg 0.72` draws one frame of every shot (13 s); `ONLY=7,9` for some.
+- From `src/ep4.js` (export when needed): `joint` (burger place), `counter, till, burger, fries, mascot, heatlamp, steam, queue(S, g, list, reach), tray, denise, boss`. Toy options: `uniform: 1` (stripes, badge, paper hat; `hat: [nod, tilt]`), `headset: 1`, `chips: 1`, `colors: {...}` to recolour anyone.
 
 ## Captions
 
