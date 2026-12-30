@@ -1,0 +1,5 @@
+// node tools/stills.mjs [3 4 ...] [--clean] : a still of each shot into stills/ (all of them by default), three browsers at a time
+import { open } from './page.mjs'; import { mkdirSync } from 'fs'; mkdirSync('stills', { recursive: true });
+const clean = process.argv.includes('--clean'), dir = clean ? 'stills/clean' : 'stills', A = process.argv.slice(2).filter((a) => a !== '--clean'); mkdirSync(dir, { recursive: true });
+const Q = A.length ? A : Array.from({ length: 18 }, (_, i) => String(i + 1));
+await Promise.all([0, 1, 2].map(async (w) => { const mine = Q.filter((_, i) => i % 3 === w); if (!mine.length) return; const { page, close } = await open(`import { still } from '/src/shots.js'; window.go=(n)=>still(n,c.getContext('2d'),1080,1920,${clean ? 0 : 1});`, 1080, 1920); for (const n of mine) { try { await page.evaluate((n) => window.go(n), n); await page.screenshot({ path: `${dir}/${n.padStart(2, '0')}.png` }); } catch (e) { console.log('shot', n, e.message.slice(0, 400)); } } await close(); }));
