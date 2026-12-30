@@ -121,7 +121,7 @@ clunk(at("years",.1),-24); play("train",A["years"],1.9,-26,3.2,.1,.6); toot(at("
 play("train",A["fired"],2.1,-30,2.4,.1,.4); add(fx,H+.02,thud(.35),.75); play("crowd1",H+.05,1.15,-24,.5,.05,.5); play("baboon",H+.15,.7,-23,1.45,.02,.25)
 v = np.zeros(N); x = np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",sys.argv[1],"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32)[:N]; v[:len(x)] = x
 env = np.clip(fftconvolve(np.abs(v),np.ones(SR//8)/(SR//8),"same")/.05,0,1)
-bed = mus*(1-.5*env)*.62; mix = v+bed+fx*(1-.25*env)*.9
+bed = mus*(1-.5*env)*.31; mix = v+bed+fx*(1-.25*env)*.9
 echo = np.zeros(N); d = int(.021*SR); echo[d:] = mus[:-d]; out = np.stack([mix+echo*.12,mix-echo*.12],1); f = np.ones(N); f[-SR//3:] = np.linspace(1,0,SR//3); out *= f[:,None]
 tmp = sys.argv[2]+".pre.wav"; wavfile.write(tmp,SR,out.astype(np.float32))
 subprocess.run(["ffmpeg","-v","error","-y","-i",tmp,"-af","loudnorm=I=-14:TP=-1.5:LRA=9","-ar","48000",sys.argv[2]],check=True); os.remove(tmp)
