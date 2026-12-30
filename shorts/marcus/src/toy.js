@@ -98,7 +98,7 @@ export function toy(who, p = {}) {
     if (p.tears) add(H, tube([0.05, 0.14, 0.26, 0.36].map((d) => { const X = x + s * (0.01 + d * 0.1), Y = y - d; return V(X, Y, fz(X, Y) + 0.008); }), (t) => 0.03 + 0.016 * t, { flat: 0.5, up: V(0, 0, 1) }), mat('#7fd0ff', { roughness: 0.2 })); }
   if (sober) for (const a of [0.6, -0.95]) { const b = on(box(0.12, 0.034, 0.012, 0.006), mat('#f7dfb8'), 0.27, -0.21, 0.004); b.rotation.z = a; }
   if (drunk && gone) { const my = ey - 0.18, on2 = (P, r, m, o = {}) => { add(H, tube(P.map(([x, d, z = 0]) => V(x, my + d, fz(x, my + d) + z)), r, { up: V(0, 0, 1), n: 30, ...o }), m).castShadow = false; }; const n = on(new THREE.SphereGeometry(0.052, 32, 24), mat('#ff5a50', { roughness: 0.45 }), 0.0, ey - 0.075, 0.012); n.scale.set(1.1, 0.95, 0.8);
-    if (!p.tears) { const f = 0.012 * sin((p.roll ?? 0) * 9); on2([[0.045, -0.03, 0.012], [0.06, -0.075, 0.032], [0.07 + f, -0.125, 0.034], [0.072 + f * 2, -0.165, 0.022]], (t) => 0.04 + 0.008 * sin(t * PI), mat('#ff7f95', { roughness: 0.35 }), { flat: 0.45 }); on2([[0.056, -0.066, 0.052], [0.063 + f * 0.5, -0.095, 0.056], [0.07 + f, -0.128, 0.055]], 0.005, mat('#d9546c')); on2([[-0.082, -0.03, 0.006], [-0.088, -0.09, 0.008], [-0.088, -0.15 - 0.02 * sin((p.roll ?? 0) * 3), 0.008]], (t) => 0.009 + 0.012 * t, mat('#bfeaff', { roughness: 0.1 }), { flat: 0.7 }); } }
+    if (!p.tears) { on2([[-0.082, -0.03, 0.006], [-0.088, -0.09, 0.008], [-0.088, -0.15 - 0.02 * sin((p.roll ?? 0) * 3), 0.008]], (t) => 0.009 + 0.012 * t, mat('#bfeaff', { roughness: 0.1 }), { flat: 0.7 }); } }
   mouth(H, M.mouth, fz, big ? -0.2 : ey - 0.18, ink, p.talk); parts.head = H; parts.upper = U; G.userData = { head: H, body: B, upper: U, parts }; return G;
 }
 function mouth(H, kind, fz, y, ink, talk = 0) {

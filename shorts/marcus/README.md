@@ -9,6 +9,7 @@ the gaps, and Sober Me is held together with FRAGILE tape in the same places. Ea
 - `src/shots.js`: the film. `FILM` holds each shot as [start, end, caption height, scene]; times are seconds into the voice track, so moves sit on spoken words. Benji's club dance is the 10.97, 13.13 and 13.96 shots, and `worm` is the worm.
 - `src/timing.js`: when each word lands and how loud the voice is per frame (drives mouths and captions). `tools/voice_cut.py` writes it.
 - `src/bed.js`: the bed seen from above. `src/studio.js`: renderer and lighting. `src/sculpt.js`: tubes and surface patches.
+- Benji's drunk look (`wasted` eyes, red nose, flushed cheeks, drool, slipping headband; no tongue out) is for Episode 2 onwards. The finished Episode 1 keeps his older, cleaner face: its code is commit 4347563, so rendering from here would change it.
 - Captions stay above 79% of the height, because TikTok covers the bottom fifth.
 - Build: `npm i`, `pip install numpy scipy`, `python3 tools/audio.py` (voice and effects into `public/mix.wav`), `node tools/render.mjs` (about 6 minutes, into `out/marcus.mp4`).
 - `node tools/avatar.mjs` draws the profile picture, `avatar.png`.
