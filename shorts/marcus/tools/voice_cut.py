@@ -1,5 +1,6 @@
-"""Ben's one take, gaps tightened, with Marcus and the ex cut in. python3 tools/voice_cut.py BEN MARCUS EX OUT [rant]
-rant: hardly any gaps, then 1.25x speed and slightly higher."""
+"""Ben's one take, gaps tightened, with Marcus's line and the ex cut in. python3 tools/voice_cut.py BEN MARCUS EX OUT [rant]
+rant: hardly any gaps, then 1.25x speed and slightly higher. Marcus's line there is Ben doing an impression of him
+(voice/ben-as-marcus.mp3). PRE and SLOT hold it where the animation expects it: "every" as the drawer opens, and the rest unmoved."""
 import json, os, re, subprocess, sys
 import numpy as np
 SR = 44100
@@ -23,6 +24,7 @@ def line(p):
     return fade(y * rms(b) / rms(y)), a
 # longer beats after: the little spoon, the footage, the meltdown, minus aura, last line
 HOLD = {4: 0.36, 5: 0.36, 20: 0.4, 21: 0.45, 23: 0.36, 35: 0.6}
+PRE, SLOT = 0.236, 3.196
 if RANT: HOLD = {M: 0.25, X: 0.25, 38: 0.6}
 parts, t, starts, spans = [], 0.0, [], []
 def put(y, gap, who='ben', src=0.0):
@@ -32,7 +34,10 @@ def put(y, gap, who='ben', src=0.0):
 edge = 0.0
 for i, (a, z) in enumerate(S, 1):
     src = max(0, edge - 0.05); put(fade(b[int(src * SR):int((a + 0.07) * SR)]), 0.0 if i == WANT else max(0, HOLD.get(i, 0.1 if RANT else 0.2) - 0.12), src=src)
-    if i == M: y, a0 = line(marcus); put(y, 0.4, 'marcus', a0)
+    if i == M:
+        y, a0 = line(marcus)
+        if RANT: put(np.zeros(1, np.float32), PRE, ''); put(y, SLOT - PRE - len(y) / SR, 'marcus', a0)
+        else: put(y, 0.4, 'marcus', a0)
     if i == X: y, a0 = line(ex); put(y, 0.35, 'ex', a0)
     edge = z
 y = np.concatenate(parts); y *= 0.89 / np.abs(y).max()
@@ -51,4 +56,4 @@ if RANT and os.path.exists(wf):
             V.append([w, (at + s1 - a) / k, (at + max(min(e0, z), s1 + 0.1) - a) / k, who])
     V.sort(key=lambda q: q[1])
     y = load(out); F = SR // 30; L = [float(np.sqrt((y[i:i + F] ** 2).mean())) for i in range(0, len(y), F)]; hi = float(np.percentile(L, 93))
-    open('src/timing.js', 'w').write('// written by tools/voice_cut.py\nexport default ' + json.dumps({'words': [[w, round(a, 3), round(e, 3), who] for w, a, e, who in V], 'level': [round(min(1, x / hi), 2) for x in L]}) + ';\n')
+    open('src/timing.js', 'w').write('// written by tools/voice_cut.py\nexport default ' + json.dumps({'words': [[w, round(a, 3), round(e, 3), 'ben' if who == 'marcus' else who] for w, a, e, who in V], 'level': [round(min(1, x / hi), 2) for x in L]}) + ';\n')
