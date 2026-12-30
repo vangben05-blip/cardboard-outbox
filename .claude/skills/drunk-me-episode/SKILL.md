@@ -1,0 +1,93 @@
+---
+name: drunk-me-episode
+description: Make an episode of the "Good morning. Drunk me has ruined my fucking life" series (Ben and Benji, 3D toy shorts for TikTok) - script, voice tags, stills, one-take voice, animation, effects, song edit, TikTok description. Use for any new episode or any change to Ben, Benji, their voice, look, music or captions. Everything needed is here, so don't re-read finished episodes.
+---
+
+# Drunk Me episodes
+
+Work in `shorts/marcus/`. **Don't open or re-render old episodes to learn how things work: this file is the reference.** If something is missing, find it once, then add it here.
+Finished, never touch or re-render: Episode 1 `out/marcus.mp4`, Episode 2 `out/tramp-stamp.mp4`.
+
+## Steps, stopping for approval where it says so
+
+1. **Script** -> `script-N.md`. Show it as a table: number, what we see, line. STOP.
+2. **Tagged script** (see Voice), added to the same file. STOP if the user wants to see it.
+3. **Stills**, one per shot -> `stills-N/`, `stills-N-sheet.png`. Look at every one yourself and fix it before sending the sheet. STOP.
+4. **Voice**: one take. Send it.
+5. **Animate** to the voice, add effects, render, edit in the song, check, send the video.
+6. **TikTok description** when asked: one main pick and a few others, lower case, a hook that doesn't spoil the twist, about 5 hashtags, and a pinned comment.
+
+Commit and push after each step. Never queue or publish until the user says so. Don't re-ask what is settled here.
+
+## The idea
+
+- **Ben** is sober: hungover, held together with FRAGILE tape. **Benji** is Drunk Me: comes apart at the joints with neon in the gaps.
+- 18+, cussing, Gen Z slang ("I'm cooked", "Pure aura", "king"), self-deprecating. No animals. Nothing sexual is ever shown.
+- Marcus is the ex's gentle giant boyfriend. He was the twist in 1 and 2, so use him sparingly.
+
+## Script shape: 16 shots, 45-50 s, about 145-165 words
+
+1. "Good morning. Drunk me has ruined my fucking life." (always, word for word)
+2. The clue, straight away. 3-4. It gets worse.
+5. Last thing I remember, I said "just one drink." *Benji: Trust me. [cocky lie].*
+6. It did/was not fucking [that lie].
+7-8. Public shame, ending "I'm cooked."
+9. In my head, [heroic version]. Pure aura.
+10. Then I see the [place] footage. *Benji screams something unhinged.*
+11-14. He finds out the truth: a twist, then a second twist that tops it.
+15. "I'm never drinking again." 16. *"Good evening."*
+
+Every shot needs a picture that is funny with the sound off. Unused ideas: Belgium, Denise, the voice note, the proposal, the boss, the landlord, wrong house, the wardrobe, Big Kev's, the parents, five stars, wrong legs, lost property.
+
+## Voice
+
+- ElevenLabs `eleven_v4`, the user's own voice named **"26 year old male yuhyuh"** (get its id from `voices_list_mine`). `generations_count: 1`, always **one take**. It does every character as an impression.
+- A tag in [brackets] before **every sentence**; CAPS on the word he hits; numbers spelled out ("twenty NINETEEN"; the caption shows 2019).
+- **Opening (Episode 3 on): starts groggy, then snaps into the rant:** `[groggy, hungover, hoarse, slow, barely awake] Ugh... good morning. [tired sigh] Drunk me has... [suddenly ranting, outraged] RUINED my fucking LIFE!` Keep it to about 2 seconds, and don't speed that part up.
+- Default: `[ranting, fast, exasperated]`, `[fast, horrified]`, `[yelling, outraged]`. "I'm COOKED" `[voice cracking]`. Benji `[drunk, slurring, cocky]`. Benji's footage scream `[flamboyant, camp, sassy, drunk, screaming]`. Ending `[long pause] [exhausted, furious] I'm NEVER drinking again! [pause] [drunk, smug, mischievously] Good evening.`
+- Rant cut: gaps down to about 0.1 s, 1.25x, slightly higher, longer beats before punchlines. `tools/voice2.py` does it; copy it to `voiceN.py`, change the files and `HOLD`, and write `src/timingN.js`. Word times: transcribe with `creative_transcribe_audio` (free). Tags come back as words: drop them. Check drawn-out words against the loudness.
+- `elevenlabsusercontent.com` is blocked here: use `fallback_download_url`. You can't hear audio, so ask the user to judge delivery.
+
+## Look
+
+Set in `src/toy.js`: `toy(who, pose)`, feet at y 0, facing +z.
+- **Ben** `sober`: tan `#dfc8a6`, bloodshot half-shut eyes, purple bags, stubble, sweat, flat hair, big green throw-up running over the tape. `ice: 1` ice pack, `duvet: 1` duvet cape, `rough: 0` clean face.
+- **Benji** `drunk`: droopy wandering eyes, red nose, flushed cheeks, drool, slipping blue headband, yellow throw-up. **Never the tongue out.** `apart: 0-1.8` opens the gaps.
+- `marcus`, `ex`, `nan`; strangers with `folk()`.
+- Pose: `mood` (tired dead worry shock dread fedup angry fury happy grin calm smug party yell cry sleep), `turn` (+ is screen right), `nod`, `tilt`, `lean`, `pitch`, `look: [x, y]`, `feet`, `arms: [left of screen, right of screen]`, each `{to, via, off}` in body space (hip = 0, shoulder about 0.7), or `null` for hidden. `tears`, `bare`, `shoes`, `clean: 1` (no throw-up), `item`/`hold`.
+- `arms[i].stump: 1`: an empty sleeve, no hand. `hand({...})`: a loose hand with fingers (Episode 3).
+- `piece(name)` one loose bit of Benji; `strip(points)` and `roll()` FRAGILE tape; `item('phone'|'shades'|'speaker'|'pan'|'brush')`.
+
+## Sets and helpers
+
+- From `src/shots.js`: `put, plane, words(sign), screen(phone picture), sparkle, cam(from, to, fov, roll), night(S, sign, colour, height), club(S, g), bedroom, kitchen, brick, windowAt, doorbell` (grey security camera), `caption1`; motion `spring, hit, drop, pan, shake, squash, act` (breathes, blinks, talks), `arms, m3, BEAT`, and `film({FILM, TIMING, END, DRUNK})`.
+- From `src/bed.js`: `bedSet(S, {bare, solo, ben})`, the bed from above.
+- Usual cameras: full body `cam([0,1.3,6],[0,1.45,0],36)`, waist up `cam([0,1.95,4.6],[0,1.75,0.4],36)`, face `cam([0,1.98,3.9],[0,1.86,1.2],36)`.
+- `FILM` rows are `[start, end, caption height, scene(S, a)]`; `a.g` is the time in seconds, `a.L` loudness. Put every move on a spoken word. `a.cctv = ['03:12', 'PLACE']` makes it security footage. Neon club before, grey footage at shot 10, neon at the end.
+- Dances on a **0.484 s beat**, to match the song.
+
+## Captions
+
+One word at a time, white with a black outline, **pink for Benji**, at 0.79 of the height or higher (TikTok covers the bottom fifth). Never cover the joke.
+
+## Song (Episode 3 on, every video)
+
+Voyage Voyage (Electro Edit), `music/voyage.m4a`. The repo is **public**, so it is git-ignored; ask the user for it if it's missing. `tools/music.py`: add cues to `EP`, run `python3 tools/music.py N`. The picture is copied, not re-rendered.
+- Muffled opening that **drops on "RUINED"**. Loud for the club, "Pure aura" and "Good evening" (bar 22 is the drop).
+- **Dead silence just before the funny word**, a tape-stop on falls and fails, muffled or tinny in quiet scenes, always ducked under the voice.
+- Also give a version without music. When posting, add the TikTok sound at volume 0.
+
+## Commands
+
+- Stills: `node tools/sheet.mjs N 540` (quick drafts in `out/`), `node tools/sheet.mjs N` (full size), add `3,8` for just those shots.
+- Animated frames: `FILM=epN node tools/stills.mjs out/x.jpg 3.7 27.5`
+- Effects: copy `tools/audio2.py`. Natural sounds; `tools/sfx/` has buzz, door, drawer, pieces, sizzle, tape, bus, busdoor, cameras, needle.
+- Render: `EP=N node tools/render.mjs`, about 5.5 min using all 4 cores. Run it in the background. Add the episode's names there first.
+- Check: length, about -14 LUFS, no black frames, a frame sheet of the whole film.
+
+## Learned the hard way
+
+- `receiveShadow` meshes also cast (VSM), so ceilings and frames darken faces: turn off both on set pieces.
+- Tapes, sparkles, hands and captions drift over the joke: check each still for what is covered.
+- A head out of frame or a prop too small is the usual mistake. Fill the frame.
+- Give every episode its own temp file names, so two can run at once.

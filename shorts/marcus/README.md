@@ -1,5 +1,7 @@
 # Marcus
 
+Making a new episode? Everything is in the `drunk-me-episode` skill (`.claude/skills/drunk-me-episode/SKILL.md`). The notes below are about the finished ones.
+
 Episode 1 of the "Good morning. Drunk me has ruined my life." series. Animated to `voice/episode-1-rant.mp3`; the finished video is waiting for approval. Not queued or published.
 
 Look: simple 3D toys made of balls, tubes and blocks. The series' own idea: Drunk Me comes apart at the joints with neon in
