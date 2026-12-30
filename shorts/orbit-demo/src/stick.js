@@ -50,13 +50,16 @@ export const CAST = {
 };
 
 /* ---------- head outlines, facing right: x is forward, 1 = half width / half height ---------- */
+// uneven on purpose (the user asked): slanted crown, one cheek fuller and lower than the other, chin off centre. Soft curves only, no corners
 const HEAD = {
-  egg: [[0.02, -1], [0.54, -0.87], [0.9, -0.48], [1, 0], [0.88, 0.47], [0.5, 0.85], [-0.04, 0.99], [-0.57, 0.84], [-0.91, 0.42], [-1, -0.1], [-0.88, -0.58], [-0.5, -0.9]],
-  shield: [[0, -0.98], [0.56, -0.87], [0.93, -0.48], [1, 0], [0.87, 0.48], [0.52, 0.87], [0.04, 1.02], [-0.5, 0.86], [-0.88, 0.44], [-1, -0.04], [-0.93, -0.52], [-0.56, -0.88]],
-  acorn: [[0, -0.98], [0.5, -0.86], [0.86, -0.44], [1.02, 0.08], [0.9, 0.52], [0.5, 0.88], [-0.04, 0.99], [-0.56, 0.87], [-0.94, 0.48], [-1.03, 0.04], [-0.86, -0.46], [-0.5, -0.86]],
-  loaf: [[0, -0.95], [0.55, -0.86], [0.9, -0.5], [1, 0], [0.93, 0.48], [0.6, 0.86], [0.06, 0.98], [-0.54, 0.9], [-0.92, 0.54], [-1.02, 0.02], [-0.9, -0.5], [-0.55, -0.87]],
-  jowl: [[0.02, -0.96], [0.52, -0.87], [0.86, -0.5], [0.97, -0.02], [0.98, 0.42], [0.7, 0.84], [0.12, 1], [-0.5, 0.93], [-0.94, 0.58], [-1.02, 0.12], [-0.88, -0.44], [-0.5, -0.87]],
+  egg: [[-0.12, -1.02], [0.46, -0.87], [0.88, -0.45], [0.98, 0.06], [0.93, 0.52], [0.57, 0.92], [0.02, 1.01], [-0.5, 0.79], [-0.86, 0.36], [-1.05, -0.16], [-1.0, -0.62], [-0.64, -0.97]],
+  shield: [[0.1, -0.93], [0.62, -0.95], [1.0, -0.6], [1.06, -0.08], [0.9, 0.44], [0.62, 0.86], [0.12, 1.01], [-0.46, 0.89], [-0.84, 0.52], [-0.97, 0.04], [-0.89, -0.46], [-0.5, -0.8]],
+  acorn: [[0.06, -0.99], [0.52, -0.84], [0.83, -0.4], [1.0, 0.1], [1.02, 0.5], [0.7, 0.9], [0.08, 0.99], [-0.52, 0.88], [-0.92, 0.55], [-0.98, 0.08], [-0.93, -0.46], [-0.48, -0.9]],
+  loaf: [[0.04, -0.9], [0.58, -0.94], [0.97, -0.62], [1.02, -0.06], [0.9, 0.43], [0.62, 0.8], [0.1, 0.96], [-0.52, 1.0], [-0.98, 0.64], [-1.08, 0.1], [-0.91, -0.42], [-0.5, -0.76]],
+  jowl: [[-0.08, -0.97], [0.44, -0.86], [0.82, -0.48], [0.98, 0.02], [1.04, 0.45], [0.76, 0.89], [0.18, 1.04], [-0.46, 0.89], [-0.88, 0.55], [-1.03, 0.1], [-0.96, -0.46], [-0.6, -0.88]],
 };
+// every character also gets its own small lumps, so no two heads match
+const LUMP = {}, lump = (c) => (LUMP[c.head + c.hair + c.hh] ??= (() => { let k = 7; for (const ch of c.head + c.hair + c.hh + c.w) k = (k * 31 + ch.charCodeAt(0)) % 9973; return [k % 6.28, (k * 1.7) % 6.28, (k * 2.9) % 6.28]; })());
 /* ---------- soft heads: they squash, stretch, lean and settle like jelly, always smoothly ----------
    hits = [[time, strength]]: + squashes wide first, - stretches tall first; about .06 for a blink or new expression, .14 for a bump
    vx, vy = how far the head trails the body (drag() in physics.js). Returns { a: width change, k: lean, h: [bulge, its angle] } */
@@ -66,10 +69,15 @@ export const jelly = (t, { seed = 0, hits = [], vx = 0, vy = 0, idle = 1 } = {})
   a -= Math.min(0.08, Math.abs(vy) * 0.28); const R = (x, m) => Math.round(Math.min(m, Math.max(-m, x)) * 1000) / 1000;
   return { a: R(a, 0.1), k: R(k, 0.1), h: [R(idle * 0.011 + n * 0.12, 0.03), R((t * 0.9 + seed) % TAU, 7)] };
 };
-export const headPath = (g, c, r, hh, f, h) => { const P = HEAD[c.head].map(([x, y]) => { const q = h ? 1 + h[0] * (Math.cos(2 * Math.atan2(y, x) - h[1]) + 0.6 * Math.cos(3 * Math.atan2(y, x) + h[1] * 1.3)) : 1; return [x * r * f * q, y * hh * q]; }), n = P.length, k = 0.172; g.moveTo(...P[0]); for (let i = 0; i < n; i++) { const a = P[(i + n - 1) % n], b = P[i], d = P[(i + 1) % n], e = P[(i + 2) % n]; g.bezierCurveTo(b[0] + (d[0] - a[0]) * k, b[1] + (d[1] - a[1]) * k, d[0] - (e[0] - b[0]) * k, d[1] - (e[1] - b[1]) * k, d[0], d[1]); } g.closePath(); };
+const side = (turn) => Math.max(-1, Math.min(1, turn * 3));
+// f: which way the head faces, -1..1. The lopsided shape swings over smoothly as the head turns, it never flips in one frame
+const outline = (c, r, hh, f, h) => { const S = HEAD[c.head], N = S.length, m = (f + 1) / 2, L = lump(c), P = S.map(([a, b], i) => { const M = S[(N - i) % N], x = a * m - M[0] * (1 - m), y = b * m + M[1] * (1 - m), t = Math.atan2(y, x), q = 1 + 0.02 * Math.sin(2 * t + L[0]) + 0.022 * Math.sin(3 * t + L[1]) + 0.013 * Math.sin(4 * t + L[2]) + (h ? h[0] * (Math.cos(2 * t - h[1]) + 0.6 * Math.cos(3 * t + h[1] * 1.3)) : 0); return [x * r * q, y * hh * q]; }); return P; };
+// a point on the outline in the direction of angle a, so curls sit on the uneven edge instead of on an oval
+const onHead = (P, a) => { const dx = Math.cos(a), dy = Math.sin(a); for (let i = 0; i < P.length; i++) { const A = P[i], B = P[(i + 1) % P.length], ex = B[0] - A[0], ey = B[1] - A[1], D = dx * ey - dy * ex, t = (A[0] * ey - A[1] * ex) / D, u = (A[0] * dy - A[1] * dx) / D; if (t > 0 && u >= 0 && u <= 1) return [dx * t, dy * t]; } return P[0]; };
+export const headPath = (g, c, r, hh, f, h) => { const P = outline(c, r, hh, f, h), n = P.length, k = 0.172; g.moveTo(...P[0]); for (let i = 0; i < n; i++) { const a = P[(i + n - 1) % n], b = P[i], d = P[(i + 1) % n], e = P[(i + 2) % n]; g.bezierCurveTo(b[0] + (d[0] - a[0]) * k, b[1] + (d[1] - a[1]) * k, d[0] - (e[0] - b[0]) * k, d[1] - (e[1] - b[1]) * k, d[0], d[1]); } g.closePath(); };
 /* ---------- face: everything slides towards `turn` (-1..1) ---------- */
 function face(g, c, p, r, hh) {
-  if (c.mask) { const u = (p.turn ?? 0.5) * r * 0.27, v = (p.up || 0) * 5 + 3; g.save(); g.beginPath(); headPath(g, c, r, hh, (p.turn ?? 0.5) >= 0 ? 1 : -1, p.jelly?.h); g.clip(); sh(g, '#3c3a54', () => g.rect(-r * 1.3, v - 12, r * 2.6, 23), 2); for (const s of [-1, 1]) ov(g, u + s * r * 0.34, v, 9.5, 9, '#fdfaf6', 1.6); g.restore(); }
+  if (c.mask) { const u = (p.turn ?? 0.5) * r * 0.27, v = (p.up || 0) * 5 + 3; g.save(); g.beginPath(); headPath(g, c, r, hh, side(p.turn ?? 0.5), p.jelly?.h); g.clip(); sh(g, '#3c3a54', () => g.rect(-r * 1.3, v - 12, r * 2.6, 23), 2); for (const s of [-1, 1]) ov(g, u + s * r * 0.34, v, 9.5, 9, '#fdfaf6', 1.6); g.restore(); }
   const { mood = 'calm', turn = 0.5, up = 0, talk = 0, blink = 0 } = p, u = turn * r * 0.27, v = up * 5 + 3, sp = r * 0.36, ex = [u - sp * (turn > 0 ? 1.0 : 0.9), u + sp * (turn > 0 ? 0.9 : 1.0)], sc = [turn < -0.3 ? 0.9 : 1, turn > 0.3 ? 0.9 : 1];
   const B = c.hair, wide = mood === 'shock' || mood === 'dizzy' || mood === 'worry';
   ex.forEach((x, i) => { const s = sc[i], o = i ? 1 : -1;
@@ -102,7 +110,7 @@ function hair(g, c, turn, r, hh) {
   const f = turn >= 0 ? 1 : -1, H = vg(g, 0, -hh, 0, hh * 0.2, c.hi === '#e4e0ea' ? '#b8b3c4' : c.hair, c.hair), Y = (y) => y * hh, X = (x) => x * r;
   const strand = (w, a, pts) => { g.globalAlpha = a; ln(g, w, pts.map((p) => p.map((v, k) => (k % 2 ? Y(v) : X(v)))), c.hi); g.globalAlpha = 1; };
   g.save(); g.scale(f, 1);
-  if (c.style === 'curly') { const n = 8; sh(g, H, () => { for (let k = 0; k <= n; k++) { const a = Math.PI * 0.92 + (k / n) * Math.PI * 1.12; const x = Math.cos(a) * r * 1.0, y = Math.sin(a) * hh * 0.98; k ? g.arc(x, y, 7, a - 1.7, a + 1.7) : g.moveTo(x, y); } g.closePath(); }, 2.7); g.restore(); return; }
+  if (c.style === 'curly') { const n = 8, E = outline(c, r, hh, side(turn)); sh(g, H, () => { for (let k = 0; k <= n; k++) { const a = Math.PI * 0.92 + (k / n) * Math.PI * 1.12; const [px, y] = onHead(E, Math.atan2(Math.sin(a) * hh, Math.cos(a) * r * f)), x = px * f; k ? g.arc(x, y, 7, a - 1.7, a + 1.7) : g.moveTo(x, y); } g.closePath(); }, 2.7); g.restore(); return; }
   g.save(); g.beginPath(); headPath(g, c, r, hh, 1); g.clip();
   const edge = { // hairline from the back of the head to the front
     part: () => { g.moveTo(X(-1.2), Y(0.3)); g.lineTo(X(-0.84), Y(0.3)); g.bezierCurveTo(X(-0.8), Y(-0.02), X(-0.76), Y(-0.3), X(-0.5), Y(-0.46)); g.quadraticCurveTo(X(-0.24), Y(-0.62), X(-0.08), Y(-0.5)); g.bezierCurveTo(X(0.24), Y(-0.62), X(0.74), Y(-0.5), X(1.2), Y(-0.02)); },
@@ -151,7 +159,7 @@ export function drawStick(g, p) {
   // head
   const r = c.hr, hh = c.hh; g.save(); g.translate(f * 1.5, -h - hh * 0.84); g.rotate(tilt - lean * 0.5);
   if (p.jelly) { const { a, k } = p.jelly; g.translate(0, hh * 0.9); g.transform(1 + a, 0, k, 1 / (1 + a), 0, 0); g.translate(0, -hh * 0.9); }   // the chin stays on the neck
-  const egg = () => headPath(g, c, r, hh, f, p.jelly?.h);
+  const egg = () => headPath(g, c, r, hh, side(turn), p.jelly?.h);
   if (c.style === 'curly' && !back) hair(g, c, turn, r, hh);
   sh(g, '#fdfaf6', egg, 0); g.save(); g.beginPath(); egg(); g.clip(); const q = g.createRadialGradient(-r * 0.25, -hh * 0.3, r * 0.55, -r * 0.05, -hh * 0.08, r * 1.16); q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(0.6, 'rgba(214,200,232,.35)'); q.addColorStop(1, 'rgba(158,136,190,.85)'); g.fillStyle = q; g.fillRect(-r - 3, -hh - 9, r * 2 + 6, hh * 2 + 14); g.restore();
   if (back) { sh(g, vg(g, -r, -hh, r, hh, c.hi, c.hair, c.hair), egg, LW); if (c.mask) { g.save(); g.beginPath(); egg(); g.clip(); for (let i = -4; i <= 4; i++) ln(g, 1.6, [[i * r * 0.2, -hh], [i * r * 0.3, 0, i * r * 0.21, hh]], c.hi); sh(g, '#4a4468', () => g.rect(-r * 1.2, -hh * 0.2, r * 2.4, hh * 0.42), 2.4); g.restore(); sh(g, '#4a4468', () => { g.moveTo(0, 0); g.lineTo(-15, 13); g.lineTo(-5, 17); g.lineTo(0, 3); g.lineTo(8, 19); g.lineTo(16, 11); g.closePath(); }, 2.4); } } else { if (c.style !== 'curly') hair(g, c, turn, r, hh); else { g.save(); g.beginPath(); egg(); g.clip(); sh(g, c.hair, () => { g.moveTo(-r * 1.2, hh * 0.05); g.quadraticCurveTo(-r * 0.8, -hh * 0.44, 0, -hh * 0.5); g.quadraticCurveTo(r * 0.8, -hh * 0.44, r * 1.2, hh * 0.05); g.lineTo(r * 1.2, -hh * 1.3); g.lineTo(-r * 1.2, -hh * 1.3); g.closePath(); }, 2.6); g.restore(); } sh(g, null, egg, LW); face(g, c, p, r, hh); }

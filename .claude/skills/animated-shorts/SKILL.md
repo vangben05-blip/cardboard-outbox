@@ -201,6 +201,12 @@ Worked example: `shorts/orbit-demo/`. Start new shorts from its `src/world.js`, 
 - `post.js` adds contact shadows in corners and a glow round lights. If a lamp sits inside a model, turn off that model's shadow or it
   blocks its own beam.
 
+### Uneven heads
+
+The user asked for heads that look more uneven. Use `shorts/orbit-demo/src/stick.js` (it replaces the older copies): slanted crown, one cheek
+fuller and lower, chin off centre, plus small lumps that differ per character. Keep the curves soft, with no points or corners. The shape
+swings over smoothly when the head turns. Put curls and hats on the outline, not on an oval.
+
 ### Physics
 
 Copy `scripts/physics.js` into the short's `src/` and use it instead of plain easing whenever something falls, flies, lands, swings or
