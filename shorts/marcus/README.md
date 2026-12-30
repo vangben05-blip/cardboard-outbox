@@ -20,13 +20,13 @@ the gaps, and Sober Me is held together with FRAGILE tape in the same places. Ea
 - `node tools/avatar.mjs` draws the profile picture, `avatar.png`.
 - Check frames: `node tools/stills.mjs out/sheet.jpg 1.2 14.3` puts those seconds on one sheet. `node tools/cast.mjs cast.png` redraws the cast.
 - Ben voices Marcus's one line as an impression (`voice/ben-as-marcus.mp3`); `voice/marcus.mp3` is no longer used in the rant cut.
-- No music is baked in: the TikTok sound is added when posting. `tools/sfx/` are ElevenLabs sound effects.
+- Episodes 1 and 2 have no music baked in: the TikTok sound is added when posting. `tools/sfx/` are ElevenLabs sound effects.
 - `stills/` are the pictures from before the animation.
 - The earlier flat stick-figure cast is in this folder's git history.
 
 ## Music (Episode 3 onwards)
 
-- Every new episode gets the series song, Voyage Voyage (Electro Edit), mixed into the video and edited to the jokes: dead silence on punchlines, tape-stops on falls, muffled or tinny in quiet scenes, loud drops for the club and "Good evening". It drops back under the voice. Episodes 1 and 2 are finished without it; leave them alone.
-- `tools/music.py`: add the episode's cue list to `EP`, then `python3 tools/music.py N`. It copies the picture and writes `out/<name>-music.mp4`. The cue lists for 1 and 2 were only used to test it.
+- Every new episode gets the series song, Voyage Voyage (Electro Edit), at one steady level all the way through, faded in and out and silent only for the camera footage scene.
+- `tools/music.py`: add the episode to `EP`, then `python3 tools/music.py N`. It copies the picture and writes `out/<name>.mp4`.
 - Animate dances on a 0.484 s beat so they land on the song.
 - The song goes in `music/voyage.m4a`. It is git-ignored because this repo is public, so it has to be supplied again in a new session.

@@ -19,7 +19,7 @@ Ben does every voice himself. Lines in *italics* are Benji.
 15. I'm never drinking again.
 16. *Good evening.*
 
-Music: dead silence on 4 ("MY hand"), 8 (the heart), 12 and the middle finger in 14. Tape-stop on 6. Loud for 5, 9 and 16. Soft and romantic, muffled, for brunch.
+Music: the song at one steady level throughout, silent only for the club footage (10), faded in and out.
 
 ## With voice tags (one take)
 
