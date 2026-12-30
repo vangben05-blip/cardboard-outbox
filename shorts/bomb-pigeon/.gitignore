@@ -1,0 +1,5 @@
+node_modules
+out/
+/signal-baboon.mp4
+public/mix.wav
+public/voice.wav

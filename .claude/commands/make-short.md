@@ -47,14 +47,14 @@ SERIES ENDING
   its own shot, 2-3 seconds, with the animal looking straight at us.
 
 SERIES LOOK
-Example files are in `shorts/signal-baboon`. If that folder is missing, they are
-still on another branch: `git fetch origin claude/bold-davinci-516ip6`, then
-`git show FETCH_HEAD:shorts/signal-baboon/src/real.js` (same for the others).
 - Every person gets a different lopsided head AND body shape (soft, uneven,
   never pointed or boxy), so each is recognisable as a silhouette.
-- The one object being used in a shot is the most realistic thing in it: real
-  materials, highlights and shadows, no ink outline (see `src/real.js` in
-  `shorts/signal-baboon`). Characters, background and other objects stay flat.
+- The one object being used in a shot is the most detailed thing in it (see
+  `src/real.js` in `shorts/signal-baboon`). The rest of the set is solid too:
+  real materials, sunlight or lamplight, shadows and reflections. Only the
+  characters are flat drawings, with a shaded side and a bright rim.
+- The camera swings round the characters in most shots, then rests (`y` in
+  `PLAN`). Not in the shots through the animal's own eyes.
 - Show 3-4 moments through the animal's own eyes while it does the job: its
   paws on the tool at the bottom of the frame, the work or the staring people
   ahead. The first comes straight after the hook, 1-2 seconds, as proof that
@@ -63,6 +63,10 @@ still on another branch: `git fetch origin claude/bold-davinci-516ip6`, then
   `drawPaw` in `shorts/signal-baboon/src/scene.js`).
 
 PICTURES
+- Plan the six checks from the skill in the shot list: each scene's main colour,
+  what is close to the camera, and what the hands are doing.
+- Put the facts on 3-5 detailed objects in the scene (blueprint, counter, map,
+  newspaper), as in "Information props" in the skill. List them with the script.
 - The first frame must make sense and look odd with the sound off.
 - Show a new view every 6-11 words: far wides, face close-ups, props, low angles.
 - Zoom in AND out with big, quick moves, then hold nearly still. Land each move
@@ -87,6 +91,9 @@ STOP AND SHOW ME
 BEFORE THE FINAL RENDER
 - Look at stills from the start, middle and end of every shot. Fix blocked
   faces, sliding feet, objects passing through each other and bad framing.
+- Go through "Match the references: six checks" in the skill (zooming out, few
+  cuts, white faces, depth, colour variety, busy hands). Fix any that miss and
+  give me the six results with the video.
 - Run the camera check, then measure the finished video against the skill's
   targets.
 - Name the 3 weakest moments, fix them, and tell me what still falls short.

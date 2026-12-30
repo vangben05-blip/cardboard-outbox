@@ -164,6 +164,9 @@ the user asks.
 
 ### Approved design and camera (use these next time)
 
+- **Newest stage: start new shorts from `shorts/bomb-pigeon/`** (glides, white faces, props, light blending). The older folders below are for their casts and animals.
+- Older starting point, `shorts/soldier-bear/`: `src/stage.js` holds the shared stage (moods, camera, soft heads, puffs) and its `stick.js` has the
+  largest cast. Animals live in their own files: `clever-hans/src/horse.js`, `soldier-bear/src/bear.js`.
 - The user approved the cast in `shorts/marathon-1904/src/stick.js`. Start from that file: add people to `CAST`, costumes to `COSTUME`,
   and send `node tools/cast.mjs OUT.png` for approval before animating. Heads must be wide, soft and slightly lopsided, never a
   circle, but not pointed or boxy either: use the `HEAD` outlines.
@@ -176,9 +179,100 @@ the user asks.
 - Moves need rests. Typical zoom speed in the references is only 4-11% per second (90th percentile 63-124%): a quick move, then a
   near-still hold. Check with `node tools/camera.mjs` before rendering; a first version that never stopped moving had to be redone.
 - Characters do not receive shadows, so faces stay white under arches and trees.
+- **Glide, don't always cut** (added after comparing with the references, which have 1-13 hard cuts). `viewAt` in `shorts/bomb-pigeon/src/stage.js`
+  does it: give a shot `g` (seconds) and the camera travels there from the shot before, pulling back on the way and blending the light. Use it between
+  places in one set that are 6 or more units apart. If the two places overlap, keep the same characters in both shots, or cut. Draw every prop
+  the camera passes (nothing unset or black), and check stills just before and after each change. Glides over bare table look dull: cut there.
+- Run `node tools/camera.mjs` on the plan before showing stills: zooming out at least 19%, with several big pull-backs and dives of 2-3x.
+- White faces: `uWhite` in the same file keeps skin, coats and white feathers neutral in warm or night light.
 - **Sounds must not be robotic.** The user found a crowd cheer built from filtered noise off-putting. Anything living or mechanical
   (crowds, animals, engines) needs a natural-sounding clip, such as ElevenLabs sound effects (about 8 credits each); code is fine
-  only for simple hits and whooshes. Keep crowds below the voice and let them fade out. Reuse `shorts/marathon-1904/tools/sfx/`.
+  only for simple hits and whooshes; for everyday sounds prefer earshot (below). Keep crowds below the voice and let them fade out. Reuse `shorts/marathon-1904/tools/sfx/`.
+
+### Sound effects with earshot
+
+The user asked for earshot (MIT, https://github.com/Leonxlnx/earshot) in this skill. It makes sound effects on the CPU with no credits; the
+realistic ones are learned from public-domain recordings. Use it for everyday sounds: falls, steps, drags, doors, cloth, water, wind, pops, whooshes.
+
+1. Install in its own environment, outside the repo, at the version that was checked for safety. Do not use `pip install earshot`: that is
+   another project. Review the code again before moving to a newer version.
+   `python3 -m venv "$SCRATCH/es" && "$SCRATCH/es/bin/pip" install "earshot @ git+https://github.com/Leonxlnx/earshot@613c86743cc912c1dbbbf7a8c54ac472184b5b05"`
+2. Make one clip per cue, straight into the short: `earshot make "a heavy bag dropped" -o tools/sfx/fall.mp3 --json`. Repeated sounds:
+   `--events 6 --dur 2`. Another take: `--seed 1`.
+3. **Read the answer; it always writes a file, even for the wrong thing.** Lines such as `makes no ...`, `nearest`, `not understood` or
+   `the pick is a guess` mean it is a stand-in ("a monkey chattering" gave a cafe). Search with `earshot sounds --search WORDS`, then name
+   the sound with `--sound ID`. Use only takes marked `clean`.
+4. Add the clip name to `CL` in the short's `tools/audio.py` and place it with `play()`. The hit is often late in the file: start the clip
+   at the cue time minus `peak_s`.
+5. Animals, crowds and voices: keep natural ElevenLabs clips unless the user prefers earshot's by ear. Never replace a sound the user
+   already approved without asking.
+6. Claude cannot hear. For a new kind of sound, send the user a short labelled A/B clip and let them choose.
+
+### Rotating camera and realistic light (the user asked for both)
+
+Worked example: `shorts/orbit-demo/`. Its `src/world.js`, `src/surface.js` and `src/post.js` show how it works; the cast is still
+`stick.js` and `bear.js`. Characters stay flat and inked; the world behind them must look solid, shaded and real.
+
+- **Swing round the characters.** Use `orbitAt` keys `[time, yaw, pitch, distance, look, roll]`, with moves of 60-140 degrees that pass
+  close to crates, barrels or a shoulder. Never interpolate the camera position in a straight line. Swing, then rest.
+- **Flat people always turn to face the camera** (`card`, `put`). Give each one a `face` direction in the world: they then show a cheek
+  or their back as the camera passes. The bear has no back view, so keep the camera in front of it. Held items use `hold`.
+- **Dress all 360 degrees**: sky dome, mountains, tents and trees in a ring. Check stills at every 40 degrees for things that block the shot.
+- **Light tells the story.** One clear source per scene (low sun, lantern, searchlight, moon), a cool shadow colour against a warm light,
+  and a change of light on the big moment. Characters get a shaded side and a bright rim on the side of the real light source.
+- **Real surfaces**: `surface(kind, ramp)` gives colour, bumps and roughness for sand, cloth, paint, wood, rock, rust and leaf. Round the
+  edges and add small parts (planks, nails, treads, mirrors, handles). Bare boxes and cones look cheap.
+- **Reflections**: `reflect` photographs the set so metal, glass and paint mirror it, and `S.pool` is water that mirrors the characters.
+  A pool only shows if it lies inside the bottom of the frame; leave no stones in it.
+- `post.js` adds contact shadows in corners and a glow round lights. If a lamp sits inside a model, turn off that model's shadow or it
+  blocks its own beam.
+
+### Uneven heads
+
+The user asked for heads that look more uneven. Use `shorts/orbit-demo/src/stick.js` (it replaces the older copies): slanted crown, one cheek
+fuller and lower, chin off centre, plus small lumps that differ per character. Keep the curves soft, with no points or corners. The shape
+swings over smoothly when the head turns. Put curls and hats on the outline, not on an oval.
+
+### Narrator
+
+The user wants an ElevenLabs voice called "Jake" for all narration (not Henry or Dan). Many voices have that name: always use the id saved here.
+Voice id: `wGWR1ft7NNNIMFQ2lJeQ` ("Jake - Energetic Social Media Creator", model eleven_v4), chosen by the user from samples.
+
+### Information props (the user asked for these)
+
+All five of the user's references show facts on detailed objects inside the scene, never as floating graphics. Seen in them: a blueprint that
+draws itself, with measurements and a red IMPOSSIBLE stamp; a "YEARS AT WAR" flip counter that comes back at the end as "DAYS OF PEACE"; a newspaper
+front page; price tags; a war map lit by a candle; an evidence board with two piles of photos; a tray of 100 coins; a magnifying glass; a tape measure.
+
+- Plan 3-5 per short, listed with the script: one that explains how the thing works, one that shows a number, one that returns changed at the end.
+- Give the main ones their own close-up of 1.5-3 s. The part being spoken about lights up, draws itself, flips or gets stamped on that exact word.
+- Zoom right in (asked for by the user): start with the whole prop in view, then push into the detail being spoken about (the row, the number, the stamp) and rest
+  there. Keep every big word fully in frame at the end of the push; check a still at about 95% of the shot.
+- Make them detailed 3D objects that suit the period: paper fibres, folds, pins, small print, wear, a shadow and a reflection. Tilt them; let a hand point.
+- Only 1-4 big words must be readable on a phone, clear of the caption line about 70% down. Small print is texture, but still true: no invented facts.
+
+### Match the references: six checks for every short (the user asked for all of these)
+
+From comparing the pigeon short with the user's five references. Plan them with the shot list, check them in the stills, and report each one,
+with its number, when you show the finished video. Limits for 4-6 are our own starting values, not measurements.
+
+| # | Check | Target |
+|---|---|---|
+| 1 | Zooming out | 19-35% of the time (`node tools/camera.mjs`), and at least 6 big moves of 2x or more, some in and some out |
+| 2 | Hard cuts | As few as the story allows; references have 1-13. Glide (`g`) between places in one set; cut only to a different place or into the animal's eyes |
+| 3 | White faces | Heads, coats and white feathers stay white in warm and night light (`uWhite`). Compare a sunset, a lamp and a night still |
+| 4 | Depth | At least 1 shot in 3 has something big and close to the camera (shoulder, hand, tool, magnifying glass, plant), partly out of frame and soft. No large empty floor at the bottom: lower the camera, move closer or put a prop there. Never cover a face, a prop's words or the captions |
+| 5 | Colour variety | Give every scene its own main colour in the shot list (blue night, teal, yellow, sunset, green). No colour family in more than about 40% of the shots, and never 3 scenes in a row alike. Vary walls and floors too, not only the light |
+| 6 | Busy hands | In most shots with people, a hand does something to an object: stamps, points at, holds, throws, writes, pulls. The hand touches the object, and the action lands on the spoken word. No more than 2 shots in a row of people only standing and reacting |
+
+### Animals, sets and tall framing
+
+- `shorts/punch-monkey/src/monkey.js` has monkeys (baby to big, many poses and moods), a cuddle and plush toys. `src/world.js` and `src/surface.js` there are
+  the newest copies of the 3D stage: use `shorts/bomb-pigeon/` for new shorts.
+- Tall frame: at distance `d` only about `0.22 * d` is visible to each side of the look point. Two characters side by side need a distance of 4 to 5,
+  a group 6 or more. Check stills for cut-off faces after every camera change.
+- Black patches in a lit room mean a broken pixel in the reflection map. The guards at the top of that `surface.js` prevent it; keep them.
+- For a true story that ends sadly, turn playful into quiet well before the loss, show nothing graphic, and end on warmth.
 
 ### Rotating camera and realistic light (the user asked for both)
 
@@ -214,7 +308,7 @@ physics: start from the real motion, then exaggerate it for the joke. It does no
 | Follow-through | Hats, hair, cloth and arms trail the body and settle late | `drag`, `spring` |
 | Squash and stretch | Wider when shorter, so the volume stays the same; never on rigid things such as signs and cars | `squash` |
 | Feet | Drive the walk from distance travelled, not time, so a planted foot never slides | `foot` |
-| Contact | Nothing sinks into the floor or passes through hands or props; landings get dust, a shadow and a sound on the same frame | - |
+| Contact | Both feet fully on the surface, never over an edge: when a character moves, move its crate or stool too. Nothing sinks into the floor or passes through hands or props; landings get dust, a shadow and a sound on the same frame | - |
 
 Break a rule only as a clear joke, such as hanging in the air for 0.3 s before the fall. In the still checks, also step through
 the frames around every landing, throw and first step.
