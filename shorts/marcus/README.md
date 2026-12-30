@@ -1,11 +1,17 @@
 # Marcus
 
-Episode 1 of the "Good morning. Drunk me has ruined my life." series. Cast and a still of all 18 shots, waiting for approval. Nothing is animated yet.
+Episode 1 of the "Good morning. Drunk me has ruined my life." series. Animated to `voice/episode-1-rant.mp3`; the finished video is waiting for approval. Not queued or published.
 
 Look: simple 3D toys made of balls, tubes and blocks. The series' own idea: Drunk Me comes apart at the joints with neon in
 the gaps, and Sober Me is held together with FRAGILE tape in the same places. Each head has its own shape.
 
 - `src/toy.js`: the cast (`toy(who, pose)`), moods, props and the poses on the sheet. `apart: 0-1` opens Drunk Me's gaps.
-- `src/shots.js`: the 18 shots: set, poses, camera and caption for each. `src/bed.js`: the bed seen from above. `src/studio.js`: renderer and lighting. `src/sculpt.js`: tubes and surface patches.
-- `npm i`, then `node tools/cast.mjs cast.png` and `node tools/stills.mjs` (`--clean` leaves the captions off).
+- `src/shots.js`: the film. `FILM` holds each shot as [start, end, caption height, scene]; times are seconds into the voice track, so moves sit on spoken words. Benji's club dance is the 10.97, 13.13 and 13.96 shots, and `worm` is the worm.
+- `src/timing.js`: when each word lands and how loud the voice is per frame (drives mouths and captions). `tools/voice_cut.py` writes it.
+- `src/bed.js`: the bed seen from above. `src/studio.js`: renderer and lighting. `src/sculpt.js`: tubes and surface patches.
+- Captions stay above 79% of the height, because TikTok covers the bottom fifth.
+- Build: `npm i`, `pip install numpy scipy`, `python3 tools/audio.py` (voice and effects into `public/mix.wav`), `node tools/render.mjs` (about 6 minutes, into `out/marcus.mp4`).
+- Check frames: `node tools/stills.mjs out/sheet.jpg 1.2 14.3` puts those seconds on one sheet. `node tools/cast.mjs cast.png` redraws the cast.
+- No music is baked in: the TikTok sound is added when posting. `tools/sfx/` are ElevenLabs sound effects.
+- `stills/` are the pictures from before the animation.
 - The earlier flat stick-figure cast is in this folder's git history.
