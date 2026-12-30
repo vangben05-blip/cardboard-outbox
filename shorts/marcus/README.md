@@ -11,6 +11,7 @@ the gaps, and Sober Me is held together with FRAGILE tape in the same places. Ea
 - `src/bed.js`: the bed seen from above. `src/studio.js`: renderer and lighting. `src/sculpt.js`: tubes and surface patches.
 - Benji's drunk look (`wasted` eyes, red nose, flushed cheeks, drool, slipping headband; no tongue out) is for Episode 2 onwards. The finished Episode 1 keeps his older, cleaner face: its code is commit 4347563, so rendering from here would change it.
 - Ben's hungover look (bloodshot half-shut eyes, purple bags, tan skin, stubble, sweat, flat hair; `ice: 1` adds the ice pack) is also for Episode 2 onwards. `rough: 0` removes the bags, stubble, sweat and flat hair.
+- From Episode 2 on, both wear the big throw-up stain: green and dripping over the tape on Ben, fresh and yellow on Benji. `avatar.png` was drawn before it, on purpose.
 - Captions stay above 79% of the height, because TikTok covers the bottom fifth.
 - Build: `npm i`, `pip install numpy scipy`, `python3 tools/audio.py` (voice and effects into `public/mix.wav`), `node tools/render.mjs` (about 6 minutes, into `out/marcus.mp4`).
 - `node tools/avatar.mjs` draws the profile picture, `avatar.png`.
