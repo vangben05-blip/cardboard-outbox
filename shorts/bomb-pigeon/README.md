@@ -6,3 +6,10 @@ Status: script stage, waiting for approval. Checked against search summaries of 
   24 birds kept at home and tested for six years (Army article quoting C. V. Cline, Aviation History, 2005), "chuckling scientists" (Warfare History Network).
 - Invented or inferred: the pigeon "thinks it's getting lunch", the "secret weapon eats seeds" line, any hats and faces.
 - Left out: the Navy tried the idea again from 1948 to 1953 (Project Orcon) and dropped it.
+
+## Information props
+1. Bomb blueprint that draws itself: nose, screen, pigeon; arrows light up on "slides left / pecks left / steers left".
+2. Tally board, three pigeons with a vote light each: two agree, one is outvoted ("majority wins").
+3. Government cheque for $25,000, stamped on the amount.
+4. Project folder, "PROJECT PIGEON", stamped CANCELLED on "cancel".
+5. Flip counter "YEARS SINCE LAST PECK": runs 0 to 6, then one peck sends it back to 0 (the counter itself is invented).

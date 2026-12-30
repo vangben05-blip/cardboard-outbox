@@ -63,6 +63,8 @@ SERIES LOOK
   `drawPaw` in `shorts/signal-baboon/src/scene.js`).
 
 PICTURES
+- Put the facts on 3-5 detailed objects in the scene (blueprint, counter, map,
+  newspaper), as in "Information props" in the skill. List them with the script.
 - The first frame must make sense and look odd with the sound off.
 - Show a new view every 6-11 words: far wides, face close-ups, props, low angles.
 - Zoom in AND out with big, quick moves, then hold nearly still. Land each move

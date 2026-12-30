@@ -226,6 +226,17 @@ The user asked for heads that look more uneven. Use `shorts/orbit-demo/src/stick
 fuller and lower, chin off centre, plus small lumps that differ per character. Keep the curves soft, with no points or corners. The shape
 swings over smoothly when the head turns. Put curls and hats on the outline, not on an oval.
 
+### Information props (the user asked for these)
+
+All five of the user's references show facts on detailed objects inside the scene, never as floating graphics. Seen in them: a blueprint that
+draws itself, with measurements and a red IMPOSSIBLE stamp; a "YEARS AT WAR" flip counter that comes back at the end as "DAYS OF PEACE"; a newspaper
+front page; price tags; a war map lit by a candle; an evidence board with two piles of photos; a tray of 100 coins; a magnifying glass; a tape measure.
+
+- Plan 3-5 per short, listed with the script: one that explains how the thing works, one that shows a number, one that returns changed at the end.
+- Give the main ones their own close-up of 1.5-3 s. The part being spoken about lights up, draws itself, flips or gets stamped on that exact word.
+- Make them detailed 3D objects that suit the period: paper fibres, folds, pins, small print, wear, a shadow and a reflection. Tilt them; let a hand point.
+- Only 1-4 big words must be readable on a phone, clear of the caption line about 70% down. Small print is texture, but still true: no invented facts.
+
 ### Animals, sets and tall framing
 
 - `shorts/punch-monkey/src/monkey.js` has monkeys (baby to big, many poses and moods), a cuddle and plush toys. `src/world.js` and `src/surface.js` there are
