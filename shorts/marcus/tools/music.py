@@ -1,5 +1,5 @@
 """The series song (Voyage Voyage, Electro Edit), edited to an episode and laid under its finished video. The picture is copied, never re-rendered.
-python3 tools/music.py 2     (episode 1 or 2) -> out/<name>-music.mp4
+python3 tools/music.py 2     (or 1, 3) -> out/<name>-music.mp4
 Needs music/voyage.m4a, which is not in the repo: the repo is public and the song isn't ours."""
 import re, subprocess, sys
 import numpy as np
@@ -28,7 +28,15 @@ EP = {
   (25.2, 26.74, 4, 25.2, 'open', -1, 'cut'), (29.17, 30.56, 6, 29.17, 'tinny', -1, 'cut'), # the footage; what it says /
   (33.32, 36.0, 24, 33.32, 'full', 3, 'cut'), (36.0, 37.32, 26, 36.0, 'muffled', 1, 'cut'), # EX'S BOYFRIEND, bus doors; don't be mad, king
   (37.32, 38.58, 18, 37.42, 'full', 2, 'cut'),                                            # and he's got one too / his just says
-  (42.68, 44.8, 22, 42.808, 'full', 5, 'end')])}
+  (42.68, 44.8, 22, 42.808, 'full', 5, 'end')]),
+ 3: ('out/missing-hand-nomusic.mp4', 'voice/episode-3-rant.mp3', 'missing-hand', [
+  (0, 1.74, 0, 0, 'muffled', 0, 'cut'), (1.78, 3.36, 4, 1.8, 'full', 0, 'cut'),             # drops on RUINED; stops for the empty sleeve
+  (5.02, 6.38, 8, 5.02, 'tinny', 0, 'cut'), (8.95, 10.2, 4, 8.95, 'muffled', 0, 'cut'),     # out of the phone; trying to remember
+  (10.24, 13.22, 22, 10.648, 'full', 5, 'cut'),                                            # the club / it did NOT
+  (15.05, 17.62, 6, 15.05, 'muffled', 1, 'cut'), (20.95, 21.78, 14, 20.96, 'full', 4, 'tape'), # from / 2019; HEART / cooked
+  (22.68, 25.93, 14, 22.7, 'full', 4, 'tape'), (26.0, 27.5, 4, 26.0, 'open', -1, 'cut'),    # pure aura; the footage / the scream
+  (28.45, 29.3, 22, 28.46, 'full', 5, 'cut'), (30.66, 33.1, 12, 30.66, 'full', 0, 'cut'),   # he throws it; brunch / she goes
+  (37.46, 38.34, 18, 37.47, 'full', 3, 'cut'), (43.6, 45.5, 22, 43.56, 'full', 5, 'end')])} # ENGAGED; Good evening
 VID, VOX, NAME, CUES = EP[int(sys.argv[1])]; TMP = f'out/{NAME}-tmp.wav'
 def load(p, ch=1, *o): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, *o, '-ac', str(ch), '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float).reshape(-1, ch)
 k = 60 / 123.5 / BEAT; song = load('music/voyage.m4a', 2, '-af', f'atempo={k:.6f}'); base = load(VID)[:, 0]; N = len(base)

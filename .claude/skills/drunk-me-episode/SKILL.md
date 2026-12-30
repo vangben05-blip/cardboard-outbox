@@ -62,9 +62,9 @@ Every shot needs a picture that is funny with the sound off. Unused ideas: Belgi
 
 - ElevenLabs `eleven_v4`, the user's own voice named **"26 year old male yuhyuh"** (get its id from `voices_list_mine`). `generations_count: 1`, always **one take**. It does every character as an impression.
 - A tag in [brackets] before **every sentence**; CAPS on the word he hits; numbers spelled out ("twenty NINETEEN"; the caption shows 2019).
-- **Opening (Episode 3 on): starts groggy, then snaps into the rant:** `[groggy, hungover, hoarse, slow, barely awake] Ugh... good morning. [tired sigh] Drunk me has... [suddenly ranting, outraged] RUINED my fucking LIFE!` Keep it to about 2 seconds, and don't speed that part up.
+- **Opening, every episode:** `[ranting, fast, exasperated] Good morning! [ranting, outraged] Drunk me has RUINED my fucking LIFE.` Ranting from the first word. (A groggy opening was tried on paper and dropped by the user.)
 - Default: `[ranting, fast, exasperated]`, `[fast, horrified]`, `[yelling, outraged]`. "I'm COOKED" `[voice cracking]`. Benji `[drunk, slurring, cocky]`. Benji's footage scream `[flamboyant, camp, sassy, drunk, screaming]`. Ending `[long pause] [exhausted, furious] I'm NEVER drinking again! [pause] [drunk, smug, mischievously] Good evening.`
-- Rant cut: gaps down to about 0.1 s, 1.25x, slightly higher, longer beats before punchlines. `tools/voice2.py` does it; copy it to `voiceN.py`, change the files and `HOLD`, and write `src/timingN.js`. Word times: transcribe with `creative_transcribe_audio` (free). Tags come back as words: drop them. Check drawn-out words against the loudness.
+- Rant cut: gaps down to about 0.1 s, 1.25x, slightly higher, longer beats before punchlines. `tools/voice3.py` does it: copy it to `voiceN.py`, save the take as `voice/ben-N.mp3` and the words (without the [tags]) as `voice/words-N.json`, then fill `P`: words in each stretch of sound and the beat after it. It writes `src/timingN.js`. Word times: transcribe with `creative_transcribe_audio` (free). Tags come back as words: drop them. Check drawn-out words against the loudness.
 - `elevenlabsusercontent.com` is blocked here: use `fallback_download_url`. You can't hear audio, so ask the user to judge delivery.
 
 ## Look
@@ -80,7 +80,7 @@ Set in `src/toy.js`: `toy(who, pose)`, feet at y 0, facing +z.
 ## Sets and helpers
 
 - From `src/shots.js`: `put, plane, words(sign), screen(phone picture), sparkle, cam(from, to, fov, roll), night(S, sign, colour, height), club(S, g), bedroom, kitchen, brick, windowAt, doorbell` (grey security camera), `caption1`; motion `spring, hit, drop, pan, shake, squash, act` (breathes, blinks, talks), `arms, m3, BEAT`, and `film({FILM, TIMING, END, DRUNK})`.
-- From `src/ep2.js`: `folk, PEOPLE, street, swoosh, rays`. In `src/ep3.js`: `cafe, table, toast, mimosa, taxi, heart, phone(height, draw)`; export them when needed.
+- From `src/ep2.js`: `folk, PEOPLE, street, swoosh, rays`. In `src/ep3.js`: `cafe, brunchSign, poster, rainAt, rose, bits` (confetti), `table, toast, mimosa, taxi, heart, phone(height, draw)`; export them when needed.
 - From `src/bed.js`: `bedSet(S, {bare, solo, ben})`, the bed from above.
 - Usual cameras: full body `cam([0,1.3,6],[0,1.45,0],36)`, waist up `cam([0,1.95,4.6],[0,1.75,0.4],36)`, face `cam([0,1.98,3.9],[0,1.86,1.2],36)`.
 - `FILM` rows are `[start, end, caption height, scene(S, a)]`; `a.g` is the time in seconds, `a.L` loudness. Put every move on a spoken word. `a.cctv = ['03:12', 'PLACE']` makes it security footage. Neon club before, grey footage at shot 10, neon at the end.
@@ -101,8 +101,8 @@ Voyage Voyage (Electro Edit), `music/voyage.m4a`. The repo is **public**, so it 
 
 - Stills: `node tools/sheet.mjs N 540` (quick drafts in `out/`), `node tools/sheet.mjs N` (full size), add `3,8` for just those shots.
 - Animated frames: `FILM=epN node tools/stills.mjs out/x.jpg 3.7 27.5`
-- Effects: copy `tools/audio2.py`. Natural sounds; `tools/sfx/` has buzz, door, drawer, pieces, sizzle, tape, bus, busdoor, cameras, needle.
-- Render: `EP=N node tools/render.mjs`, about 5.5 min using all 4 cores. Run it in the background. Add the episode's names there first.
+- Effects: copy `tools/audio3.py`. Natural sounds; `tools/sfx/` has buzz, door, drawer, pieces, sizzle, tape, bus, busdoor, cameras, needle, fingers, taxi, cafe.
+- Render: `EP=N node tools/render.mjs`, about 5.5 min using all 4 cores. Run it in the background. Add the episode's names there first. `ONLY=7,11` redoes those stretches (END/16 seconds each), `AUDIO=1` only swaps the sound.
 - Check: length, about -14 LUFS, no black frames, a frame sheet of the whole film.
 
 ## Learned the hard way
@@ -110,4 +110,6 @@ Voyage Voyage (Electro Edit), `music/voyage.m4a`. The repo is **public**, so it 
 - `receiveShadow` meshes also cast (VSM), so ceilings and frames darken faces: turn off both on set pieces.
 - Tapes, sparkles, hands and captions drift over the joke: check each still for what is covered.
 - A head out of frame or a prop too small is the usual mistake. Fill the frame.
+- Continuity: `arms: null` draws two resting hands. If he's lost one, give him `STUMP` in every shot he isn't wrapped in the duvet.
+- `LIFT: {shotStart: 0.09}` in `film()` slides a shot up when its action is behind the caption.
 - Give every episode its own temp file names, so two can run at once.

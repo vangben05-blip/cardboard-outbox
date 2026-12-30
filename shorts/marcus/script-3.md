@@ -1,6 +1,6 @@
 # Episode 3: Missing Hand
 
-DRAFT, waiting for approval. Ben does every voice himself. Lines in *italics* are Benji.
+Ben does every voice himself. Lines in *italics* are Benji.
 
 1. Good morning. Drunk me has ruined my fucking life.
 2. I've only got one hand. The other one's still out.
@@ -19,14 +19,12 @@ DRAFT, waiting for approval. Ben does every voice himself. Lines in *italics* ar
 15. I'm never drinking again.
 16. *Good evening.*
 
-Opening: he can barely get up. "Good morning" is a groggy croak, "Drunk me has" wakes up, and the rant explodes on "RUINED". The music does the same: muffled, then it drops on "RUINED".
-
 Music: dead silence on 4 ("MY hand"), 8 (the heart), 12 and the middle finger in 14. Tape-stop on 6. Loud for 5, 9 and 16. Soft and romantic, muffled, for brunch.
 
 ## With voice tags (one take)
 
 ```
-[groggy, hungover, hoarse, slow, barely awake] Ugh... good morning. [tired sigh] Drunk me has... [suddenly ranting, outraged] RUINED my fucking LIFE!
+[ranting, fast, exasperated] Good morning! [ranting, outraged] Drunk me has RUINED my fucking LIFE.
 
 [fast, horrified] I've only got ONE HAND! [fast, panicked] The other one's still OUT.
 

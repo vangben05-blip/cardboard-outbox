@@ -1,0 +1,21 @@
+"""Episode 3: Ben's one take with its gaps tightened, 1.25x speed and slightly higher, plus src/timing3.js. python3 tools/voice3.py"""
+import json, re, subprocess
+import numpy as np
+SR, SRC, OUT, K = 44100, 'voice/ben-3.mp3', 'voice/episode-3-rant.mp3', 1.25
+load = lambda p, *o: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, *o, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).copy()
+e = subprocess.run(['ffmpeg', '-hide_banner', '-i', SRC, '-af', 'silencedetect=n=-38dB:d=0.12', '-f', 'null', '-'], capture_output=True, text=True).stderr
+S = list(zip(map(float, re.findall(r'silence_start: ([\d.]+)', e)), map(float, re.findall(r'silence_end: ([\d.]+)', e))))
+# one phrase per stretch of sound, and the longer beat (seconds) left after it
+P = [(2, .1), (4, .1), (3, .16), (5, .1), (5, .12), (5, .14), (2, .16), (2, .22), (4, .3), (9, .2), (2, .1), (5, .24), (8, .3), (5, .16), (6, .2), (2, .34), (5, .2), (2, .24), (5, .2), (2, .4),
+     (8, .1), (1, .16), (2, .45), (6, .34), (5, .4), (5, .14), (2, .1), (1, .16), (3, .1), (2, .4), (2, .2), (1, .24), (5, .5), (5, .14), (3, .45), (2, .14), (3, .75), (6, .85), (4, .6), (2, .25)]
+assert len(S) == len(P) == 40, len(S)
+b, W, parts, V, t, edge, k = load(SRC), json.load(open('voice/words-3.json')), [], [], 0.0, 0.0, 0; assert sum(n for n, _ in P) == len(W), (sum(n for n, _ in P), len(W))
+for (a, z), (n, hold) in zip(S, P):
+    src = max(0, edge - .05); y = b[int(src * SR):int((a + .07) * SR)].copy(); m = int(.012 * SR); r = np.linspace(0, 1, m); y[:m] *= r; y[-m:] *= r[::-1]
+    # the transcript also timed the [tags], so each phrase's words are fitted to where its sound really is
+    w = W[k:k + n]; k += n; s0, e0 = w[0][1], w[-1][2]; f = lambda q: (t + edge - src + (q - s0) / (e0 - s0) * (a - edge)) / K
+    V += [[x[0], round(f(x[1]), 3), round(f(x[2]), 3), 'ben'] for x in w]; parts += [y, np.zeros(int(max(0, hold - .12) * SR), np.float32)]; t += len(y) / SR + max(0, hold - .12); edge = z
+y = np.concatenate(parts); y *= .89 / np.abs(y).max()
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'asetrate={int(SR * 1.05)},aresample={SR},atempo={K / 1.05:.4f},alimiter=limit=0.89', '-b:a', '192k', OUT], input=y.astype(np.float32).tobytes(), check=True)
+y = load(OUT); F = SR // 30; L = [float(np.sqrt((y[i:i + F] ** 2).mean())) for i in range(0, len(y), F)]; hi = float(np.percentile(L, 93))
+open('src/timing3.js', 'w').write('// written by tools/voice3.py\nexport default ' + json.dumps({'words': V, 'level': [round(min(1, x / hi), 2) for x in L]}) + ';\n'); print(f'{len(y) / SR:.2f}s'); print(' '.join(f'{w}@{a}' for w, a, _, _ in V), V[-1])
