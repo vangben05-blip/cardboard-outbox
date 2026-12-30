@@ -78,9 +78,9 @@ sneak(A["test"],Z["test"]-.05,1,1.,.3)
 for i in range(4): add(mus,A["whistle1"]+i*.6,bass(38+i,.6),.36)          # nearly nothing: let the test play
 hit(A["stumped"],(43,55,59,62,67),.12); shuffle(A["stumped"]+.35,Z["pay"]-.05,8,1.,lead="banjo"); shuffle(A["years"],Z["years"]-.05,0,1.15)
 soft(A["never"],Z["never"]-.05,8,1.1); sneak(A["fired"],Z["fired"]-.1,3,1.,.22)
-H = A["hired"]+.5
-for i,m in enumerate([43,55,59,62,67,71,74,79]): add(mus,H+i*.05,piano(m,1.4),.15); add(mus,H+i*.05,banjo(m+12,.6),.06)
-for m in (55,59,62,67): add(mus,H,reed(m,1.0),.07)
+H = Z["hired"]-1.35                                                  # the HIRED stamp lands
+for i,m in enumerate([43,55,59,62,67,71,74,79]): add(mus,H+.24+i*.05,piano(m,1.3),.30); add(mus,H+.24+i*.05,banjo(m+12,.6),.12)
+for m in (55,59,62,67): add(mus,H+.24,reed(m,1.0),.12)
 # --- effects. Living things and machines are recorded-style clips (ElevenLabs sound effects); hits and whooshes are made here
 def clip(n): return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f"{here}/sfx/{n}.mp3","-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32).astype(float)
 CL = {n:clip(n) for n in ("baboon","train","whistle","lever","market","small","crowd1")}
@@ -118,7 +118,16 @@ play("small",A["stumped"],1.2,-28,2.,.1,.4); add(fx,A["payroll"]+.35,paper(.18),
 for i in range(5): add(fx,A["pay"]+.12+i*.07,bell(90+(i*5)%7,.3),.05)
 add(fx,A["pay"]+1.42,thud(.15),.3); add(fx,A["pay"]+1.44,bell(86,.6),.07)
 clunk(at("years",.1),-24); play("train",A["years"],1.9,-26,3.2,.1,.6); toot(at("years",.6),-29); add(fx,at("never",.55),bell(88,.8),.06)
-play("train",A["fired"],2.1,-30,2.4,.1,.4); add(fx,H+.02,thud(.35),.75); play("crowd1",H+.05,1.15,-24,.5,.05,.5); play("baboon",H+.15,.7,-23,1.45,.02,.25)
+play("train",A["fired"],2.1,-30,2.4,.1,.4); 
+for i in range(5): add(mus,A["hired"]+.1+i*.13,filt(noise(.09),(900,5000),"band")*np.exp(-T(.09)*30),.05+.03*i)   # a short drum roll, then a gap
+add(fx,H-.28,whoosh(.32),.28)
+def slam():                                                 # rubber and wood hitting the desk: a crack, a wooden knock, a deep boom, a little room
+    d = 1.1; t = T(d); x = filt(noise(d),(1200,7500),"band")*np.exp(-t*70)*1.1+filt(noise(d),(180,900),"band")*np.exp(-t*26)*1.5
+    x += np.sin(2*np.pi*(52*t+4.5*(1-np.exp(-t*34))))*np.exp(-t*7)*1.5+sum(np.sin(2*np.pi*f*t)*np.exp(-t*q)*g for f,q,g in [(236,34,.7),(411,42,.45),(655,55,.3)])
+    r = filt(noise(d),(200,2500),"band")*np.exp(-t*9)*.10; r[:int(.03*SR)] = 0; return np.tanh((x+r)*1.1)
+add(fx,H,slam(),.95); play("lever",H+.005,.5,-20,0,.002,.2); add(fx,H+.22,paper(.1),.18)
+play("crowd1",H+.3,1.2,-23,.5,.12,.5); play("baboon",H+.42,.7,-22,1.45,.02,.25)
+sneak(A["next"]+.1,DUR-1.25,0,.8,.25); n0 = DUR-1.17; hit(n0,(43,55,59,62,67),.14); add(fx,n0,slam(),.30); pop(n0+.1,88); play("baboon",n0+.3,.6,-25,1.0,.05,.2)
 v = np.zeros(N); x = np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",sys.argv[1],"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32)[:N]; v[:len(x)] = x
 env = np.clip(fftconvolve(np.abs(v),np.ones(SR//8)/(SR//8),"same")/.05,0,1)
 bed = mus*(1-.5*env)*.31; mix = v+bed+fx*(1-.25*env)*.9

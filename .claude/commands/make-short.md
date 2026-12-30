@@ -39,6 +39,13 @@ Every short in this series opens with the same sentence shape:
   straight at us, with the danger or the oblivious humans behind it.
 - The 3 opening lines you show me are 3 different catches in this shape.
 
+SERIES ENDING
+- After the payoff, the narrator asks the viewer one short question that is easy
+  to answer in a comment, such as "So, which animal should we hire next?" Same
+  idea every time, slightly different words, 10 words or fewer.
+- The payoff lands first, with its big sound and picture; then the question gets
+  its own shot, 2-3 seconds, with the animal looking straight at us.
+
 SERIES LOOK
 - Every person gets a different lopsided head AND body shape (soft, uneven,
   never pointed or boxy), so each is recognisable as a silhouette.
