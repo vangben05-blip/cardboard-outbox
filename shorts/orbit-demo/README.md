@@ -7,4 +7,6 @@
 - `src/post.js`: ink lines, contact shadows, blur, glow
 - `src/scene.js`: the set, the shots and the acting. `src/stick.js` is the soldier-bear cast plus a back view for the thief.
 
-Build: `npm install`, then `CHROME=/path/to/chrome-headless-shell bash tools/render.sh`
+The bear comes from `../soldier-bear/src`, so that folder needs its packages too.
+
+Build: `npm install` here and in `../soldier-bear`, then `CHROME=/path/to/chrome-headless-shell bash tools/render.sh`
