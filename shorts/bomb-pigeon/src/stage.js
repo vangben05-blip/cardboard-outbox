@@ -6,7 +6,7 @@ import { makePost } from './post.js';
 import { surface, plain, fbm } from './surface.js';
 export const FPS = 30, V = (a) => new THREE.Vector3(...a), H = Math.PI / 2;
 // key = the one clear light, fill = sky colour in the shade, rim / shade = the bright edge and the dark side of the flat characters
-const BASE = { env: 0.75, ground: '#a07a5c', shade: '#b4a8dc', rk: 1, glow: 0.35, cut: 1.25, star: 0, tint: '#fffaf2', lift: [0.03, 0.012, 0.07], sc: '#fff0c0', cloud: '#ffffff' };
+const BASE = { env: 0.75, ground: '#a07a5c', shade: '#b4a8dc', rk: 1, glow: 0.35, cut: 1.25, star: 0, white: 0.62, tint: '#fffaf2', lift: [0.03, 0.012, 0.07], sc: '#fff0c0', cloud: '#ffffff' };
 const MOODS = {
   day: { key: '#fff0cf', ki: 4.4, fill: '#b4ccff', fi: 1.35, top: '#3f86dc', bot: '#d8ecf4', dir: [-6, 7, 5.5], rim: '#fff2c8' },
   hot: { key: '#ffe2a4', ki: 4.9, fill: '#c4bcec', fi: 1.25, top: '#4f9cdc', bot: '#ffe4b0', dir: [-6, 7.5, 5], rim: '#ffeab0', shade: '#c0a4cc' },
@@ -35,12 +35,25 @@ export function cameraAt(s, t) {
   const y = s.y || [0, 0], U = clamp((t - s.t) / (s.end - s.t)), yaw = lerp(y[0], y[1], 0.92 * smooth(U / (y[2] ?? 0.8)) + 0.08 * U) * Math.PI / 180;
   return { look, pos: look.clone().addScaledVector(dir.applyAxisAngle(V([0, 1, 0]), yaw), d), d, yaw, roll: lerp(r0, r1, u) };
 }
+// Glides. A shot with `g` (seconds) is not cut to: the camera travels there from the shot before, half before the change and half after,
+// and pulls back on the way (`arc`), so that the acting changes while neither place is in the picture.
+export function viewAt(SHOTS, t) {
+  let i = 0; while (i + 1 < SHOTS.length && t >= SHOTS[i + 1].t - 1e-6) i++;
+  const s = SHOTS[i], own = cameraAt(s, t), half = (n) => Math.min(n.g / 2, 0.3 * (n.end - n.t), 0.3 * (SHOTS[SHOTS.indexOf(n) - 1].end - SHOTS[SHOTS.indexOf(n) - 1].t));
+  const n = s.g && t < s.t + half(s) ? s : SHOTS[i + 1]?.g && t > SHOTS[i + 1].t - half(SHOTS[i + 1]) ? SHOTS[i + 1] : null; if (!n) return { ...own, i, own };
+  const from = SHOTS[SHOTS.indexOf(n) - 1], h = half(n), x = clamp((t - n.t + h) / (2 * h)), e = x * x * x * (x * (6 * x - 15) + 10), a = cameraAt(from, t), b = cameraAt(n, t);
+  const look = a.look.clone().lerp(b.look, e), dir = a.pos.clone().sub(a.look).normalize().lerp(b.pos.clone().sub(b.look).normalize(), e).normalize(), d = a.d * (b.d / a.d) ** e * (1 + (n.arc ?? 0.45) * Math.sin(Math.PI * e) ** 2);
+  return { look, pos: look.clone().addScaledVector(dir, d), d, yaw: lerp(a.yaw, b.yaw, e), roll: lerp(a.roll, b.roll, e), i, own, from, to: n, e };
+}
+const mixMood = (a, b, e) => { if (a === b) return a; const m = { ...b }; for (const k in m) m[k] = m[k]?.isColor || m[k]?.isVector3 ? a[k].clone().lerp(b[k], e) : typeof m[k] === 'number' ? lerp(a[k], m[k], e) : m[k]; m.dir.normalize(); if (m.sun !== m.dir) m.sun.normalize(); return m; };
 // Flat characters take the light of the scene: a soft dark side, and a bright rim towards the lamp or the sun.
 const cardMat = (map, U) => {
   const m = new THREE.MeshLambertMaterial({ map, alphaTest: 0.5, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0.26 });
-  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec2 uL; uniform vec3 uRim, uShade; uniform float uFront;')
+  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec2 uL; uniform vec3 uRim, uShade; uniform float uFront, uWhite;')
     .replace('#include <opaque_fragment>', `float inside=0.; for(int i=1;i<=6;i++) inside+=smoothstep(.2,.8,texture2D(map,vMapUv-uL*float(i)).a); inside/=6.; float edge=1.-smoothstep(.2,.8,texture2D(map,vMapUv+uL*.62).a);
       outgoingLight*=mix(uShade,vec3(1.),smoothstep(0.,1.,inside)); outgoingLight+=diffuseColor.rgb*uRim*uFront*.26+uRim*edge*(.015+diffuseColor.rgb*1.1); float mx=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b)); outgoingLight*=mx>.8?(.8+.32*(1.-exp(-(mx-.8)*.8)))/mx:1.;
+      // faces, coats and white feathers stay white: neutral shading instead of the colour of the lamp or the shade
+      float lo=min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)),hi=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)),wh=smoothstep(.42,.66,lo)*(1.-smoothstep(.14,.36,hi-lo)); float lu=dot(outgoingLight,vec3(.3,.59,.11)); outgoingLight=mix(outgoingLight,vec3(1.,.985,.96)*min(1.02,max(lu*1.12,uWhite)),wh*.86);
       #include <opaque_fragment>`); };
   return m; };
 
@@ -67,14 +80,14 @@ export function makeStage(canvas, W, Hh) {
   const trail = (t, x, { v = 3, n = 7, s = 1, z = 0.1, y = 0.15, life = 0.8, o = 0.75, c, back = 0.4 } = {}) => { for (let i = 0; i < n; i++) { const u = ((t / life + i / n) % 1 + 1) % 1, r = rng(i * 31 + Math.floor(t / life + i / n) * 7); puff(x - back - u * life * v, y + u * (0.35 + r() * 0.5) * s, z + (r() - 0.5) * 0.8, (0.45 + u * 1.25) * s, o * (1 - u) * Math.min(1, u * 8), c, r() * 6); } };
   const label = (w, h, t, size, bg, fg, sub, fam = 'Mont') => canvasTex(w * 200, h * 200, (g, a, b) => { g.fillStyle = bg; g.fillRect(0, 0, a, b); g.strokeStyle = fg; g.lineWidth = 6; g.strokeRect(10, 10, a - 20, b - 20); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${size}px ${fam}`; g.fillText(t, a / 2, b * (sub ? 0.37 : 0.53)); if (sub) { g.font = `900 ${size * 0.62}px ${fam}`; g.fillText(sub, a / 2, b * 0.73); } });
   // cards: flat pictures. cast = true ones turn to face the camera; their shadow comes from an unseen twin that faces the light
-  const cards = [], prop = (g, w, h, foot = 0.1, px = 420, cast = false) => { const f = new Flat(w, h, px, foot), u = { uL: { value: new THREE.Vector2() }, uRim: { value: new THREE.Color() }, uShade: { value: new THREE.Color() }, uFront: { value: 1 } }; f.mesh.material = cardMat(f.tex, u); f.mesh.castShadow = f.mesh.receiveShadow = false; f.mesh.rotation.order = 'YXZ'; Object.assign(f, { u, w, h, cast }); g.add(f.mesh); cards.push(f);
+  const cards = [], prop = (g, w, h, foot = 0.1, px = 420, cast = false) => { const f = new Flat(w, h, px, foot), u = { uL: { value: new THREE.Vector2() }, uRim: { value: new THREE.Color() }, uShade: { value: new THREE.Color() }, uFront: { value: 1 }, uWhite: { value: 0.6 } }; f.mesh.material = cardMat(f.tex, u); f.mesh.castShadow = f.mesh.receiveShadow = false; f.mesh.rotation.order = 'YXZ'; Object.assign(f, { u, w, h, cast }); g.add(f.mesh); cards.push(f);
     if (cast) { f.twin = new THREE.Mesh(f.mesh.geometry, new THREE.MeshLambertMaterial({ map: f.tex, alphaTest: 0.5, side: THREE.DoubleSide, colorWrite: false, depthWrite: false })); f.twin.castShadow = true; f.twin.rotation.order = 'YXZ'; g.add(f.twin); } return f; }, actor = (g) => prop(g, 2.8, 3.3, 0.12, 430, true);
   const view = { P: V([0, 0, 9]), yaw: 0, pov: false }, faceCam = (x, z) => (view.pov ? 0 : Math.atan2(view.P.x - x, view.P.z - z));
   const _w = V([0, 0, 0]), _e = new THREE.Quaternion(), _s = V([1, 1, 1]), _d = V([0, 0, 0]);
-  const settle = (s, m, L) => { for (const f of cards) { const o = f.mesh; if (f.twin) f.twin.visible = o.visible; let on = o.visible; o.traverseAncestors((p) => { on = on && p.visible; }); if (!on) continue;
-    if (f.cast && !s.pov) { if (f.tagged) { const c = Math.cos(view.yaw), n = Math.sin(view.yaw), dx = o.position.x - L.x, dz = o.position.z - L.z; o.position.x = L.x + c * dx + n * dz; o.position.z = L.z - n * dx + c * dz; } o.rotation.y = faceCam(o.position.x, o.position.z); }
+  const settle = (s, m, L, yaw) => { for (const f of cards) { const o = f.mesh; if (f.twin) f.twin.visible = o.visible; let on = o.visible; o.traverseAncestors((p) => { on = on && p.visible; }); if (!on) continue;
+    if (f.cast && !s.pov) { if (f.tagged) { const c = Math.cos(yaw), n = Math.sin(yaw), dx = o.position.x - L.x, dz = o.position.z - L.z; o.position.x = L.x + c * dx + n * dz; o.position.z = L.z - n * dx + c * dz; } o.rotation.y = faceCam(o.position.x, o.position.z); }
     o.updateWorldMatrix(true, false); o.matrixWorld.decompose(_w, _e, _s); _d.set(0, 0, 1).applyQuaternion(_e); const a = Math.atan2(_d.x, _d.z), l = s.lamp ? V(s.lamp).sub(_w).setY(s.lamp[1] - 1.2) : V([m.dir.x, m.dir.y, m.dir.z]), n = l.length() || 1, sx = (l.x * Math.cos(a) - l.z * Math.sin(a)) / n, sy = l.y / n, front = (l.x * Math.sin(a) + l.z * Math.cos(a)) / n, h = Math.hypot(sx, sy) || 1, px = 0.055 / Math.max(0.3, _s.x);
-    f.u.uL.value.set(sx / h * px / f.w, sy / h * px / f.h); f.u.uRim.value.copy(m.rim).multiplyScalar(m.rk * (1.15 - 0.75 * Math.max(0, front))); f.u.uShade.value.copy(m.shade); f.u.uFront.value = Math.max(0, -front) * m.rk;
+    f.u.uL.value.set(sx / h * px / f.w, sy / h * px / f.h); f.u.uRim.value.copy(m.rim).multiplyScalar(m.rk * (1.15 - 0.75 * Math.max(0, front))); f.u.uShade.value.copy(m.shade); f.u.uWhite.value = m.white; f.u.uFront.value = Math.max(0, -front) * m.rk;
     if (f.twin) { f.twin.position.copy(o.position); f.twin.scale.copy(o.scale); f.twin.rotation.set(0, Math.atan2(l.x, l.z), o.rotation.z); } } };
 
   /* sky all the way round: gradient, sun or moon, stars, soft clouds */
@@ -103,20 +116,19 @@ export function makeStage(canvas, W, Hh) {
   const run = (t, { f = 9, a = 1, lean = 0.14 } = {}) => { const p = t * f, ft = (h) => { const s = Math.sin(h), c = Math.cos(h); return [q(s * 34 * a, 2), q(-Math.max(0, c) * 30 * a, 2), q(c > 0 ? 0.75 * c * a : 0, 20)]; }, hd = (h, sd) => [q(sd * 6 + Math.sin(h) * 34 * a, 2), q(-34 - Math.cos(h) * 7, 2)]; return { fL: ft(p), fR: ft(p + Math.PI), hL: hd(p + Math.PI, -1), hR: hd(p, 1), eL: 1, eR: 1, lean, bob: q(-Math.abs(Math.cos(p)) * 7 * a, 2), jy: Math.sin(2 * p) * 0.12 * a }; };
   const wave = (t, x = 36) => [x + q(Math.sin(t * 15) * 8, 1), -100];
   const render = (SHOTS, act, camera) => (frame) => {
-    const t = frame / FPS; let i = 0; while (i + 1 < SHOTS.length && t >= SHOTS[i + 1].t - 1e-6) i++;
-    const s = SHOTS[i], m = MOODS[s.m], { look: L, pos: Pp, d: D, roll, yaw } = cameraAt(s, t); const amp = Math.min(D, 8) * 0.004;
-    if (i) Pp.lerp(L, -Math.exp(-(t - s.t) * 9) * 0.05);
+    const t = frame / FPS; const C = viewAt(SHOTS, t), { look: L, pos: Pp, d: D, roll, yaw, i } = C, s = SHOTS[i], m = C.to ? mixMood(MOODS[C.from.m], MOODS[C.to.m], C.e) : MOODS[s.m], fade = C.to && C.from.lamp !== C.to.lamp ? Math.abs(2 * C.e - 1) : 1; const amp = Math.min(D, 8) * 0.004;
+    if (i && !s.g) Pp.lerp(L, -Math.exp(-(t - s.t) * 9) * 0.05);
     Pp.x += Math.sin(t * 1.1) * amp; Pp.y += Math.sin(t * 1.5) * amp * 0.8; const sk = camera?.(t); if (sk) { Pp.y += sk * D * 0.12; L.y += sk * D * 0.12; }
     cam.position.copy(Pp); cam.up.set(Math.sin(roll) * Math.cos(yaw), Math.cos(roll), -Math.sin(roll) * Math.sin(yaw)); cam.lookAt(L); cam.updateMatrixWorld(); view.P.copy(Pp); view.yaw = yaw; view.pov = !!s.pov;
     key.color.copy(m.key); key.intensity = m.ki; hemi.color.copy(m.fill); hemi.groundColor.copy(m.ground); hemi.intensity = m.fi; U.top.value.copy(m.top); U.bot.value.copy(m.bot); U.sun.value.copy(m.sun); U.sc.value.copy(m.sc); U.star.value = m.star; cloudM.forEach((c) => { c.color.copy(m.cloud); c.opacity = m.star ? 0.4 : 0.95; });
     const ext = clamp(D * 1.1, 7, 26); key.target.position.set(L.x, 0.5, L.z - ext * 0.12); key.position.copy(key.target.position).addScaledVector(m.dir, 50); key.target.updateMatrixWorld(); Object.assign(key.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 5, far: 105 }); key.shadow.camera.updateProjectionMatrix();
-    lamp.intensity = s.lamp ? s.lamp[3] * 1.7 * (1 + Math.sin(t * 19) * 0.03) : 0; lamp.castShadow = !!s.lamp; if (s.lamp) lamp.position.set(s.lamp[0], s.lamp[1], s.lamp[2]);
+    lamp.intensity = s.lamp ? s.lamp[3] * 1.7 * fade * (1 + Math.sin(t * 19) * 0.03) : 0; lamp.castShadow = !!s.lamp; if (s.lamp) lamp.position.set(s.lamp[0], s.lamp[1], s.lamp[2]);
     for (const [n, g] of Object.entries(sets)) g.visible = n === s.s;
     sky.position.copy(Pp); clouds.position.set(Pp.x, 0, Pp.z); clouds.rotation.y = t * 0.004; clouds.visible = !s.in;
     const play = (T) => { pn = 0; act[s.s](sets[s.s], T); for (; pn < puffs.length; pn++) puffs[pn].visible = false; };
     // always photographed at the first moment of the shot, so every part of a split render gets the same reflections
     if (envId !== s.id) { play(s.t); const off = [...cards.flatMap((f) => (f.twin ? [f.mesh, f.twin] : [f.mesh])), ...puffs], was = off.map((o) => o.visible); off.forEach((o) => { o.visible = false; }); cc.position.set(L.x, Math.max(1.2, L.y), L.z + (s.pov ? 0 : 1.4)); scene.environment = null; cc.update(renderer, scene); envRT?.dispose(); envRT = pm.fromCubemap(crt.texture); envId = s.id; off.forEach((o, i) => { o.visible = was[i]; }); }
-    scene.environment = envRT.texture; scene.environmentIntensity = m.env; play(t); settle(s, m, L);
+    scene.environment = envRT.texture; scene.environmentIntensity = m.env; play(t); settle(s, m, C.own.look, C.own.yaw);
     post(scene, cam, { blur: s.blur, focus: Math.max(2.5, D), tint: m.tint, lift: m.lift, glow: m.glow, cut: m.cut, frame });
   };
   return { renderer, scene, view, faceCam, std, plain, fbm, M, mat, flat, add, box, cyl, pic, set, sets, glow, puff, trail, label, actor, prop, tree, houses, arch, q, jolt, hide, talk, sw, cast, put, run, wave, render };

@@ -178,6 +178,14 @@ the user asks.
 - Moves need rests. Typical zoom speed in the references is only 4-11% per second (90th percentile 63-124%): a quick move, then a
   near-still hold. Check with `node tools/camera.mjs` before rendering; a first version that never stopped moving had to be redone.
 - Characters do not receive shadows, so faces stay white under arches and trees.
+- **Glide, don't always cut** (added after comparing with the references, which have 1-13 hard cuts). `viewAt` in `shorts/bomb-pigeon/src/stage.js`
+  does it: give a shot `g` (seconds) and the camera travels there from the shot before, pulling back on the way and blending the light. Use it between
+  places in one set that are 6 or more units apart. If the two places overlap, keep the same characters in both shots, or cut. Draw every prop
+  the camera passes (nothing unset or black), and check stills just before and after each change. Glides over bare table look dull: cut there.
+- Run `node tools/camera.mjs` on the plan before showing stills: zooming out at least 19%, with several big pull-backs and dives of 2-3x.
+- White faces: `uWhite` in the same file keeps skin, coats and white feathers neutral in warm or night light.
+- Still to improve next time, from that comparison: something large and near the camera in more shots, fewer empty floors, more colour changes
+  between scenes (not mostly orange-brown), and hands that hold, point and throw.
 - **Sounds must not be robotic.** The user found a crowd cheer built from filtered noise off-putting. Anything living or mechanical
   (crowds, animals, engines) needs a natural-sounding clip, such as ElevenLabs sound effects (about 8 credits each); code is fine
   only for simple hits and whooshes; for everyday sounds prefer earshot (below). Keep crowds below the voice and let them fade out. Reuse `shorts/marathon-1904/tools/sfx/`.

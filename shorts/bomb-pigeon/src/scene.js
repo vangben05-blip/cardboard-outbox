@@ -1,49 +1,49 @@
 // "The pigeon that steered a bomb": sets, shots and acting. Every shot starts on a phrase of the narration (see script.js).
 import * as THREE from 'three';
 import { canvasTex, rng, clamp, lerp, ramp, pop } from './art.js';
-import { makeStage, cameraAt, FPS, H } from './stage.js';
+import { makeStage, viewAt, FPS, H } from './stage.js';
 import { INK, vg, sh, ov, ln, drawStick, CAST } from './stick.js';
 import { drawPigeon } from './pigeon.js';
 import { makeReal } from './real.js';
 import * as P2 from './papers.js';
 import { cue, END, FIRED, STAMP } from './script.js';
-export { cameraAt } from './stage.js'; export { FPS };
+export { cameraAt, viewAt } from './stage.js'; export { FPS };
 export const DURATION = END;
 /* id = acting below, c = the phrase it starts on, s = set, m = light, k = camera keys [share of the shot, position, look at, roll],
-   y = swing round the look point in degrees [from, to, share of the shot it takes], pov = through the pigeon's own eyes */
+   y = swing round the look point in degrees [from, to, share of the shot it takes], pov = through the pigeon's own eyes, g = glide here from the shot before in g seconds instead of cutting (arc = how far it pulls back on the way) */
 const PLAN = [
-  { id: 'hook', y: [-24, 4], c: 'This pigeon', s: 'sky', m: 'day', blur: 0.4, k: [[0, [1.8, 0.5, 10.4], [1.75, 0.02, 0]], [1, [1.8, 0.3, 8.9], [1.75, -0.08, 0], 0.03]] },
+  { id: 'hook', y: [-24, 4], c: 'This pigeon', s: 'sky', m: 'day', blur: 0.4, k: [[0, [0.95, 0.15, 3.9], [0.95, 0.02, 0], 0.03], [0.2, [0.95, 0.15, 3.8], [0.95, 0.02, 0], 0.03], [1, [1.8, 0.5, 10.4], [1.75, -0.02, 0]]] },
   { id: 'lunch', pov: 1, blur: 0.2, in: 1, c: "and it thinks", s: 'cock', m: 'lamp2', lamp: [0.5, 0.95, 0.5, 2.6], k: [[0, [0, 0.35, 3.0], [0, -0.12, -1.6]], [1, [0, 0.3, 2.6], [0, -0.16, -1.6], 0.02]] },
   { id: 'war', y: [-22, 14], c: "It's World War Two", s: 'sky', m: 'gold', k: [[0, [-3, 9, 25], [0, 2.5, -14]], [1, [0, 7, 20], [0, 1.0, -14], -0.03]] },
-  { id: 'miss', y: [28, -8], c: 'and American bombs', s: 'sky', m: 'gold', k: [[0, [40.2, -12.2, 8.6], [40, -12.5, 0], 0.03], [1, [40, -12.3, 6.8], [40, -12.55, 0], -0.03]] },
+  { id: 'miss', y: [28, -8], c: 'and American bombs', g: 0.9, arc: 0.1, s: 'sky', m: 'gold', k: [[0, [40.2, -12.2, 8.6], [40, -12.5, 0], 0.03], [1, [40, -12.3, 6.8], [40, -12.55, 0], -0.03]] },
   { id: 'skinner', y: [-38, 10], c: 'So a psychologist', s: 'lab', m: 'morn', in: 1, k: [[0, [-0.2, 2.0, 8.6], [-0.3, 1.5, 0]], [1, [-0.3, 1.9, 7.0], [-0.38, 1.45, 0], 0.02]] },
-  { id: 'idea', y: [32, -12], c: "Don't build", s: 'lab', m: 'morn', in: 1, k: [[0, [12.2, 1.9, 8.8], [12.0, 1.7, -0.6]], [1, [12.0, 2.0, 7.4], [11.95, 1.75, -0.6], -0.03]] },
-  { id: 'hire', y: [-30, 4], c: 'Hire a smarter', s: 'lab', m: 'morn', in: 1, k: [[0, [18.1, 1.2, 6.0], [18.1, 1.45, 0], 0.04], [1, [18.1, 1.6, 4.9], [18.14, 1.48, 0]]] },
-  { id: 'train', y: [30, -10], c: 'He trains', s: 'lab', m: 'gold', in: 1, k: [[0, [-0.1, 1.9, 8.6], [-0.2, 1.4, 0]], [1, [-0.2, 1.8, 7.3], [-0.22, 1.4, 0]]] },
-  { id: 'grain', y: [-26, 8], c: 'Peck the target', s: 'lab', m: 'gold', in: 1, k: [[0, [0.4, 1.7, 5.2], [0.4, 1.45, 0], -0.03], [1, [0.4, 1.6, 4.3], [0.42, 1.38, 0], 0.02]] },
-  { id: 'peck', y: [-26, -54], c: 'So they peck', s: 'lab', m: 'gold', in: 1, k: [[0, [-24, 2.4, 8.4], [-24.1, 1.3, 0]], [1, [-24, 2.0, 7.6], [-24.1, 1.25, 0], 0.03]] },
-  { id: 'strap', y: [-30, 8], c: 'Then he straps', s: 'lab', m: 'lamp2', lamp: [-12.4, 4.0, 4.6, 17], in: 1, k: [[0, [-12.2, 2.4, 9.8], [-12.2, 1.75, 0]], [1, [-12.1, 2.1, 8.2], [-12.15, 1.7, 0]]] },
+  { id: 'idea', y: [32, -12], c: "Don't build", g: 0.7, arc: 0.25, s: 'lab', m: 'morn', in: 1, k: [[0, [12.2, 1.9, 8.8], [12.0, 1.7, -0.6]], [1, [12.0, 2.0, 7.4], [11.95, 1.75, -0.6], -0.03]] },
+  { id: 'hire', y: [-30, 4], c: 'Hire a smarter', g: 0.7, arc: 0.25, s: 'lab', m: 'morn', in: 1, k: [[0, [18.1, 1.6, 7.6], [18.1, 1.4, 0], 0.03], [0.35, [18.1, 1.6, 7.2], [18.1, 1.4, 0], 0.03], [1, [18.1, 1.95, 3.1], [18.1, 1.92, 0], -0.02]] },
+  { id: 'train', y: [30, -10], c: 'He trains', g: 0.8, arc: 0.2, s: 'lab', m: 'gold', in: 1, k: [[0, [-0.1, 1.9, 8.6], [-0.2, 1.4, 0]], [1, [-0.2, 1.8, 7.3], [-0.22, 1.4, 0]]] },
+  { id: 'grain', y: [-26, 8], c: 'Peck the target', g: 0.6, arc: 0.15, s: 'lab', m: 'gold', in: 1, k: [[0, [0.4, 1.7, 5.2], [0.4, 1.45, 0], -0.03], [1, [0.4, 1.6, 4.3], [0.42, 1.38, 0], 0.02]] },
+  { id: 'peck', y: [-26, -54], c: 'So they peck', g: 0.8, arc: 0.5, s: 'lab', m: 'gold', in: 1, k: [[0, [-25.4, 1.7, 4.2], [-25.3, 1.35, 0]], [0.25, [-25.4, 1.7, 4.4], [-25.3, 1.35, 0]], [1, [-24, 2.5, 10.8], [-24.0, 1.4, 0], 0.03]] },
+  { id: 'strap', y: [-30, 8], c: 'Then he straps', g: 0.7, arc: 0.2, s: 'lab', m: 'lamp2', lamp: [-12.4, 4.0, 4.6, 17], in: 1, k: [[0, [-12.2, 2.4, 9.8], [-12.2, 1.75, 0]], [0.62, [-12.1, 2.1, 8.6], [-12.15, 1.7, 0]], [1, [-11.75, 2.2, 3.4], [-11.75, 2.1, 0], 0.03]] },
   { id: 'screen', pov: 1, blur: 0.2, in: 1, c: 'facing a little', s: 'cock', m: 'lamp2', lamp: [0.5, 0.95, 0.5, 2.6], k: [[0, [0, 0.35, 3.0], [0, -0.08, -1.6]], [1, [0, 0.3, 2.3], [0, -0.04, -1.6]]] },
   { id: 'plan', y: [14, -6], c: 'If the target', s: 'desk', m: 'lamp2', lamp: [1.5, 2.5, 0.9, 9], in: 1, k: [[0, [0.00, 5.18, 3.91], [0, 0, 0.16], -0.04], [0.14, [0.00, 4.94, 3.73], [0, 0, 0.16], -0.03], [0.38, [0.00, 3.32, 2.30], [0, 0, -0.1], 0], [0.56, [0.00, 3.24, 2.26], [0, 0, -0.08], 0], [0.76, [0.00, 3.24, 2.76], [0, 0, 0.42], 0], [1, [0.00, 3.08, 2.65], [0, 0, 0.42], 0.01]] },
-  { id: 'steer', y: [16, -14], c: 'and the bomb steers', s: 'sky', m: 'day', k: [[0, [81, 5.2, 20], [80.0, 0.6, 0], 0.03], [1, [81.2, 4.4, 17.5], [79.9, 0.4, 0], -0.07]] },
+  { id: 'steer', y: [16, -14], c: 'and the bomb steers', s: 'sky', m: 'day', k: [[0, [80.6, 2.6, 10], [80.1, 0.3, 0], 0.03], [0.2, [80.6, 2.7, 10.4], [80.1, 0.3, 0], 0.03], [1, [81.4, 6.0, 25], [79.9, 0.6, 0], -0.07]] },
   { id: 'wrong', pov: 1, blur: 0.2, in: 1, c: 'But what if', s: 'cock', m: 'lamp2', lamp: [0.5, 0.95, 0.5, 2.6], k: [[0, [0, 0.35, 2.9], [0, -0.1, -1.6], -0.03], [1, [0, 0.3, 2.5], [0, -0.08, -1.6], 0.03]] },
-  { id: 'three', y: [-24, 8], c: 'Easy', s: 'lab', m: 'morn', in: 1, k: [[0, [24, 2.0, 11], [24, 1.55, 0]], [1, [24, 1.9, 9.4], [24, 1.5, 0], 0.02]] },
+  { id: 'three', y: [-24, 8], c: 'Easy', s: 'lab', m: 'morn', in: 1, k: [[0, [24, 2.75, 4.6], [24, 2.62, 0], -0.03], [0.22, [24, 2.75, 4.8], [24, 2.62, 0], -0.03], [1, [24, 2.0, 11.6], [24, 1.6, 0], 0.02]] },
   { id: 'vote', y: [20, -8], c: 'Three pigeons', s: 'desk', m: 'lamp2', lamp: [21, 3.0, 2.4, 9], in: 1, k: [[0, [20.1, 1.7, 7.0], [20, 1.05, 0], -0.03], [0.5, [20, 1.5, 6.2], [20, 1.0, 0]], [0.75, [20, 1.25, 5.2], [20, 0.85, 0], 0.02], [1, [20, 1.25, 5.0], [20, 0.85, 0], 0.02]] },
   { id: 'cheque', y: [-16, 6], c: 'The government pays', s: 'desk', m: 'gold', in: 1, k: [[0, [40.00, 4.29, 3.36], [40, 0, 0.25], 0.05], [0.45, [40.00, 3.89, 3.06], [40, 0, 0.25], 0.02], [0.72, [40.08, 3.20, 2.67], [40.08, 0, 0.36], -0.01], [1, [40.08, 3.08, 2.59], [40.08, 0, 0.36], -0.02]] },
-  { id: 'works', y: [-34, 10], c: 'And in the lab', s: 'lab', m: 'gold', in: 1, k: [[0, [-0.1, 1.8, 8.0], [-0.2, 1.55, 0], 0.03], [1, [-0.2, 1.8, 6.9], [-0.22, 1.5, 0]]] },
-  { id: 'show', y: [34, -8], c: 'So Skinner shows', s: 'hall', m: 'gold', in: 1, k: [[0, [-0.2, 3.4, 13], [-0.25, 1.7, 0]], [1, [-0.2, 2.6, 10.4], [-0.3, 1.6, 0]]] },
-  { id: 'hits', y: [-28, 6], c: 'The pigeon hits', s: 'hall', m: 'gold', in: 1, k: [[0, [0.3, 1.9, 6.8], [0.3, 1.5, 1.6], -0.03], [1, [0.3, 1.75, 5.9], [0.32, 1.5, 1.6], 0.03]] },
+  { id: 'works', y: [-34, 10], c: 'And in the lab', s: 'lab', m: 'gold', in: 1, k: [[0, [-0.1, 1.8, 8.6], [-0.3, 1.55, 0], 0.03], [0.45, [-0.1, 1.8, 8.0], [-0.3, 1.55, 0], 0.03], [1, [0.35, 1.7, 4.4], [0.35, 1.5, 0]]] },
+  { id: 'show', y: [34, -8], c: 'So Skinner shows', s: 'hall', m: 'gold', in: 1, k: [[0, [0.2, 1.9, 5.0], [0.2, 1.5, 1.6], 0.03], [0.22, [0.2, 1.9, 5.2], [0.2, 1.5, 1.6], 0.03], [1, [-0.2, 3.3, 12.6], [-0.25, 1.75, 0]]] },
+  { id: 'hits', y: [-28, 6], c: 'The pigeon hits', g: 0.6, arc: 0.1, s: 'hall', m: 'gold', in: 1, k: [[0, [0.3, 1.9, 6.8], [0.3, 1.5, 1.6], -0.03], [0.62, [0.3, 1.8, 6.3], [0.32, 1.5, 1.6], 0.0], [1, [0.12, 1.95, 4.2], [0.12, 1.88, 1.95], 0.03]] },
   { id: 'chuckle', pov: 1, blur: 0.2, in: 1, c: 'And they start', s: 'hall', m: 'gold', k: [[0, [0, 2.1, 7.0], [0, 1.7, -0.8], -0.02], [1, [0, 2.05, 6.2], [0, 1.7, -0.8], 0.02]] },
-  { id: 'never', y: [-30, 6], c: 'You see', s: 'lab', m: 'night', in: 1, k: [[0, [18, 1.9, 6.4], [18, 1.45, 0]], [1, [18, 1.7, 4.4], [18, 1.5, 0], 0.02]] },
+  { id: 'never', y: [-30, 6], c: 'You see', s: 'lab', m: 'night', in: 1, k: [[0, [18, 1.9, 7.2], [18, 1.45, 0]], [0.4, [18, 1.85, 6.6], [18, 1.45, 0]], [1, [18.02, 1.98, 3.0], [18.02, 1.94, 0], 0.02]] },
   { id: 'general', y: [30, -10], c: 'The problem was', s: 'hall', m: 'lamp2', lamp: [13.4, 3.6, 3.8, 15], in: 1, k: [[0, [14, 2.1, 9.4], [14, 1.6, 0], 0.02], [1, [14, 1.9, 7.9], [14, 1.55, 0], -0.02]] },
   { id: 'cancel', y: [18, -6], c: 'In 1944', s: 'desk', m: 'lamp2', lamp: [61.4, 2.5, 0.9, 9], in: 1, k: [[0, [60.00, 5.02, 3.83], [60, 0, 0.2], -0.06], [0.3, [60.00, 4.70, 3.60], [60, 0, 0.2], -0.03], [0.62, [60.00, 3.73, 3.10], [60, 0, 0.4], 0.02], [1, [60.00, 3.56, 2.98], [60, 0, 0.4], 0.03]] },
-  { id: 'nofly', y: [-24, 12], c: 'Not one pigeon', s: 'field', m: 'dusk', k: [[0, [0.2, 1.9, 9.4], [0, 1.9, 0]], [1, [0, 1.7, 8.2], [0, 1.9, 0], -0.02]] },
-  { id: 'home', y: [34, -12], c: 'But Skinner takes', s: 'field', m: 'gold', k: [[0, [40.4, 3.4, 13], [40.1, 2.2, 0]], [1, [40.2, 2.5, 10.4], [40.1, 2.05, 0]]] },
-  { id: 'six', y: [-22, 6], c: 'And six years', s: 'field', m: 'day', k: [[0, [54, 1.9, 7.6], [54, 1.8, 0], 0.03], [0.3, [54, 1.8, 7.0], [54, 1.75, 0]], [1, [54, 1.65, 4.7], [54, 1.3, 0]]] },
-  { id: 'again', pov: 1, blur: 0.25, c: 'them the target', s: 'field', m: 'day', k: [[0, [66, 1.9, 6.4], [66, 1.4, 0], -0.02], [1, [66, 1.85, 5.2], [66, 1.4, 0], 0.02]] },
-  { id: 'right', y: [-24, -52], c: 'Every single one', s: 'field', m: 'day', k: [[0, [80, 2.0, 7.4], [79.9, 1.25, 0]], [1, [80, 2.2, 8.0], [79.9, 1.25, 0], -0.02]] },
-  { id: 'over', y: [-20, 14], c: 'The war was over', s: 'field', m: 'dusk', k: [[0, [40.6, 1.9, 9], [40.6, 2.3, 0]], [1, [40.6, 3.6, 14], [40.6, 3.0, 0]]] },
-  { id: 'told', y: [-34, 4], c: 'Nobody had told', s: 'field', m: 'dusk', k: [[0, [94.3, 1.7, 7.0], [94.3, 1.45, 0], 0.03], [1, [94.3, 1.6, 6.0], [94.3, 1.45, 0]]] },
+  { id: 'nofly', y: [-24, 12], c: 'Not one pigeon', s: 'field', m: 'dusk', k: [[0, [0, 1.6, 4.4], [0, 1.55, 0], 0.03], [0.22, [0, 1.6, 4.6], [0, 1.55, 0], 0.03], [1, [0, 1.8, 11.5], [0, 2.4, 0], -0.02]] },
+  { id: 'home', y: [34, -12], c: 'But Skinner takes', g: 0.9, arc: 0.2, s: 'field', m: 'gold', k: [[0, [40.4, 3.4, 13], [40.1, 2.2, 0]], [1, [40.2, 2.5, 10.4], [40.1, 2.05, 0]]] },
+  { id: 'six', y: [-22, 6], c: 'And six years', g: 0.7, arc: 0.25, s: 'field', m: 'day', k: [[0, [54, 1.9, 7.6], [54, 1.8, 0], 0.03], [0.3, [54, 1.8, 7.0], [54, 1.75, 0]], [1, [54, 1.65, 4.7], [54, 1.3, 0]]] },
+  { id: 'again', pov: 1, blur: 0.25, c: 'them the target', g: 0.6, arc: 0.3, s: 'field', m: 'day', k: [[0, [66, 1.9, 6.4], [66, 1.4, 0], -0.02], [1, [66, 1.85, 5.2], [66, 1.4, 0], 0.02]] },
+  { id: 'right', y: [-24, -52], c: 'Every single one', g: 0.6, arc: 0.3, s: 'field', m: 'day', k: [[0, [78.8, 1.7, 4.4], [78.7, 1.35, 0]], [0.25, [78.8, 1.7, 4.6], [78.7, 1.35, 0]], [1, [80, 2.7, 11.0], [79.9, 1.5, 0], -0.02]] },
+  { id: 'over', y: [-20, 14], c: 'The war was over', g: 0.8, arc: 0.2, s: 'field', m: 'dusk', k: [[0, [41.0, 2.6, 8], [41.0, 2.7, 0]], [1, [40.6, 4.2, 20], [40.6, 3.4, 0]]] },
+  { id: 'told', y: [-34, 4], c: 'Nobody had told', g: 0.8, arc: 0.05, s: 'field', m: 'dusk', k: [[0, [94.3, 1.7, 7.0], [94.3, 1.45, 0], 0.03], [1, [94.3, 1.6, 6.0], [94.3, 1.45, 0]]] },
   { id: 'fired', y: [-30, 0, 0.3], at: FIRED - 0.6, s: 'hall', m: 'gold', in: 1, k: [[0, [28, 2.0, 7.6], [28, 1.72, 0]], [0.34, [28, 1.95, 6.8], [28, 1.74, 0]], [1, [27.96, 1.9, 6.3], [27.96, 1.76, 0], -0.02]] },
   { id: 'next', y: [26, 0, 0.6], c: 'So which animal', s: 'hall', m: 'gold', in: 1, k: [[0, [28, 2.0, 7.4], [28, 1.6, 0]], [1, [28, 1.9, 6.2], [28, 1.6, 0], 0.02]] },
 ];
@@ -148,7 +148,7 @@ export function buildFilm(canvas, W, Hh) {
   const pk = (t, f = 2.6, o = 0) => { const u = ((t * f + o) % 1 + 1) % 1; return q(u < 0.18 ? u / 0.18 : u < 0.5 ? 1 - (u - 0.18) / 0.32 : 0, 12); };
   const TG = (o = {}) => ({ x: 0, k: 'ship', hit: 0, ...o, ...(o.x ? { x: q(o.x, 60) } : {}) });
   const peckAt = (g, t, i = 0) => { const h = pk(t, 2.6, i * 0.23); return h > 0.6 ? 1 : 0; };
-  const beakPov = (g, t, h = 0, X = 0) => { const c = cameraAt(SHOTS.findLast((s) => t >= s.t - 1e-6), t), D = 1.25, e = c.look.clone().sub(c.pos).normalize(); g.beak.draw(drawBeak).at(c.pos.x + X + Math.sin(t * 2) * 0.006, c.pos.z + e.z * D, c.pos.y + e.y * D - 0.47 + h * 0.25, 0.27, q(Math.sin(t * 3) * 0.03, 60)); };
+  const beakPov = (g, t, h = 0, X = 0) => { const c = viewAt(SHOTS, t), D = 1.25, e = c.look.clone().sub(c.pos).normalize(); g.beak.draw(drawBeak).at(c.pos.x + e.x * D + X + Math.sin(t * 2) * 0.006, c.pos.z + e.z * D, c.pos.y + e.y * D - 0.47 + h * 0.25, 0.27, q(Math.sin(t * 3) * 0.03, 60)); };
   const splash = (x, y, z, u, s = 1, n = 9, c = '#f4fbff') => { if (u < 0 || u > 1) return; for (let i = 0; i < n; i++) { const k = i / (n - 1), h = Math.sin(Math.min(1, u * 1.15) * Math.PI) * 4.2 * s; puff(x + Math.sin(i * 7) * 0.35 * s * (0.4 + u), y + h * k, z + Math.cos(i * 5) * 0.2, (1.5 - k * 0.8) * s * (0.6 + u * 0.7), 0.95 * (1 - u * u), c, i); } };
   const props = (b, t) => b.pr.forEach((p, i) => (p.rotation.x = t * 23 + i));
   const only = (g, ...n) => { for (const k of ['bo', 'pl', 'far', 'war', 'near', 'tg', 'b2']) g[k].visible = n.includes(k); g.pls.forEach((p) => (p.visible = n.includes('pls'))); g.sb.forEach((p) => (p.visible = n.includes('sb'))); };
@@ -162,7 +162,7 @@ export function buildFilm(canvas, W, Hh) {
     idea(g, t, u) { lab(g); g.bb.set({ x: q(ramp(u, 0.35, 0.75), 20) }); put(g.a[0], t, 'skinner', 11.05, -0.2, { mood: 'smug', turn: 0.5, hR: [58, q(-96 - ramp(u, 0.35, 0.75) * 16, 2)], eR: -1, hL: [-34, -30] }); },
     hire(g, t, u, a) { lab(g); pig(g.b[0], t, 18, 0, { y: 0.95, s: 1.0, hat: 1, mood: 'smug', turn: 0.12, up: 0.3, wing: q(ramp(u, 0.25, 0.5) * 0.85, 20), hits: [a + 0.4] }); },
     train(g, t, u) { lab(g); const h = pk(t, 2.2); g.ez.t.set(TG({ hit: h > 0.5 ? 1 : 0 })); pig(g.b[0], t, 0.05, 0.12, { y: 0.95, mood: 'focus', turn: 0.62, peck: h }); put(g.a[0], t, 'skinner', -1.35, 0.1, { mood: 'happy', turn: 0.5, hR: [36, -48], eR: -1, hL: [-10, -44], eL: 1 }); void u; },
-    grain(g, t, u) { lab(g); const k = u < 0.45 ? 0 : 1, h = pk(t, 2.4); g.ez.t.set(TG({ hit: !k && h > 0.4 ? 1 : 0 })); pig(g.b[0], t, 0.0, 0.12, { y: 0.95, mood: k ? 'happy' : 'focus', turn: 0.6, peck: k ? 0.12 : h, seed: k }); for (let i = 0; i < 9; i++) { const d = ((t * 2.2 + i / 9) % 1); if (k) grains[i].at(g, 0.5 + Math.sin(i * 5) * 0.08, 2.0 - d * 0.9, 0.42 + Math.cos(i * 3) * 0.06); } },
+    grain(g, t, u) { lab(g); put(g.a[0], t, 'skinner', -1.35, 0.1, { mood: 'happy', turn: 0.5, hR: [36, -48], eR: -1, hL: [-10, -44], eL: 1 }); const k = u < 0.45 ? 0 : 1, h = pk(t, 2.4); g.ez.t.set(TG({ hit: !k && h > 0.4 ? 1 : 0 })); pig(g.b[0], t, 0.05, 0.12, { y: 0.95, mood: k ? 'happy' : 'focus', turn: 0.6, peck: k ? 0.12 : h, seed: k }); for (let i = 0; i < 9; i++) { const d = ((t * 2.2 + i / 9) % 1); if (k) grains[i].at(g, 0.5 + Math.sin(i * 5) * 0.08, 2.0 - d * 0.9, 0.42 + Math.cos(i * 3) * 0.06); } },
     peck(g, t) { lab(g); ['ace', 'rust', 'snow', 'soot'].forEach((who, i) => { const h = pk(t, 2.7, i * 0.05); g.row[i].t.set(TG({ hit: h > 0.5 ? 1 : 0 })); pig(g.b[i], t, -26.3 + i * 1.5, 0.1, { y: 0.95, s: 0.6, who, o: i, mood: i === 2 ? 'worry' : 'focus', turn: 0.6, peck: h }); }); },
     strap(g, t, u, a) { lab(g); g.bo.scr.set(TG()); pig(g.b[0], t, -11.75, 0.1, { y: 1.12 + 0.3 * (1 - ramp(u, 0, 0.35)), s: 0.98, hat: 1, strap: 1, mood: u > 0.4 ? 'worry' : 'shock', turn: 0.3, look: -0.6, hits: [a + 0.8] }); put(g.a[0], t, 'skinner', -12.95, 1.55, { mood: 'happy', turn: 0.5, lean: 0.06, hR: [64, -52], eR: -1, hL: [58, -66], eL: 1, front: 1 }); },
     screen(g, t, u) { const h = 0; g.scr.set(TG({ x: Math.sin(t * 2.4) * 0.5 })); beakPov(g, t, h); void u; },
@@ -173,8 +173,8 @@ export function buildFilm(canvas, W, Hh) {
     vote(g, t, u) { const n = u < 0.16 ? 0 : u < 0.32 ? 1 : u < 0.46 ? 2 : 3, w = u > 0.62 ? 1 : 0; g.vt.set({ n, w }); g.bulb.forEach((b, i) => { const on = n > i, bad = i === 1; b.material.emissive.set(bad ? '#ff3020' : '#30ff70'); b.material.color.set(on ? (bad ? '#ff7060' : '#90ffb0') : '#5a6a60'); b.material.emissiveIntensity = on ? (bad && w ? 0.25 : 1.1) : 0; b.gl.material.color.set(bad ? '#ff6050' : '#60ff90'); b.gl.material.opacity = on ? (bad && w ? 0.1 : 0.7) : 0; }); },
     cheque(g, t, u) { const k = u > 0.62 ? 1 : 0; g.ch.set({ k }); g.st.position.y = 0.02; },
     works(g, t, u, a) { lab(g); const h = pk(t, 2.6); g.ez.t.set(TG({ hit: h > 0.4 ? 1 : 0 })); pig(g.b[0], t, 0.05, 0.12, { y: 0.95, hat: 1, mood: 'focus', turn: 0.62, peck: h }); put(g.a[0], t, 'skinner', -1.15, -0.1, { mood: 'happy', turn: 0.4, hL: [-46, -120], hR: [44, -122], eL: -1, eR: 1, bob: q(-Math.abs(Math.sin(t * 8)) * 6, 1), hits: [a + 0.3] }); },
-    show(g, t) { hall(g, t, ['calm', 'calm', 'calm']); const h = pk(t, 1.6); g.ez.t.set(TG({ hit: h > 0.4 ? 1 : 0 })); pig(g.b[0], t, 0.05, 1.95, { y: 0.95, s: 0.72, hat: 1, mood: 'focus', turn: 0.5, peck: h }); put(g.a[3], t, 'skinner', -1.75, 2.0, { mood: 'happy', turn: 0.5, hR: [62, -84], eR: -1, hL: [-32, -30] }); },
-    hits(g, t) { hall(g, t, ['smug', 'grin', 'smug']); const h = pk(t, 2.8); g.ez.t.set(TG({ x: Math.sin(t * 2) * 0.12, hit: h > 0.4 ? 1 : 0 })); pig(g.b[0], t, 0.08, 1.95, { y: 0.95, s: 0.76, hat: 1, mood: 'focus', turn: 0.6, peck: h }); },
+    show(g, t) { hall(g, t, ['calm', 'calm', 'calm']); const h = pk(t, 1.6); g.ez.t.set(TG({ hit: h > 0.4 ? 1 : 0 })); pig(g.b[0], t, 0.05, 1.95, { y: 0.95, s: 0.76, hat: 1, mood: 'focus', turn: 0.6, peck: h }); put(g.a[3], t, 'skinner', -1.75, 2.0, { mood: 'happy', turn: 0.5, hR: [62, -84], eR: -1, hL: [-32, -30] }); },
+    hits(g, t) { hall(g, t, ['smug', 'grin', 'smug']); put(g.a[3], t, 'skinner', -1.75, 2.0, { mood: 'happy', turn: 0.5, hR: [62, -84], eR: -1, hL: [-32, -30] }); const h = pk(t, 2.8); g.ez.t.set(TG({ x: Math.sin(t * 2) * 0.12, hit: h > 0.4 ? 1 : 0 })); pig(g.b[0], t, 0.08, 1.95, { y: 0.95, s: 0.76, hat: 1, mood: 'focus', turn: 0.6, peck: h }); },
     chuckle(g, t, u, a) { hall(g, t, ['happy', 'happy', 'happy'], 1); demo(g, 0); beakPov(g, t); [[-0.85, 3.0], [0.1, 3.45], [0.95, 3.1]].forEach(([x, y], i) => g.p[i].draw(drawHa, { t: i === 1 ? 'HA HA!' : 'HA!' }).at(x, -0.3, y, 0.62 * pop(t, a + (u > 0 ? 0.1 + i * 0.25 : -1), 0.2), q(jolt(t, a + 0.4 + i * 0.25), 100))); },
     never(g, t, u, a) { lab(g); pig(g.b[0], t, 18, 0, { y: 0.95, s: 1.0, hat: 1, strap: 1, mood: u > 0.55 ? 'smug' : 'calm', turn: 0.18, up: 0.2, tilt: q(Math.sin(t * 1.6) * 0.06, 40), hits: [a + 0.9] }); },
     general(g, t, u, a) { put(g.a[0], t, 'skinner', 13.0, -0.35, { mood: 'worry', turn: 0.5, hR: [40, -40], eR: -1, hL: [-34, -60], sweat: sw(t) }); put(g.a[1], t, 'general', 15.12, -0.35, { o: 1, mood: u > 0.5 ? 'angry' : 'shock', turn: -0.5, lean: -0.05, hL: [-46, -42], eL: 1, hits: [a + 1.5] }); g.sf.set(); const h = pk(t, 1.8); pig(g.b[0], t, 13.92, 0.5, { y: 1.12, s: 0.66, hat: 1, mood: 'happy', turn: 0.45, peck: h, seed: 1 }); },
@@ -201,7 +201,13 @@ export function buildFilm(canvas, W, Hh) {
   const POOL = ['b', 'a', 'p', 'win', 'pt'], ONE = ['hc', 'beak'];
   const act = Object.fromEntries(['sky', 'cock', 'lab', 'desk', 'hall', 'field'].map((n) => [n, (g, t) => {
     for (const k of POOL) if (g[k]) { g[k].forEach((f) => (f.mesh.rotation.y = 0)); hide(g[k]); } hide(ONE.map((k) => g[k])); grains.forEach((x) => (x.m.visible = false)); if (n === 'field') g.pl.visible = false;
-    const s = SHOTS.findLast((x) => t >= x.t - 1e-6); A[s.id](g, t, clamp((t - s.t) / (s.end - s.t)), s.t);
+    const s = SHOTS.findLast((x) => t >= x.t - 1e-6);
+    // props of the neighbouring places, which a glide passes: always drawn, in the state the story has reached
+    const past = (id) => t >= SHOTS.find((x) => x.id === id).end - 1e-6;
+    if (n === 'lab' && s.id !== 'idea') g.bb.set({ x: past('idea') ? 1 : 0 });
+    if (n === 'field') { if (s.id !== 'right') g.row.forEach((e) => e.t.set(TG())); if (s.id !== 'six') count(g, past('six') ? 6 : 0); g.np.set(); }
+    if (n === 'desk') { if (s.id !== 'vote') g.vt.set(past('vote') ? { n: 3, w: 1 } : { n: 0, w: 0 }); if (s.id !== 'cheque') g.ch.set({ k: past('cheque') ? 1 : 0 }); }
+    A[s.id](g, t, clamp((t - s.t) / (s.end - s.t)), s.t);
   }]));
   void faceCam; void cyl; void pic; void label;
   return S.render(SHOTS, act, (t) => jolt(t, STAMP) * 1.0 + jolt(t, FIRED) * 1.7);
