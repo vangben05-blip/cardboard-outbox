@@ -21,3 +21,10 @@ the gaps, and Sober Me is held together with FRAGILE tape in the same places. Ea
 - No music is baked in: the TikTok sound is added when posting. `tools/sfx/` are ElevenLabs sound effects.
 - `stills/` are the pictures from before the animation.
 - The earlier flat stick-figure cast is in this folder's git history.
+
+## Music (Episode 3 onwards)
+
+- Every new episode gets the series song, Voyage Voyage (Electro Edit), mixed into the video and edited to the jokes: dead silence on punchlines, tape-stops on falls, muffled or tinny in quiet scenes, loud drops for the club and "Good evening". It drops back under the voice. Episodes 1 and 2 are finished without it; leave them alone.
+- `tools/music.py`: add the episode's cue list to `EP`, then `python3 tools/music.py N`. It copies the picture and writes `out/<name>-music.mp4`. The cue lists for 1 and 2 were only used to test it.
+- Animate dances on a 0.484 s beat so they land on the song.
+- The song goes in `music/voyage.m4a`. It is git-ignored because this repo is public, so it has to be supplied again in a new session.
