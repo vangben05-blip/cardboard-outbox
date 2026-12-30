@@ -21,7 +21,7 @@ STORY
 - The first sentence is the strangest true fact. No intro, no "did you know".
 - Each line must raise the stakes, surprise me or explain why. Cut the rest.
 - Turn to the real reason, then end on the twist. Stop there: no recap and no
-  "like and subscribe".
+  "like and subscribe". Only the animal series adds its question (SERIES ENDING).
 - Use short spoken sentences, simple words and concrete details, at 3.5-3.85
   words per second.
 
@@ -47,6 +47,9 @@ SERIES ENDING
   its own shot, 2-3 seconds, with the animal looking straight at us.
 
 SERIES LOOK
+Example files are in `shorts/signal-baboon`. If that folder is missing, they are
+still on another branch: `git fetch origin claude/bold-davinci-516ip6`, then
+`git show FETCH_HEAD:shorts/signal-baboon/src/real.js` (same for the others).
 - Every person gets a different lopsided head AND body shape (soft, uneven,
   never pointed or boxy), so each is recognisable as a silhouette.
 - The one object being used in a shot is the most realistic thing in it: real
