@@ -1,6 +1,7 @@
 node_modules
 out/
 public/mix.wav
+public/mix-2.wav
 public/voice.wav
 
 /out/
