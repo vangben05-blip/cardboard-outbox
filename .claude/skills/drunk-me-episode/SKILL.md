@@ -25,7 +25,26 @@ Commit and push after each step. Never queue or publish until the user says so. 
 - 18+, cussing, Gen Z slang ("I'm cooked", "Pure aura", "king"), self-deprecating. No animals. Nothing sexual is ever shown.
 - Marcus is the ex's gentle giant boyfriend. He was the twist in 1 and 2, so use him sparingly.
 
-## Script shape: 16 shots, 45-50 s, about 145-165 words
+## What's working: make it like Episode 2
+
+The user says Episode 2 (Tramp Stamp) is doing better than Episode 1 (Marcus): "keep that same style". What was different in 2:
+
+| | Episode 1 | Episode 2: keep this |
+|---|---|---|
+| The problem | who he's in bed with | something **on his own body**, seen within 3-4 s |
+| The question | answered in the first 7 s ("That's Marcus") | **held back**: the writing stays hidden until about 30 s, then a second twist tops it |
+| Shame | private, at home | **in public**: strangers react, the whole bus films him |
+| Faces | cleaner, older look | properly hungover Ben, wasted Benji, big throw-up stains |
+| Body comedy | dances | spin, faceplant, slut-drop, top half popping off |
+| Benji's scream | straight yell | camp: "MAKE IT SLUTTIER, BITCH!" |
+| Swearing | 4 | 6 |
+| Length | 48.3 s, 157 words | **44.8 s, 143 words** |
+| Reuse | - | ends on the joke's own picture (the glowing stamp) |
+
+Same in both, so keep: the hook, the rant voice at about 3.3 words a second, a new shot about every 1.8 s, the club flashback, grey footage, "Good evening".
+It is one video against another, so these are likely reasons, not proof. Ask for watch time and the drop-off graph when the user has them, and update this table.
+
+## Script shape: 16 shots, about 45 s, 140-155 words
 
 1. "Good morning. Drunk me has ruined my fucking life." (always, word for word)
 2. The clue, straight away. 3-4. It gets worse.
@@ -53,14 +72,15 @@ Every shot needs a picture that is funny with the sound off. Unused ideas: Belgi
 Set in `src/toy.js`: `toy(who, pose)`, feet at y 0, facing +z.
 - **Ben** `sober`: tan `#dfc8a6`, bloodshot half-shut eyes, purple bags, stubble, sweat, flat hair, big green throw-up running over the tape. `ice: 1` ice pack, `duvet: 1` duvet cape, `rough: 0` clean face.
 - **Benji** `drunk`: droopy wandering eyes, red nose, flushed cheeks, drool, slipping blue headband, yellow throw-up. **Never the tongue out.** `apart: 0-1.8` opens the gaps.
-- `marcus`, `ex`, `nan`; strangers with `folk()`.
+- `marcus`, `ex`, `nan`, `girl` (Episode 3: bob, gold hoops, unimpressed); strangers with `folk()`.
 - Pose: `mood` (tired dead worry shock dread fedup angry fury happy grin calm smug party yell cry sleep), `turn` (+ is screen right), `nod`, `tilt`, `lean`, `pitch`, `look: [x, y]`, `feet`, `arms: [left of screen, right of screen]`, each `{to, via, off}` in body space (hip = 0, shoulder about 0.7), or `null` for hidden. `tears`, `bare`, `shoes`, `clean: 1` (no throw-up), `item`/`hold`.
-- `arms[i].stump: 1`: an empty sleeve, no hand. `hand({...})`: a loose hand with fingers (Episode 3).
+- `arms[i].stump: 1`: an empty sleeve, no hand. `hand({...})`: a loose hand with fingers (Episode 3): `curl` thumb to little finger 0-1, `swing`, `ring`. Loose bits of him always wear Benji's sleeve, neon cut and mini headband.
 - `piece(name)` one loose bit of Benji; `strip(points)` and `roll()` FRAGILE tape; `item('phone'|'shades'|'speaker'|'pan'|'brush')`.
 
 ## Sets and helpers
 
 - From `src/shots.js`: `put, plane, words(sign), screen(phone picture), sparkle, cam(from, to, fov, roll), night(S, sign, colour, height), club(S, g), bedroom, kitchen, brick, windowAt, doorbell` (grey security camera), `caption1`; motion `spring, hit, drop, pan, shake, squash, act` (breathes, blinks, talks), `arms, m3, BEAT`, and `film({FILM, TIMING, END, DRUNK})`.
+- From `src/ep2.js`: `folk, PEOPLE, street, swoosh, rays`. In `src/ep3.js`: `cafe, table, toast, mimosa, taxi, heart, phone(height, draw)`; export them when needed.
 - From `src/bed.js`: `bedSet(S, {bare, solo, ben})`, the bed from above.
 - Usual cameras: full body `cam([0,1.3,6],[0,1.45,0],36)`, waist up `cam([0,1.95,4.6],[0,1.75,0.4],36)`, face `cam([0,1.98,3.9],[0,1.86,1.2],36)`.
 - `FILM` rows are `[start, end, caption height, scene(S, a)]`; `a.g` is the time in seconds, `a.L` loudness. Put every move on a spoken word. `a.cctv = ['03:12', 'PLACE']` makes it security footage. Neon club before, grey footage at shot 10, neon at the end.
@@ -68,7 +88,7 @@ Set in `src/toy.js`: `toy(who, pose)`, feet at y 0, facing +z.
 
 ## Captions
 
-One word at a time, white with a black outline, **pink for Benji**, at 0.79 of the height or higher (TikTok covers the bottom fifth). Never cover the joke.
+**Strictly one word at a time, never two** (the default in `film()`; `join: 1` is only for Episodes 1 and 2). Stills show one word too. White with a black outline, **pink for Benji**, at 0.79 of the height or higher (TikTok covers the bottom fifth). Never cover the joke.
 
 ## Song (Episode 3 on, every video)
 

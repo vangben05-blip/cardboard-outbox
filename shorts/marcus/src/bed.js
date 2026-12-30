@@ -8,11 +8,12 @@ export function bedSet(S, o = {}) {
   for (const [x, c, rz] of [[-1.2, '#ffd9de', 0.05], [0.02, '#fff', -0.03], [1.22, '#ffd9de', -0.06]]) { const g = box(1.16, 0.84, 0.3, 0.15), q = add(S, g, mat(c), x, 1.68, 0.06); q.rotation.z = rz; }
   const put = (who, x, y, z, rz, p) => { const G = toy(who, p); G.position.set(x, y, z); G.rotation.z = rz; S.add(G); return G; };
   if (!o.solo) put('ex', -1.22, -0.12, 0.3, 0.06, { mood: 'fedup', turn: -0.3, tilt: 0.06, look: [0.5, 0], ...o.ex, arms: [{ to: [-0.4, 0.5, 0.2] }, { to: [0.36, 0.42, 0.34], via: [0.44, 0.6, 0.1] }] });
-  put('sober', 0.0, -0.13, 0.36, 0.0, { mood: 'shock', turn: 0, tilt: -0.05, ...o.ben, arms: [{ to: [-0.14, 0.56, 0.42], via: [-0.42, 0.42, 0.14] }, { to: [0.14, 0.56, 0.42], via: [0.42, 0.42, 0.14] }] });
+  put('sober', 0.0, -0.13, 0.36, 0.0, { mood: 'shock', turn: 0, tilt: -0.05, ...o.ben, arms: o.nohands ? null : [{ to: [-0.14, 0.56, 0.42], via: [-0.42, 0.42, 0.14] }, { to: [0.14, 0.56, 0.42], via: [0.42, 0.42, 0.14] }] });
   if (!o.solo) put('marcus', 1.16, -0.4, 0.26, 0.1, { mood: 'happy', apron: 0, turn: -0.42, tilt: 0.16, arms: [{ to: [-1.42, 0.62, 0.95], via: [-0.72, 0.84, 0.62] }, { to: [0.6, 0.62, 0.5], via: [0.72, 0.5, 0.2] }], ...o.marcus });
   // the duvet covers everyone from the chest down
   const N = 120, g = new THREE.PlaneGeometry(4.35, 5.2, N, N), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), e = Math.min(1, (2.6 - y) / 0.2), s = Math.min(1, (2.175 - Math.abs(x)) / 0.3), q = Math.pow(Math.abs(Math.sin((x + 0.36) * 4.3) * Math.sin(y * 4.3)), 0.5), hump = 0.13 * (Math.exp(-(((x + 1.2) / 0.36) ** 2)) + Math.exp(-((x / 0.36) ** 2)) + 1.3 * Math.exp(-(((x - 1.2) / 0.5) ** 2))); P.setZ(i, (0.62 + 0.09 * q + hump) * Math.sqrt(1 - (1 - e) ** 2) * Math.sqrt(1 - (1 - s) ** 2)); } g.computeVertexNormals(); add(S, g, mat('#a9c4f2', { side: 2 }), 0, -2.02, 0.02);
   add(S, box(4.38, 0.4, 0.3, 0.14), mat('#eef4ff'), 0, 0.52, 0.62);
+  if (o.high) { S.children.at(-1).position.y += o.high; S.children.at(-2).position.y += o.high; }
   if (o.bare) return;
   // evidence from last night
   const sp = item('speaker'); sp.position.set(-1.15, -1.75, 1.02); sp.rotation.set(-0.25, 0.1, 0.3); sp.scale.setScalar(1.25); S.add(sp);

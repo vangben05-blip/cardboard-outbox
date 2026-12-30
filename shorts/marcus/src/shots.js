@@ -104,11 +104,11 @@ export const FPS = 30, END = 48.3, FRAMES = Math.round(END * FPS), CUTS = FILM.m
 function doorbell(g, W, H, time, place = 'FRONT DOOR') { const src = g.getImageData(0, 0, W, H), out = g.createImageData(W, H), s = new Uint32Array(src.data.buffer), d = new Uint8ClampedArray(out.data.buffer), cx = W / 2, cy = H / 2; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const u = (x - cx) / cy, v = (y - cy) / cy, r2 = u * u + v * v, k = 0.76 + 0.24 * r2, sx = Math.round(cx + u * k * cy), sy = Math.round(cy + v * k * cy), i = (y * W + x) * 4; let c = 0; if (sx >= 0 && sx < W && sy >= 0 && sy < H) { const p = s[sy * W + sx]; c = (p & 255) * 0.35 + ((p >> 8) & 255) * 0.5 + ((p >> 16) & 255) * 0.15; } c = (c - 118) * 1.18 + 124; c *= 1 - 0.55 * Math.max(0, r2 - 0.55); c += (Math.random() - 0.5) * 12 - (y % 6 < 2 ? 5 : 0); d[i] = c * 0.97; d[i + 1] = c; d[i + 2] = c * 1.04; d[i + 3] = 255; } g.putImageData(out, 0, 0); g.save(); g.scale(W / 1080, W / 1080); W = 1080; g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = '900 40px Mont'; g.fillText(place, 60, 110); g.font = '900 62px Mont'; g.fillText(time, 60, 178); g.fillStyle = '#ff4a3d'; g.beginPath(); g.arc(W - 170, 96, 16, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '900 40px Mont'; g.fillText('REC', W - 142, 110); g.restore(); }
 // the same lettering for a still, with any words
 function caption1(g, W, H, s, cy, ink = '#fff') { let z = 118 * W / 1080; g.font = `900 ${z}px Mont`; while (g.measureText(s).width > W * 0.84) g.font = `900 ${--z}px Mont`; g.save(); g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; g.lineWidth = z / 4; g.strokeStyle = '#120c16'; g.strokeText(s, W / 2, H * cy); g.fillStyle = ink; g.fillText(s, W / 2, H * cy); g.restore(); }
-// ---------- captions: one word at a time, short quick ones joined to a neighbour ----------
+// ---------- captions: strictly one word at a time. `join` glues quick short words together, as in Episodes 1 and 2 ----------
 // FILM: [start, end, caption height, scene]; DRUNK: when Benji is talking; LIFT: shots (by start time) that slide up to make room for captions
-export function film({ FILM, TIMING, END, DRUNK, LIFT = {} }) {
+export function film({ FILM, TIMING, END, DRUNK, LIFT = {}, join = 0 }) {
 const shotAt = (g) => FILM.findIndex(([, b]) => g < b), CAPS = [];
-for (const [w, a, e, who] of TIMING.words) { const L = CAPS.at(-1), text = w.toUpperCase(); if (L && a - L.a < 0.2 && L.who === who && (L.w + text).length < 11 && shotAt(a) === shotAt(L.a) && L.n < 3) { L.w += ' ' + text; L.e = e; L.n++; } else CAPS.push({ w: text, a, e, who, n: 1 }); }
+for (const [w, a, e, who] of TIMING.words) { const L = CAPS.at(-1), text = w.toUpperCase(); if (join && L && a - L.a < 0.2 && L.who === who && (L.w + text).length < 11 && shotAt(a) === shotAt(L.a) && L.n < 3) { L.w += ' ' + text; L.e = e; L.n++; } else CAPS.push({ w: text, a, e, who, n: 1 }); }
 const INKS = { ben: '#fff', marcus: '#ffc46b', ex: '#8ff0da' };
 function caption(g, W, H, t, cy) {
   const i = CAPS.findLastIndex((c) => t >= c.a - 0.03), c = CAPS[i]; if (!c || t > c.e + 0.22 || shotAt(c.a) !== shotAt(t)) return;
@@ -124,4 +124,4 @@ let R; return function frame(f, g, W, H, words = 1, Q = 1) {
   S.traverse((o) => { o.geometry?.dispose(); o.shadow?.dispose(); if (o.material?.map && !o.material.map.userData.keep) o.material.map.dispose(); });
 }
 }
-export const frame = film({ FILM, TIMING, END, DRUNK: [[13.1, 15], [25.4, 28], [45.9, 48]], LIFT: { 10.97: 0.11, 13.13: 0.07, 13.96: 0.11, 30.57: 0.12, 31.44: 0.1, 32.2: 0.13, 33.5: 0.1, 45.96: 0.1, 47: 0.1 } });
+export const frame = film({ join: 1, FILM, TIMING, END, DRUNK: [[13.1, 15], [25.4, 28], [45.9, 48]], LIFT: { 10.97: 0.11, 13.13: 0.07, 13.96: 0.11, 30.57: 0.12, 31.44: 0.1, 32.2: 0.13, 33.5: 0.1, 45.96: 0.1, 47: 0.1 } });
