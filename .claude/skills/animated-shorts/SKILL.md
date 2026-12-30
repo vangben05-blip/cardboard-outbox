@@ -182,6 +182,25 @@ the user asks.
   (crowds, animals, engines) needs a natural-sounding clip, such as ElevenLabs sound effects (about 8 credits each); code is fine
   only for simple hits and whooshes. Keep crowds below the voice and let them fade out. Reuse `shorts/marathon-1904/tools/sfx/`.
 
+### Rotating camera and realistic light (the user asked for both)
+
+Worked example: `shorts/orbit-demo/`. Start new shorts from its `src/world.js`, `src/surface.js` and `src/post.js`; the cast is still
+`stick.js` and `bear.js`. Characters stay flat and inked; the world behind them must look solid, shaded and real.
+
+- **Swing round the characters.** Use `orbitAt` keys `[time, yaw, pitch, distance, look, roll]`, with moves of 60-140 degrees that pass
+  close to crates, barrels or a shoulder. Never interpolate the camera position in a straight line. Swing, then rest.
+- **Flat people always turn to face the camera** (`card`, `put`). Give each one a `face` direction in the world: they then show a cheek
+  or their back as the camera passes. The bear has no back view, so keep the camera in front of it. Held items use `hold`.
+- **Dress all 360 degrees**: sky dome, mountains, tents and trees in a ring. Check stills at every 40 degrees for things that block the shot.
+- **Light tells the story.** One clear source per scene (low sun, lantern, searchlight, moon), a cool shadow colour against a warm light,
+  and a change of light on the big moment. Characters get a shaded side and a bright rim on the side of the real light source.
+- **Real surfaces**: `surface(kind, ramp)` gives colour, bumps and roughness for sand, cloth, paint, wood, rock, rust and leaf. Round the
+  edges and add small parts (planks, nails, treads, mirrors, handles). Bare boxes and cones look cheap.
+- **Reflections**: `reflect` photographs the set so metal, glass and paint mirror it, and `S.pool` is water that mirrors the characters.
+  A pool only shows if it lies inside the bottom of the frame; leave no stones in it.
+- `post.js` adds contact shadows in corners and a glow round lights. If a lamp sits inside a model, turn off that model's shadow or it
+  blocks its own beam.
+
 ### Physics
 
 Copy `scripts/physics.js` into the short's `src/` and use it instead of plain easing whenever something falls, flies, lands, swings or
