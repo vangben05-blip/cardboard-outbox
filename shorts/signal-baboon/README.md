@@ -8,7 +8,7 @@ Voice: ElevenLabs "Henry - Upbeat & Engaging Narrator" (eleven_v4), tightened an
 Train, whistle, lever, baboon and market sounds are ElevenLabs sound effects in `tools/sfx/`; the tune, hits and whooshes are made in `tools/audio.py`.
 
 Build: `python3 tools/voice.py TAKE.mp3 public/voice.wav src/words.json MODEL_DIR` (sherpa-onnx Parakeet), then
-`python3 tools/audio.py public/voice.wav public/mix.wav`, then `CHROME=/path/to/chrome-headless-shell tools/render.sh` -> `out/signal-baboon.mp4`.
+`python3 tools/audio.py public/voice.wav public/mix.wav`, then `CHROME=/path/to/chrome-headless-shell tools/render.sh` -> `out/jack-the-baboon.mp4` (`tools/render.sh captions` redoes only captions and sound).
 
 - `src/scene.js`: `PLAN` (37 shots; `pov` marks the ones seen through Jack's eyes, with `drawPaw` for his hands), sets and acting; `src/stage.js`: shared stage; `src/post.js`: ink and focus passes
 - `src/jack.js`: Jack; `src/stick.js`: the cast, with lopsided heads (`HEAD`) and bodies (`BODY`)

@@ -60,7 +60,8 @@ PICTURES
 - Show what the words can't: reactions, consequences, small background details.
 - Use the approved cast style with soft heads, blinks, clear changes of
   expression and real weight in every fall, throw and step.
-- Captions: 1-2 words at a time, never covering a face.
+- Captions: mostly 1 word at a time; pair only words too quick to read alone
+  (`src/captions.js` in `shorts/signal-baboon`). Never cover a face.
 
 SOUND
 - Natural voice, original music that shifts at the turn, and effects on the
