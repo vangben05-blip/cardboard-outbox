@@ -34,5 +34,5 @@ v = np.zeros(N); x = load('voice/episode-1-rant.mp3')[:N]; v[:len(x)] = x
 # through the doorbell: thin, boxy and slightly overdriven
 a, b = int(25.40 * SR), int(28.28 * SR); y = sosfilt(butter(4, (450, 3300), 'band', fs=SR, output='sos'), v[a:b]); y = np.tanh(y / np.abs(y).max() * 3.2); v[a:b] = y * np.sqrt((v[a:b] ** 2).mean() / (y ** 2).mean()) * .95
 env = fftconvolve(np.abs(v), np.ones(SR // 10) / (SR // 10), 'same'); mix = v + fx * (1 - .3 * np.clip(env / .06, 0, 1)); mix[-SR // 10:] *= np.linspace(1, 0, SR // 10)
-wavfile.write('out/pre.wav', SR, mix.astype(np.float32)); subprocess.run('ffmpeg -v error -y -i out/pre.wav -af loudnorm=I=-14:TP=-1.5:LRA=9 -ar 48000 -ac 2 public/mix.wav'.split(), check=True)
+wavfile.write('out/pre.wav', SR, mix.astype(np.float32)); subprocess.run('ffmpeg -v error -y -i out/pre.wav -af loudnorm=I=-14:TP=-1.5:LRA=9,volume=1.6dB -ar 48000 -ac 2 public/mix.wav'.split(), check=True)
 L = lambda s: 20 * np.log10(np.sqrt((s ** 2).mean()) + 1e-9); m = env > .03; print(f'voice {L(v[m]):.1f} dB, effects under it {L((mix - v)[m]):.1f} dB')
