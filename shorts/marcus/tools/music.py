@@ -5,7 +5,7 @@ import re, subprocess, sys
 import numpy as np
 from scipy.signal import fftconvolve
 from scipy.io import wavfile
-SR, BEAT, UNDER, FADE_IN, FADE_OUT = 48000, .484, 11, 1.5, 1.8     # UNDER: how many dB the song sits below the voice, always
+SR, BEAT, UNDER, FADE_IN, FADE_OUT = 48000, .484, 6, 1.5, 1.8     # UNDER: how many dB the song sits below the voice, always
 K = 60 / 123.5 / BEAT                                              # the song (123.5 bpm) is stretched 0.4% to the beat the dances are animated on
 BAR = lambda n: (.13 + n * 240 / 123.5) / K                        # seconds into the stretched song where bar n starts; bar 22 is the drop, bar 30 the end
 # name, voice, the footage scene (start, end), and for each side of it: (video time, the song bar that lands there)

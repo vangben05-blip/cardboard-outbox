@@ -97,7 +97,7 @@ Voyage Voyage (Electro Edit), `music/voyage.m4a`. The repo is **public**, so it 
 - **The only cut is the camera footage scene** (shot 10): silent for exactly that shot, then straight back in.
 - **Fade in** at the start (1.5 s) and **fade out** towards the end (1.8 s).
 
-`tools/music.py`: add the episode to `EP` (name, voice, footage start and end, and which song bar lands where), then `python3 tools/music.py N`. It sits 11 dB under the voice (`UNDER`); change that one number if the user wants it louder or quieter. Line bars up with the club dance, and bar 22 (the drop) with "Good evening". It copies the picture from `out/<name>-nomusic.mp4` and writes `out/<name>.mp4`.
+`tools/music.py`: add the episode to `EP` (name, voice, footage start and end, and which song bar lands where), then `python3 tools/music.py N`. It sits 6 dB under the voice (`UNDER`; 11 was too quiet for the user); change that one number if the user wants it louder or quieter. Line bars up with the club dance, and bar 22 (the drop) with "Good evening". It copies the picture from `out/<name>-nomusic.mp4` and writes `out/<name>.mp4`.
 - Also give the version without music. When posting, add the TikTok sound at volume 0.
 
 ## Commands
