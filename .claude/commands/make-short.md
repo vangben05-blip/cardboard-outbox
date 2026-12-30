@@ -25,6 +25,20 @@ STORY
 - Use short spoken sentences, simple words and concrete details, at 3.5-3.85
   words per second.
 
+SERIES HOOK (animals hired for human jobs)
+Every short in this series opens with the same sentence shape:
+  "This [animal] is [doing a human job], and [the catch]."
+  Example: "This baboon is controlling the trains, and nobody has told the
+  passengers."
+- Present tense, 14 words or fewer, about 3 seconds. The animal is the second
+  or third word. No date, place or name until the second sentence.
+- The catch is a danger, a secret or an absurd detail that makes people ask
+  "what happens next?" It must be true, or flagged to me as inferred.
+- Never give away the ending. The story must pay the catch off later.
+- Same first frame each time: the animal mid-job, in its work hat, staring
+  straight at us, with the danger or the oblivious humans behind it.
+- The 3 opening lines you show me are 3 different catches in this shape.
+
 PICTURES
 - The first frame must make sense and look odd with the sound off.
 - Show a new view every 6-11 words: far wides, face close-ups, props, low angles.
