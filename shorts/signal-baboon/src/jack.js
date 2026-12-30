@@ -32,6 +32,7 @@ export function drawJack(g, p) {
   ov(g, f * 4, -bh * 0.36, w * 0.62, bh * 0.4, '#b89a78', 0); for (const [x, y] of [[-0.7, -0.7], [0.66, -0.74], [-0.78, -0.3], [0.74, -0.34], [0, -0.5], [-0.2, -0.26], [0.26, -0.2]]) ln(g, 1.5, [[x * w - 4, y * bh], [x * w, y * bh + 6], [x * w + 4, y * bh]], F.tuft);
   if (p.vest) { for (const s of [-1, 1]) { sh(g, vg(g, -w, -bh, w, 0, '#48619a', '#2c3f70'), () => { g.moveTo(s * w * 1.3, -bh - 8); g.lineTo(s * w * 0.42, -bh - 8); g.lineTo(s * 1, -bh * 0.52); g.lineTo(s * 1, -bh * 0.1); g.lineTo(s * w * 0.5, 1); g.lineTo(s * w * 1.3, -4); g.closePath(); }, 2.2); ln(g, 1.4, [[s * w * 0.45, -bh * 0.3], [s * w * 0.82, -bh * 0.33]], 'rgba(20,14,40,.8)'); } for (let i = 0; i < 3; i++) ov(g, 5, -bh * 0.44 + i * 12, 2.5, 2.5, '#f0c850', 1); }
   g.fillStyle = vg(g, 2, 0, w * 1.1, 0, 'rgba(40,15,70,0)', 'rgba(40,15,70,.32)'); g.fillRect(-w * 1.3, -bh - 9, w * 2.6, bh + 20); g.fillStyle = vg(g, 0, -bh, 0, -bh * 0.7, 'rgba(40,15,60,.4)', 'rgba(40,15,60,0)'); g.fillRect(-w * 1.3, -bh - 9, w * 2.6, bh * 0.36); g.restore(); sh(g, null, body, 3.1);
+  arm(1 - far); if (p.front) arm(far); // arms go on before the head, so a shoulder can never cover his face
   /* head */
   g.save(); g.translate(f * 6, -bh - hh * 0.72); g.rotate(tilt - lean * 0.5); if (J) { g.translate(0, hh * 0.9); g.transform(1 + J.a, 0, J.k, 1 / (1 + J.a), 0, 0); g.translate(0, -hh * 0.9); }
   const u = turn * 9, v = up * 5;
@@ -61,7 +62,6 @@ export function drawJack(g, p) {
   if (p.cap) { g.save(); g.translate(0, -hh * 0.78); g.scale(f, 1); g.rotate(-0.06); const q = r * 0.92;
     sh(g, vg(g, 0, -30, 0, 0, '#4c66a4', '#26376a'), () => { g.moveTo(-q * 0.9, -7); g.bezierCurveTo(-q * 1.3, -20, -q * 0.9, -30, 0, -29); g.bezierCurveTo(q * 1.0, -31, q * 1.3, -18, q * 0.92, -8); g.closePath(); }, 3); sh(g, '#c23a36', () => { g.moveTo(-q * 0.92, 3); g.lineTo(-q * 0.92, -9); g.quadraticCurveTo(0, -14, q * 0.94, -10); g.lineTo(q * 0.94, 1); g.quadraticCurveTo(0, -3, -q * 0.92, 3); g.closePath(); }, 2.2); const k = Math.min(1, Math.abs(turn) * 2.2), xa = q * (-0.86 + 0.88 * k), xb = q * (0.86 + 0.46 * k); sh(g, '#15182c', () => { g.moveTo(xa, -2); g.quadraticCurveTo((xa + xb) / 2, -8 + 2 * k, xb, -2 + 8 * k); g.quadraticCurveTo((xa + xb) / 2 + 3 * k, 15 - 6 * k, xa, 3 * k - 1); g.closePath(); }, 2.4); ov(g, turn * f * q * 0.42, -14, 7, 7, '#f0c850', 1.9); ln(g, 1.6, [[-q * 0.7, -20], [-q * 0.4, -26, 0, -25]], 'rgba(255,255,255,.45)'); g.restore(); }
   g.restore();
-  arm(1 - far); if (p.front) arm(far);
   if (p.item) { g.save(); g.translate(...held[p.itemL ? 0 : 1]); ITEMS[p.item](g); g.restore(); }
   g.restore();
 }
