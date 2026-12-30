@@ -11,3 +11,6 @@ for ((i=0;i<P;i++)); do
 done
 for p in "${pids[@]}"; do wait "$p"; done
 ffmpeg -v error -y -f concat -safe 0 -i out/parts/list.txt -i public/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart out/punch-monkey.mp4
+# a copy under 50 MB for the posting queue
+ffmpeg -v error -y -i out/punch-monkey.mp4 -c:v libx264 -preset medium -b:v 5200k -pass 1 -passlogfile out/pass -an -f null -
+ffmpeg -v error -y -i out/punch-monkey.mp4 -c:v libx264 -preset medium -b:v 5200k -maxrate 11M -bufsize 16M -pass 2 -passlogfile out/pass -pix_fmt yuv420p -c:a copy -movflags +faststart out/punch-monkey-post.mp4
