@@ -1,8 +1,11 @@
 # Marcus
 
-Episode 1 of the "Good morning. Drunk me has ruined my life." series. Cast only so far, waiting for approval.
+Episode 1 of the "Good morning. Drunk me has ruined my life." series. Cast and one still so far, waiting for approval. Nothing is animated yet.
 
-- `src/stick.js`: the approved stick-figure engine (from `signal-baboon`) plus `sober`, `drunk`, `marcus` and `ex`.
-  Options added: `duvet`, `tears`, `brow` (brow mood separate from the face), thicker `limb`s.
-- `src/props.js`: phone, frying pan, speaker, toothbrush.
-- `node tools/cast.mjs cast.png`: redraw the cast sheet.
+Look: simple 3D toys made of balls, tubes and blocks. The series' own idea: Drunk Me comes apart at the joints with neon in
+the gaps, and Sober Me is held together with FRAGILE tape in the same places. Each head has its own shape.
+
+- `src/toy.js`: the cast (`toy(who, pose)`), moods, props and the poses on the sheet. `apart: 0-1` opens Drunk Me's gaps.
+- `src/bed.js`: shot 1, the bed seen from above. `src/studio.js`: renderer and lighting. `src/sculpt.js`: tubes and surface patches.
+- `npm i`, then `node tools/cast.mjs cast.png` and `node tools/bed.mjs bed.png`.
+- The earlier flat stick-figure cast is in this folder's git history.
