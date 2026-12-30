@@ -6,4 +6,6 @@ const W = words.map((w) => norm(w[0]));
 let from = 0;
 export const cue = (phrase) => { const p = norm(phrase).split(/\s+/); for (let i = from; i < W.length; i++) if (p.every((x, k) => W[i + k] === x)) { from = i + 1; return i ? words[i][1] : 0; } throw new Error('phrase not in the narration (or out of order): ' + phrase); };
 export const STAMP = words[words.findIndex((w) => /^cancel/.test(w[0]))][2]; // CANCELLED lands on this word
+const last = words.findLastIndex((w) => w[0] === 'So,');
+export const FIRED = words[last - 1][2] + 0.62; // the FIRED stamp lands in the silence before the closing question
 export const END = words.at(-1)[2] + 0.9;

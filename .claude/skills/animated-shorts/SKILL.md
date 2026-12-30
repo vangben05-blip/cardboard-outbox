@@ -228,8 +228,8 @@ swings over smoothly when the head turns. Put curls and hats on the outline, not
 
 ### Narrator
 
-The user wants an ElevenLabs voice called "Jake" for all narration (not Henry or Dan). Several voices have that name: use the id saved here, and ask if there is none yet.
-Voice id: not chosen yet.
+The user wants an ElevenLabs voice called "Jake" for all narration (not Henry or Dan). Many voices have that name: always use the id saved here.
+Voice id: `wGWR1ft7NNNIMFQ2lJeQ` ("Jake - Energetic Social Media Creator", model eleven_v4), chosen by the user from samples.
 
 ### Information props (the user asked for these)
 

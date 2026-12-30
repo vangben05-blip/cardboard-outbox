@@ -33,11 +33,11 @@ def kick(d=.25): t = T(d); return np.sin(2*np.pi*(48*t+3.2*(1-np.exp(-t*30))))*n
 def thud(d=.35): t = T(d); return kick(d)+filt(noise(d),400,"low")*np.exp(-t*25)
 def whoosh(d=.6): t = T(d); n = noise(d); return (filt(n,(300,1200),"band")*(1-t/d)+filt(n,(1200,5000),"band")*(t/d)*.7)*np.sin(np.pi*t/d)**2
 def paper(d=.14): t = T(d); return filt(noise(d),(1800,7000),"band")*np.sin(np.pi*t/d)**.6
-# --- the tune: a train shuffle in G, two beats per bar, long-short eighths
-CH = {"G":(43,[59,62,67]),"C":(48,[60,64,67]),"D":(50,[57,62,66]),"Em":(40,[59,64,67]),"E7":(40,[59,62,68]),"A7":(45,[61,64,67]),"Gm":(43,[58,62,67]),"Eb":(39,[58,63,67])}
-TUNE = [("G",[62,64,67,None]),("G",[71,None,69,67]),("C",[64,67,72,None]),("G",[71,69,67,None]),("Em",[71,None,74,71]),("A7",[73,71,69,None]),("D",[66,69,74,72]),("G",[71,None,67,None]),
-        ("C",[76,None,74,72]),("G",[71,74,79,None]),("E7",[76,74,71,68]),("A7",[69,None,73,76]),("D",[78,76,74,None]),("D",[72,69,66,62]),("G",[67,71,74,79]),("G",[79,None,67,None])]
-B = 60/126; SW = .62
+# --- the tune: a cheeky 1940s swing march in F, two beats per bar, long-short eighths
+CH = {"F":(41,[57,60,65]),"F7":(41,[57,60,63]),"Bb":(46,[58,62,65]),"Bdim":(47,[56,59,62]),"C7":(48,[58,60,64]),"Dm":(50,[57,62,65]),"D7":(50,[57,60,66]),"G7":(43,[59,62,65]),"Gm":(43,[58,62,67])}
+TUNE = [("F",[65,None,69,72]),("F",[74,72,69,None]),("C7",[70,None,67,64]),("C7",[60,64,67,None]),("Gm",[67,None,70,74]),("C7",[76,74,70,None]),("F",[69,72,77,None]),("F",[72,None,69,65]),
+        ("F7",[75,None,72,69]),("Bb",[70,74,77,None]),("Bdim",[80,None,77,74]),("F",[72,77,81,None]),("D7",[78,None,74,72]),("G7",[71,74,77,None]),("C7",[76,79,76,72]),("F",[77,None,65,None])]
+B = 60/132; SW = .64
 def shuffle(a, b, k=0, g=1., mel=True, lead="reed"):
     n, t = 0, a
     while t < b-.08:
@@ -66,68 +66,69 @@ def sneak(a, b, k=0, g=1., st=.25):
 def hit(t, ms, g=.15):
     for m in ms: add(mus,t,piano(m,1.3),g)
     add(mus,t,kick(),.2)
-shuffle(0,Z["happy"]-.05,0,.95); shuffle(A["africa"],Z["jumper"]-.05,0,1.05,lead="reed"); sneak(A["miss"],at("miss",.8),2,1.,.16)
-hit(A["boots"],(31,43,46,50),.13); soft(at("boots",.35),Z["boots"],4,.7)
-shuffle(A["pegs"],Z["job"],8,.9,lead="banjo")
-for i in range(5): add(mus,A["heavy"]+.05+i*.55,bass([43,42,41,40,39][i],.7),.42); add(mus,A["heavy"]+.05+i*.55,piano([58,57,56,55,54][i],.7),.12)
-sneak(A["market"],Z["oxen"],0); soft(A["home"],Z["home"]-.1,8,1.1); hit(26.81,(55,59,62,67,71),.10)
-shuffle(A["trolley"],Z["watch"]-.1,0,1.05); sneak(A["toot"],at("learn",.95),0,.8); shuffle(A["pull"],Z["feet"]-.1,8,1.1)
-sneak(A["look"],A["sees"]-.05,3,1.,.2); hit(at("sees",.28),(38,44,50,56,59),.13)
-for i in range(3): add(mus,A["complain"]+i*.24,thud(.25),.25); add(mus,A["complain"]+i*.24,bass(38-i,.3),.4)
-sneak(A["test"],Z["test"]-.05,1,1.,.3)
-for i in range(4): add(mus,A["whistle1"]+i*.6,bass(38+i,.6),.36)          # nearly nothing: let the test play
-hit(A["stumped"],(43,55,59,62,67),.12); shuffle(A["stumped"]+.35,Z["pay"]-.05,8,1.,lead="banjo"); shuffle(A["years"],Z["years"]-.05,0,1.15)
-soft(A["never"],Z["never"]-.05,8,1.1); sneak(A["fired"],Z["fired"]-.1,3,1.,.22)
-H = Z["hired"]-1.35                                                  # the HIRED stamp lands
-for i,m in enumerate([43,55,59,62,67,71,74,79]): add(mus,H+.24+i*.05,piano(m,1.3),.30); add(mus,H+.24+i*.05,banjo(m+12,.6),.12)
-for m in (55,59,62,67): add(mus,H+.24,reed(m,1.0),.12)
-# --- effects. Living things and machines are recorded-style clips (ElevenLabs sound effects); hits and whooshes are made here
+gap = .05
+shuffle(0,Z["lunch"]-gap,0,1.); sneak(A["war"],Z["miss"]-gap,0,1.,.21); shuffle(A["skinner"],Z["hire"]-gap,8,.95,lead="banjo")
+shuffle(A["train"],Z["peck"]-gap,0,.9); sneak(A["strap"],Z["screen"]-gap,2,1.,.24)
+for i,m in enumerate((65,69,72)): add(mus,at("plan",(.08,.35,.6)[i]),piano(m,.8),.2); add(mus,at("plan",(.08,.35,.6)[i]),bass(41+(0,4,7)[i],.6),.36)    # one rising note per blueprint row
+hit(A["steer"],(41,57,60,65),.12); sneak(A["wrong"],Z["wrong"]-gap,5,1.,.2); shuffle(A["three"],Z["cheque"]-gap,8,1.)
+hit(at("works",.55),(41,57,60,65,69),.13); shuffle(A["show"],Z["hits"]-gap,0,1.05)
+for i in range(4): add(mus,A["chuckle"]+.1+i*.28,bass(41-i,.5),.36); add(mus,A["chuckle"]+.1+i*.28,piano(57-i,.5),.12)       # the mood sinks while they laugh
+soft(A["never"],Z["never"]-.1,8,.8); sneak(A["general"],Z["general"]-.35,0,1.,.23); hit(A["general"]+2.5,(38,44,50,56),.11)
+SL, FI = json.loads(subprocess.run(["node","--input-type=module","-e","import {STAMP,FIRED} from './src/script.js'; console.log(JSON.stringify([STAMP,FIRED]))"],capture_output=True,check=True,text=True,cwd=here+"/..").stdout)
+for i in range(5): add(mus,A["cancel"]+.25+i*.25,bass(38+i%2,.3),.26)
+soft(SL+.35,Z["nofly"]-.1,12,.8); soft(A["home"],Z["home"]-gap,8,1.1); sneak(A["six"],Z["six"]-gap,7,.8,.18); shuffle(A["again"],Z["right"]-gap,8,1.1)
+soft(A["over"],Z["over"]-gap,6,1.); shuffle(A["told"],Z["told"]-gap,14,1.1)
+for i in range(4): add(mus,A["fired"]+.05+i*.12,filt(noise(.09),(900,5000),"band")*np.exp(-T(.09)*30),.05+.03*i)     # a short drum roll, then the stamp in silence
+for i in range(3): add(mus,FI+.32+i*.21,reed((58,57,55)[i],.2 if i < 2 else .5),.20); add(mus,FI+.32+i*.21,bass((46,45,43)[i],.4),.3)      # wah, wah, waah
+shuffle(A["next"],DUR-1.2,0,.85,lead="banjo"); hit(DUR-1.0,(41,57,60,65,69,72),.15)
+# --- effects. Pigeons, people and planes are recorded-style clips (ElevenLabs); taps, stamps, splashes and coins are earshot; whooshes are made here
 def clip(n): return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f"{here}/sfx/{n}.mp3","-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32).astype(float)
-CL = {n:clip(n) for n in ("baboon","train","whistle","lever","market","small","crowd1")}
-def play(n, a, d, db, off=0., fi=.02, fo=.2):               # db = loudness of the loudest 0.2 s
+CL = {n[:-4]:clip(n[:-4]) for n in sorted(os.listdir(here+"/sfx"))}
+def play(n, a, d, db, off=0., fi=.004, fo=.1):             # db = loudness of the loudest 0.2 s
     x = CL[n][int(off*SR):int((off+d)*SR)].copy(); t = T(len(x)/SR)[:len(x)]; x = x[:len(t)]; D = len(x)/SR; w = SR//5
     pk = np.sqrt(max(1e-9,fftconvolve(x*x,np.ones(w)/w,"full").max())); add(fx,a,x/pk*np.clip(t/fi,0,1)*np.sin(np.pi/2*np.clip((D-t)/fo,0,1))**2,10**(db/20))
 for i in A:
-    if A[i] > 0 and i not in ("lever1","whistle2","lever2"): add(fx,A[i]-.2,whoosh(.55),.07)
-def pop(a, m=84): add(fx,a,bell(m,.5),.08); add(fx,a,paper(.06),.13)
-def step(a, wood=0): add(fx,a,filt(thud(.09),900 if wood else 600,"low"),.2 if wood else .1); wood and add(fx,a,banjo(45,.08),.10)
-def slide(a, d, f0, f1, g=.06): t = T(d); add(fx,a,np.sin(2*np.pi*np.cumsum(f0+(f1-f0)*t/d+14*np.sin(2*np.pi*6*t))/SR)*np.hanning(len(t))**.4,g)
-def toot(a, db=-17, d=.75): play("whistle",a,d,db,0,.01,.15)
-def clunk(a, db=-17): play("lever",a,.8,db,0,.002,.3)
-clunk(at("happy",.24),-19); play("train",0,4.2,-24,3.6,.05,.5); clunk(.02,-22); play("baboon",1.05,.75,-27,1.0,.05,.2); play("train",A["africa"],2.3,-25,4.4,.2,.6); toot(A["africa"]+.25,-27)
-pop(A["james"]+.5); pop(A["jumper"]+.55,88); play("train",A["jump"],3.6,-28,3.6,.2,.4); slide(at("jump",.1),.75,420,900,.05); add(fx,at("jump",.9),thud(.25),.4)
-slide(A["miss"]+.25,.85,1000,260,.07); play("train",A["boots"]-.1,1.7,-22,5.0,.05,.7); add(fx,at("boots",.62),thud(.2),.3)
-for i in range(4): step(at("pegs",.15+i*.2),1)
-pop(at("job",.2),86); clunk(at("job",.6),-26)
-for i in range(3): play("lever",A["heavy"]+.35+i*.8,.3,-27,0,.002,.15)
-play("market",A["market"],3.1,-24,1.9,.2,.5)
-play("baboon",A["home"]+.75,1.0,-25,.9,.05,.25); pop(A["home"]+1.35,88)
-play("train",A["trolley"],1.8,-31,1.0,.2,.4)
-for i in range(6): step(A["trolley"]+.1+i*.285)
-for i in range(6): play("lever",A["ride"]+.05+i*.19,.12,-31,0,.002,.08)   # wheels over the rail joints
-for i in range(3): add(fx,A["keys"]+.3+i*.16,bell(93+i*2,.35),.05)
-play("train",A["keys"],2.0,-31,2.4,.2,.4); clunk(at("watch",.18),-25); clunk(at("watch",.6),-25); play("baboon",at("watch",.72),.7,-28,.8,.05,.2)
-toot(A["toot"]+.35,-19)
-for i in range(3): pop(A["learn"]+.15+i*.3,84+i*3)
-toot(A["pull"]+.2,-23); clunk(at("pull",.52),-17); add(fx,at("feet",.45),thud(.15),.35); add(fx,at("feet",.5),thud(.12),.25)
-play("train",A["look"],3.0,-27,2.6,.1,.5); play("baboon",at("sees",.45),.8,-21,1.45,.02,.25)
-play("small",A["complain"],1.0,-27,.5,.05,.4); add(fx,A["complain"]+.1,paper(.2),.2)
-for i in range(3): step(A["test"]+.2+i*.3)
-toot(A["whistle1"],-16,.5); clunk(A["lever1"]+.22,-15); toot(A["whistle2"],-16,.22); toot(A["whistle2"]+.24,-16,.26); clunk(A["lever2"]+.24,-15)
-play("small",A["stumped"],1.2,-28,2.,.1,.4); add(fx,A["payroll"]+.35,paper(.18),.2); add(fx,A["payroll"]+.7,thud(.15),.3)
-for i in range(5): add(fx,A["pay"]+.12+i*.07,bell(90+(i*5)%7,.3),.05)
-add(fx,A["pay"]+1.42,thud(.15),.3); add(fx,A["pay"]+1.44,bell(86,.6),.07)
-clunk(at("years",.1),-24); play("train",A["years"],1.9,-26,3.2,.1,.6); toot(at("years",.6),-29); add(fx,at("never",.55),bell(88,.8),.06)
-play("train",A["fired"],2.1,-30,2.4,.1,.4); 
-for i in range(5): add(mus,A["hired"]+.1+i*.13,filt(noise(.09),(900,5000),"band")*np.exp(-T(.09)*30),.05+.03*i)   # a short drum roll, then a gap
-add(fx,H-.28,whoosh(.32),.28)
+    if A[i] > 0 and i not in ("lunch","screen","wrong","chuckle","again","fired"): add(fx,A[i]-.2,whoosh(.55),.06)
+def pop(a, m=84): add(fx,a,bell(m,.5),.07); add(fx,a,paper(.06),.12)
+def pecks(i, f, db=-25, o=0., a=0., b=1.):                  # on the same frames as the drawn pecks (pk in scene.js)
+    for k in range(int(A[i]*f)-1,int(Z[i]*f)+2):
+        t = (k+.14-o)/f
+        if at(i,a) <= t < at(i,b)-.03: play("peck",t-.01,.17,db+rng.uniform(-1.5,1),0,.001,.05)
+def seeds(a, n, d, db=-31):                                # grain dropping into the dish
+    for k in range(n): play("peck",a+d*k/n+rng.uniform(0,.02),.06,db+rng.uniform(-4,2),0,.001,.03)
+    play("grain",a,.11,db-1)
+def coo(a, d=1., db=-25, off=0.): play("coo",a,d,db,off,.05,.25)
+def fall(a, d=.9, g=.035): t = T(d); add(fx,a,np.sin(2*np.pi*np.cumsum(1500-900*(t/d)**1.3)/SR)*np.hanning(len(t))**.5,g)
+play("plane",0,2.2,-27,2,.05,.5); coo(1.15,.8,-27); pecks("lunch",2.4,-23); seeds(at("lunch",.3),5,.4)
+play("plane",A["war"],2.6,-23,6,.2,.6); fall(A["war"]+.1); fall(A["war"]+.45,.8,.028); play("splash",at("war",.6),1.6,-22); play("splash",A["miss"]+.35,1.6,-18); play("splash",A["miss"]+1.05,1.2,-22)
+pop(A["skinner"]+.9); coo(at("skinner",.72),.7,-28,1.5)
+for i in range(7): add(fx,at("idea",.36)+i*.08,filt(paper(.06),900,"high"),.10)          # chalk crossing out the plan
+play("wings",at("hire",.2),.9,-24,.2,.05,.3); pop(at("hire",.62),88)
+pecks("train",2.2,-22); pecks("grain",2.4,-22,0,0,.45); seeds(at("grain",.45),16,.75,-28); pop(at("grain",.45),86)
+for i in range(4): pecks("peck",2.7,-25-i*1.2,i*.05)
+play("buckle",A["strap"]+.55,.4,-19); play("buckle",A["strap"]+1.15,.4,-22); play("wings",A["strap"]+.05,.6,-27,.3,.05,.2); coo(at("strap",.72),.65,-26,2.6)
+for u in (.08,.35,.6): pop(at("plan",u),80+int(u*10)); 
+play("peck",at("plan",.56),.17,-20); play("plane",A["steer"],1.4,-26,10,.1,.4); add(fx,A["steer"]+.2,whoosh(.9),.22)
+pecks("wrong",2.4,-21,0,.45,1); add(fx,at("wrong",.5),bass(46,.3),.2); add(fx,at("wrong",.5)+.16,bass(40,.45),.24)
+for i in range(3): pop(A["three"]+(.05,.32,.57)[i],82+i*3)
+for i,u in enumerate((.16,.32,.46)): play("flip",at("vote",u)-.03,.24,-20); add(fx,at("vote",u),bell((86,79,86)[i],.5),.07)
+for i in range(3): add(fx,at("vote",.63)+i*.07,bell((84,88,91)[i],.6),.06)
+play("coins",at("cheque",.12),1.4,-25,0,.01,.4); play("stamp",at("cheque",.62),.38,-16); add(fx,at("cheque",.62),thud(.25),.45)
+pecks("works",2.6,-23); play("wings",at("works",.5),.8,-27,.3,.05,.3); pecks("show",1.6,-24); pecks("hits",2.8,-20)
+play("chuckle",at("hits",.8),2.2,-22,.6,.3,.7)
+coo(at("never",.12),.8,-26,.2); pecks("general",1.8,-23); seeds(A["general"]+1.0,5,.5,-32); pop(at("general",.5),70)
+add(fx,SL-.25,whoosh(.3),.22); play("stamp",SL,.38,-13); add(fx,SL,thud(.4),.85)
+play("plane",A["nofly"],2.0,-25,12,.3,.6); coo(at("nofly",.6),.7,-28,2.6)
+play("wings",A["home"]+.1,1.4,-24,.2,.05,.4); coo(at("home",.45),1.0,-25,0); pop(A["home"]+.8,88)
+for n in range(1,7): play("flip",at("six",(n-.35)/9)-.03,.24,-18+(n == 6)*2)
+pop(at("again",.25),86); pecks("right",2.7,-20); [pecks("right",2.7,-25,i*.04) for i in (1,2,3)]; add(fx,at("right",.75),bell(91,.7),.06)
+coo(A["over"]+.2,.8,-26,2.6); pecks("told",2.6,-20,0,.55,1); play("wings",A["told"]+.15,.5,-27,.3,.05,.2)
 def slam():                                                 # rubber and wood hitting the desk: a crack, a wooden knock, a deep boom, a little room
     d = 1.1; t = T(d); x = filt(noise(d),(1200,7500),"band")*np.exp(-t*70)*1.1+filt(noise(d),(180,900),"band")*np.exp(-t*26)*1.5
     x += np.sin(2*np.pi*(52*t+4.5*(1-np.exp(-t*34))))*np.exp(-t*7)*1.5+sum(np.sin(2*np.pi*f*t)*np.exp(-t*q)*g for f,q,g in [(236,34,.7),(411,42,.45),(655,55,.3)])
     r = filt(noise(d),(200,2500),"band")*np.exp(-t*9)*.10; r[:int(.03*SR)] = 0; return np.tanh((x+r)*1.1)
-add(fx,H,slam(),.95); play("lever",H+.005,.5,-20,0,.002,.2); add(fx,H+.22,paper(.1),.18)
-play("crowd1",H+.3,1.2,-23,.5,.12,.5); play("baboon",H+.42,.7,-22,1.45,.02,.25)
-sneak(A["next"]+.1,DUR-1.25,0,.8,.25); n0 = DUR-1.17; hit(n0,(43,55,59,62,67),.14); add(fx,n0,slam(),.30); pop(n0+.1,88); play("baboon",n0+.3,.6,-25,1.0,.05,.2)
+add(fx,FI-.28,whoosh(.32),.28); add(fx,FI,slam(),.9); play("stamp",FI,.38,-14); play("wings",FI+.08,.7,-22,.2,.02,.3)
+play("wings",at("next",.3),.8,-24,.3,.05,.3); pop(A["next"]+1.2,88); coo(DUR-1.1,.9,-22,0)
 v = np.zeros(N); x = np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",sys.argv[1],"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32)[:N]; v[:len(x)] = x
 env = np.clip(fftconvolve(np.abs(v),np.ones(SR//8)/(SR//8),"same")/.05,0,1)
 bed = mus*(1-.5*env)*.31; mix = v+bed+fx*(1-.25*env)*.9
