@@ -11,6 +11,7 @@ the gaps, and Sober Me is held together with FRAGILE tape in the same places. Ea
 - `src/bed.js`: the bed seen from above. `src/studio.js`: renderer and lighting. `src/sculpt.js`: tubes and surface patches.
 - Captions stay above 79% of the height, because TikTok covers the bottom fifth.
 - Build: `npm i`, `pip install numpy scipy`, `python3 tools/audio.py` (voice and effects into `public/mix.wav`), `node tools/render.mjs` (about 6 minutes, into `out/marcus.mp4`).
+- `node tools/avatar.mjs` draws the profile picture, `avatar.png`.
 - Check frames: `node tools/stills.mjs out/sheet.jpg 1.2 14.3` puts those seconds on one sheet. `node tools/cast.mjs cast.png` redraws the cast.
 - Ben voices Marcus's one line as an impression (`voice/ben-as-marcus.mp3`); `voice/marcus.mp3` is no longer used in the rant cut.
 - No music is baked in: the TikTok sound is added when posting. `tools/sfx/` are ElevenLabs sound effects.
