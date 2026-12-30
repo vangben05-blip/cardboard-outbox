@@ -63,6 +63,8 @@ SERIES LOOK
   `drawPaw` in `shorts/signal-baboon/src/scene.js`).
 
 PICTURES
+- Plan the six checks from the skill in the shot list: each scene's main colour,
+  what is close to the camera, and what the hands are doing.
 - Put the facts on 3-5 detailed objects in the scene (blueprint, counter, map,
   newspaper), as in "Information props" in the skill. List them with the script.
 - The first frame must make sense and look odd with the sound off.
@@ -89,6 +91,9 @@ STOP AND SHOW ME
 BEFORE THE FINAL RENDER
 - Look at stills from the start, middle and end of every shot. Fix blocked
   faces, sliding feet, objects passing through each other and bad framing.
+- Go through "Match the references: six checks" in the skill (zooming out, few
+  cuts, white faces, depth, colour variety, busy hands). Fix any that miss and
+  give me the six results with the video.
 - Run the camera check, then measure the finished video against the skill's
   targets.
 - Name the 3 weakest moments, fix them, and tell me what still falls short.

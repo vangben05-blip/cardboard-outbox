@@ -164,7 +164,8 @@ the user asks.
 
 ### Approved design and camera (use these next time)
 
-- For a new short, start from `shorts/soldier-bear/`: `src/stage.js` holds the shared stage (moods, camera, soft heads, puffs) and its `stick.js` has the
+- **Newest stage: start new shorts from `shorts/bomb-pigeon/`** (glides, white faces, props, light blending). The older folders below are for their casts and animals.
+- Older starting point, `shorts/soldier-bear/`: `src/stage.js` holds the shared stage (moods, camera, soft heads, puffs) and its `stick.js` has the
   largest cast. Animals live in their own files: `clever-hans/src/horse.js`, `soldier-bear/src/bear.js`.
 - The user approved the cast in `shorts/marathon-1904/src/stick.js`. Start from that file: add people to `CAST`, costumes to `COSTUME`,
   and send `node tools/cast.mjs OUT.png` for approval before animating. Heads must be wide, soft and slightly lopsided, never a
@@ -184,8 +185,6 @@ the user asks.
   the camera passes (nothing unset or black), and check stills just before and after each change. Glides over bare table look dull: cut there.
 - Run `node tools/camera.mjs` on the plan before showing stills: zooming out at least 19%, with several big pull-backs and dives of 2-3x.
 - White faces: `uWhite` in the same file keeps skin, coats and white feathers neutral in warm or night light.
-- Still to improve next time, from that comparison: something large and near the camera in more shots, fewer empty floors, more colour changes
-  between scenes (not mostly orange-brown), and hands that hold, point and throw.
 - **Sounds must not be robotic.** The user found a crowd cheer built from filtered noise off-putting. Anything living or mechanical
   (crowds, animals, engines) needs a natural-sounding clip, such as ElevenLabs sound effects (about 8 credits each); code is fine
   only for simple hits and whooshes; for everyday sounds prefer earshot (below). Keep crowds below the voice and let them fade out. Reuse `shorts/marathon-1904/tools/sfx/`.
@@ -211,7 +210,7 @@ realistic ones are learned from public-domain recordings. Use it for everyday so
 
 ### Rotating camera and realistic light (the user asked for both)
 
-Worked example: `shorts/orbit-demo/`. Start new shorts from its `src/world.js`, `src/surface.js` and `src/post.js`; the cast is still
+Worked example: `shorts/orbit-demo/`. Its `src/world.js`, `src/surface.js` and `src/post.js` show how it works; the cast is still
 `stick.js` and `bear.js`. Characters stay flat and inked; the world behind them must look solid, shaded and real.
 
 - **Swing round the characters.** Use `orbitAt` keys `[time, yaw, pitch, distance, look, roll]`, with moves of 60-140 degrees that pass
@@ -252,10 +251,24 @@ front page; price tags; a war map lit by a candle; an evidence board with two pi
 - Make them detailed 3D objects that suit the period: paper fibres, folds, pins, small print, wear, a shadow and a reflection. Tilt them; let a hand point.
 - Only 1-4 big words must be readable on a phone, clear of the caption line about 70% down. Small print is texture, but still true: no invented facts.
 
+### Match the references: six checks for every short (the user asked for all of these)
+
+From comparing the pigeon short with the user's five references. Plan them with the shot list, check them in the stills, and report each one,
+with its number, when you show the finished video. Limits for 4-6 are our own starting values, not measurements.
+
+| # | Check | Target |
+|---|---|---|
+| 1 | Zooming out | 19-35% of the time (`node tools/camera.mjs`), and at least 6 big moves of 2x or more, some in and some out |
+| 2 | Hard cuts | As few as the story allows; references have 1-13. Glide (`g`) between places in one set; cut only to a different place or into the animal's eyes |
+| 3 | White faces | Heads, coats and white feathers stay white in warm and night light (`uWhite`). Compare a sunset, a lamp and a night still |
+| 4 | Depth | At least 1 shot in 3 has something big and close to the camera (shoulder, hand, tool, magnifying glass, plant), partly out of frame and soft. No large empty floor at the bottom: lower the camera, move closer or put a prop there. Never cover a face, a prop's words or the captions |
+| 5 | Colour variety | Give every scene its own main colour in the shot list (blue night, teal, yellow, sunset, green). No colour family in more than about 40% of the shots, and never 3 scenes in a row alike. Vary walls and floors too, not only the light |
+| 6 | Busy hands | In most shots with people, a hand does something to an object: stamps, points at, holds, throws, writes, pulls. The hand touches the object, and the action lands on the spoken word. No more than 2 shots in a row of people only standing and reacting |
+
 ### Animals, sets and tall framing
 
 - `shorts/punch-monkey/src/monkey.js` has monkeys (baby to big, many poses and moods), a cuddle and plush toys. `src/world.js` and `src/surface.js` there are
-  the newest copies of the 3D stage: start new shorts from them.
+  the newest copies of the 3D stage: use `shorts/bomb-pigeon/` for new shorts.
 - Tall frame: at distance `d` only about `0.22 * d` is visible to each side of the look point. Two characters side by side need a distance of 4 to 5,
   a group 6 or more. Check stills for cut-off faces after every camera change.
 - Black patches in a lit room mean a broken pixel in the reflection map. The guards at the top of that `surface.js` prevent it; keep them.
