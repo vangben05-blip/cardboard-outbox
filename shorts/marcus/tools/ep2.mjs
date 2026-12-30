@@ -1,0 +1,5 @@
+// node tools/ep2.mjs [WIDTH] [1,2,...] : Episode 2 stills into stills-2/NN.png at full size, or small drafts in out/ep2/, and one sheet of them all
+import { open } from './page.mjs'; import { mkdirSync } from 'fs'; import { execFileSync } from 'child_process';
+const W = +(process.argv[2] || 1080), H = W * 16 / 9, dir = W === 1080 ? 'stills-2' : 'out/ep2', T = process.argv[3] ? process.argv[3].split(',').map((n) => n - 1) : [...Array(16).keys()]; mkdirSync(dir, { recursive: true });
+await Promise.all([0, 1, 2].map(async (w) => { const { page, close } = await open(`import { still } from '/src/ep2.js'; window.go=(i)=>still(i,c.getContext('2d'),${W},${H});`, W, H); for (const i of T.filter((_, k) => k % 3 === w)) { try { await page.evaluate((i) => window.go(i), i); await page.screenshot({ path: `${dir}/${String(i + 1).padStart(2, '0')}.png` }); } catch (e) { console.log(i + 1, e.message.slice(0, 400)); } } await close(); }));
+execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', `${dir}/%02d.png`, '-frames:v', '1', '-vf', 'scale=360:-1:flags=lanczos,tile=6x3:padding=8:color=black', W === 1080 ? 'stills-2-sheet.png' : 'out/ep2.png']);
