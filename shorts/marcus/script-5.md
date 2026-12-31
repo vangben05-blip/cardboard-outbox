@@ -21,6 +21,7 @@ Benji's lines are in *italics*.
 13. So it's nine o'clock. I'm in a suit. I feel like death. But nobody here knows me. I'm fine.
 14. And the door opens. And it's the fucking Uber.
 15. And he sits down. And he looks at me. And he goes, "So. How's your Excel?"
-16. I'm never drinking again. *Good evening.*
+
+No "never drinking again" or "Good evening" in this one (the user cut the last scene): it ends on the Excel line and loops back to "Good morning".
 
 Music: one steady level, silent only for the dashcam (12), faded in and out. Opening ranted as always; from line 2 he settles down and tells the story.
