@@ -1,6 +1,6 @@
 # "No, Ma'am", in the style of the first reference video
 
-DRAFT, waiting for approval. Same story and the same 22 stills (`stills-maam/`, `src/maam.js`) as `script-spin-4.md`, rewritten because the user wants the script in the style of the first video they sent. That goes for every new video.
+Script approved, full version (290 words). Same story and the same 22 stills (`stills-maam/`, `src/maam.js`) as `script-spin-4.md`, rewritten because the user wants the script in the style of the first video they sent. That goes for every new video.
 
 How that style works: opens "you're drunk as fuck and..."; one unbroken run-on told in the present; "and she goes... and you go..." instead of narration; you believe your own nonsense and the viewer sees the truth first; small lies come back later ("it's allergies"); one sweet moment; the last line stops short and lets the viewer finish the joke. About 215 words, 2.7 a second, almost no pauses.
 
