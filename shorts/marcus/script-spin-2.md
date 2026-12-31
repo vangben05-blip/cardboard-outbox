@@ -1,6 +1,6 @@
 # New style, video 1: "The Spin" (family version)
 
-DRAFT, waiting for approval. Replaces the Terry and Gary version in `script-spin.md` (camera rules there still apply; its scene-by-scene camera plan does not). The user, 31 December: "should be more relatable... characters should be around friends/family/relationship, that's the content you should aim for". This goes for every video in the new series.
+REPLACED by `script-spin-3.md` (too close to the reference video). Replaces the Terry and Gary version in `script-spin.md` (camera rules there still apply; its scene-by-scene camera plan does not). The user, 31 December: "should be more relatable... characters should be around friends/family/relationship, that's the content you should aim for". This goes for every video in the new series.
 
 Narrator plain, **you in bold**, *Mom, Dad and Grandma in italics*. The series is AMERICAN from here (the user, 31 December): American words, places and accents.
 
