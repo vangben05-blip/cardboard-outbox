@@ -1,6 +1,6 @@
 # New style, video 1: "No, Ma'am"
 
-Script approved. Stills in `stills-maam/` waiting for approval (`node tools/maam.mjs OUT 1080 [1,2..]` from `src/maam.js`, `home2.js`, `cast2.js`). Replaces script-spin 1 to 3.
+WORDING REPLACED by `script-maam.md`. Script approved. Stills in `stills-maam/` waiting for approval (`node tools/maam.mjs OUT 1080 [1,2..]` from `src/maam.js`, `home2.js`, `cast2.js`). Replaces script-spin 1 to 3.
 
 The couple (the user chose version B): both Asian, black chunky hair, brown eyes. Him: cone, gold chain, clean face (no moustache or goatee), teal flowery shirt, heart boxers, one sock. Her: spiky bun, sleep mask, gold eye patches, pink I'M WITH STUPID shirt with the arrow pointing at him. He wears the cone until he gives it to her in line 15.
 
