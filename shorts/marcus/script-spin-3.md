@@ -1,6 +1,6 @@
 # New style, video 1: "Wheel of Regret"
 
-DRAFT, waiting for approval. Replaces `script-spin.md` and `script-spin-2.md`. The user, 31 December: keep the spins, "change up the theme... i don't want exactly like the video". So: nobody under a bed, no chase, no inherited-from-a-parent twist. American. Friends, family, relationships. Camera rules in `script-spin.md` still apply.
+REPLACED by `script-spin-4.md` (the user does not want a series format). Replaced `script-spin.md` and `script-spin-2.md`. The user, 31 December: keep the spins, "change up the theme... i don't want exactly like the video". So: nobody under a bed, no chase, no inherited-from-a-parent twist. American. Friends, family, relationships. Camera rules in `script-spin.md` still apply.
 
 The wheel can come back in other videos: same show, new regrets.
 
