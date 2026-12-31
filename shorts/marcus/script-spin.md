@@ -1,6 +1,6 @@
 # New style, video 1: "The Spin"
 
-DRAFT, waiting for approval. The user wants to change style to match the video sent on 31 December (flipwickstories, "you're fucking geeked"), but drunk instead of high. Hook for every video: "You're drunk as fuck."
+DRAFT script, designs in `designs2/` (made by `tools/designs.mjs` from `src/cast2.js`, `clay.js`, `room2.js`), both waiting for approval. You = stolen traffic cone on his head, marker-pen moustache, mismatched bloodshot eyes, teal flowery shirt, heart boxers, one sock, kebab. The user wants to change style to match the video sent on 31 December (flipwickstories, "you're fucking geeked"), but drunk instead of high. Hook for every video: "You're drunk as fuck."
 
 Measured from that video: 113 s of story, 332 words, about 2.9 words a second, 67 cuts (a shot every 1.7 s), roughly half a second of silence between nearly every sentence. Second person, present tense, very short sentences, half of it dialogue. One everyday moment, taken literally. A bored, ordinary working creature. A rule set up early and paid off. Ends on a bigger threat arriving.
 

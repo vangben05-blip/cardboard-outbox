@@ -1,0 +1,4 @@
+// node tools/designs.mjs OUTDIR [WIDTH] [names] : the new look's character designs
+import { open } from './page.mjs'; import { mkdirSync } from 'fs';
+const [dir, W = 540, names = 'you,youface,terry,terryface,gary,garyface,all'] = process.argv.slice(2), w = +W, h = w * 16 / 9; mkdirSync(dir, { recursive: true });
+const N = names.split(','); await Promise.all([0, 1, 2].map(async (k) => { const mine = N.filter((_, i) => i % 3 === k); if (!mine.length) return; const { page, close } = await open(`import { shot } from '/src/designs2.js'; const g=c.getContext('2d',{willReadFrequently:true}); window.go=(n)=>shot(n,g,${w},${h},${w < 900 ? 1 : 1.5});`, w, h); for (const n of mine) { try { const t = Date.now(), ms = await page.evaluate((n) => window.go(n), n); await page.screenshot({ path: `${dir}/${n}.png` }); console.log(n, ms + ' ms to draw,', Date.now() - t, 'ms in all'); } catch (e) { console.log(n, e.message.slice(0, 700)); } } await close(); }));
