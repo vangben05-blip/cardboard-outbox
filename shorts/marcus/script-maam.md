@@ -4,7 +4,7 @@ Script approved, full version (290 words). Same story and the same 22 stills (`s
 
 How that style works: opens "you're drunk as fuck and..."; one unbroken run-on told in the present; "and she goes... and you go..." instead of narration; you believe your own nonsense and the viewer sees the truth first; small lies come back later ("it's allergies"); one sweet moment; the last line stops short and lets the viewer finish the joke. About 215 words, 2.7 a second, almost no pauses.
 
-One voice for everyone, "26 year old male yuhyuh", in three deliveries: steady narrator (also every "and she goes"), slow slurring drunk you, higher dry girlfriend. The take is `voice/maam.mp3` (node 6TTD5M9WaFSiEIYpf1s1); `tools/maam-her.py` raises the lines where she sank to his pitch and writes `voice/maam-her.mp3`, the one to use. WAITING for approval. Earlier takes on the flow are not used.
+One voice for everyone, "26 year old male yuhyuh", in three deliveries: steady narrator (also every "and she goes"), slow slurring drunk you, higher dry girlfriend. The take is `voice/maam.mp3` (node 6TTD5M9WaFSiEIYpf1s1); `tools/maam-her.py` raises the lines where she sank to his pitch and writes `voice/maam-her.mp3`, the one to use. Approved. Earlier takes on the flow are not used.
 
 1. You're drunk as fuck and you told your girlfriend you'd be home by ten
 2. and it's 2:47
