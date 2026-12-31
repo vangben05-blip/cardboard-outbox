@@ -1,6 +1,6 @@
 # Episode 5: "Not Your Uber"
 
-DRAFT, waiting for approval. A slower one, paced like the video the user sent on 31 December.
+STOPPED by the user during the stills. Rough, unchecked scenes in `src/ep5.js`, made-up word times in `src/timing5.js`. Do not continue unless the user asks. A slower one, paced like the video the user sent on 31 December.
 
 Pace measured from that video: 78 s of story, 215 words, 2.7 words a second, 38 shots of about 2.1 s, about four main places, one unbroken "and he goes, and you go" story, three pauses over 0.3 s, the twist guessable early, a quiet kind moment before the end. Episode 4: 3.4 words a second, 29 shots of 1.6 s, a new gag each line.
 
