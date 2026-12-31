@@ -1,12 +1,12 @@
 # New style, video 1: "The Spin"
 
-DRAFT, waiting for approval. The user wants to change style to match the video sent on 31 December (flipwickstories, "you're fucking geeked"), but drunk instead of high. Hook for every video: "You're drunk as fuck, and..."
+DRAFT, waiting for approval. The user wants to change style to match the video sent on 31 December (flipwickstories, "you're fucking geeked"), but drunk instead of high. Hook for every video: "You're drunk as fuck."
 
 Measured from that video: 113 s of story, 332 words, about 2.9 words a second, 67 cuts (a shot every 1.7 s), roughly half a second of silence between nearly every sentence. Second person, present tense, very short sentences, half of it dialogue. One everyday moment, taken literally. A bored, ordinary working creature. A rule set up early and paid off. Ends on a bigger threat arriving.
 
 Speakers: narrator plain, *Terry in italics*, **you in bold**.
 
-1. You're drunk as fuck, you get into bed, and the room starts spinning.
+1. You're drunk as fuck. You get into bed, and the room starts spinning.
 2. So you put one foot on the floor. It stops.
 3. And a voice under the bed goes, *"Oi. Do you mind?"*
 4. You look under the bed.
@@ -27,3 +27,4 @@ Speakers: narrator plain, *Terry in italics*, **you in bold**.
 19. A van pulls up outside. **"Who's that?"** *"That's Gary. He does the headaches."*
 20. Gary walks in with a little hammer. He looks at the clipboard. He looks at you.
 21. He goes back to the van. He gets the big one.
+22. You put one foot on the floor. *"Doesn't work on me, mate."*
